@@ -77,8 +77,8 @@ class UCDecomp4b:
         b0: np.ndarray,
         b_bounds: Tuple[np.ndarray, np.ndarray],
         b_free_idx: List[int],
-        big_M_mu: float,
-        big_M_mu_others: Optional[Dict[str, float]] = None,
+        y_bar: float,
+        y_bar_others: Optional[Dict[str, float]] = None,
         eps_weak: float = 1e-3,
         eps_obj: float = 1e-3,
         max_iter: int = 15,
@@ -88,17 +88,17 @@ class UCDecomp4b:
         checkpoint_path: Optional[str] = None,
         checkpoint_interval: int = 1,
         keepalive_interval: float = 1200.0,
-        big_M_multiplier: float = 1.0,  # set >1 (e.g. 10) to debug big-M tightness
+        y_bar_multiplier: float = 1.0,  # scales the dual bound y_bar (1.0 in all reported runs)
         master_time_limit: Optional[float] = None,  # seconds per master MILP solve
         master_output_flag: int = 0,   # 1 to print Gurobi log for every master solve
         master_mip_gap: float = 1e-4,  # relative MIP gap tolerance
         b_hat_hint: Optional[np.ndarray] = None,  # known CE (e.g. from B&S) to warm-start each master
         seed_patterns: bool = False,  # seed KKT blocks for plain-optima at {b0, b_hat, bU} before loop
         bilinear_exact: bool = True,  # write b·μ as the exact product and solve the master as a non-convex MIQCP (Gurobi NonConvex=2) — exact valid LB, no McCormick gap. This is the published setting; _obbt_root flips it to False internally to build its linear relaxation (see there).
-        obbt: bool = False,        # root OBBT on μ_p/μ_m bounds for free lines (provably valid LB lever — see DECOMP_OBBT_offload.md)
+        obbt: bool = False,        # root OBBT on μ_p/μ_m bounds for free lines (provably valid LB lever, paper Appendix A)
         obbt_safety: float = 1e-6, # additive+relative safety margin on OBBT-tightened μ UBs
         obbt_iter: int = 1,        # number of root OBBT passes. DEFAULT 1: the 2nd+ pass (iterated/sequential re-tightening) can numerically push a μ UB below the strong-duality dual value at a known CE and produce an INVALID LB (deterministically excluded b_BS on IEEE 39 at iter=2). A per-pass self-validation guard (see _obbt_root) now rolls back any pass that would exclude the hint CE, so iter>1 is safe-but-capped; 1 is the conservative default.
-        eps_ce_strict: float = 1.0,  # absolute CE gap (v_foil-v_plain) below which b_k is a STRICT CE — gates best_F/F-cap/warm-start refresh (exact master). Loose tolerant CEs (≤ EPS_REL_CE·|vp|) are NOT used to refresh state (would break exact-cut warm starts). See DECOMP_state.md "strict vs tolerant CE".
+        eps_ce_strict: float = 1.0,  # absolute CE gap (v_foil-v_plain) below which b_k is a STRICT CE — gates best_F/F-cap/warm-start refresh (exact master). Loose tolerant CEs (≤ EPS_REL_CE·|vp|) are NOT used to refresh state (would break exact-cut warm starts).
         master_mip_focus: int = 1,   # Gurobi MIPFocus for the master solve: 1=find incumbents (default), 3=focus on ObjBound (raise the LB; use when a warm-start incumbent already exists and the LB is the bottleneck, e.g. exact MIQCP on IEEE 14/57)
         seed_interp: int = 0,        # with seed_patterns: also seed plain-optima at this many INTERIOR points b0+α(bU−b0), α=k/(seed_interp+1). Enriches the cut set along the b-path so the master optimum can't sit at a non-CE between corner patterns (Strategy 4: pattern diversification — for the "missing pattern" stall on IEEE 39/14). 0 = corners {b0,b_hat,bU} only.
         master_seed: Optional[int] = None,   # Gurobi Seed for the master solve (reproducibility). None = Gurobi default.
@@ -124,9 +124,9 @@ class UCDecomp4b:
         self.free = list(b_free_idx)
         self._free_set = set(b_free_idx)
 
-        self.big_M_mu         = float(big_M_mu)
-        self.big_M_oth        = big_M_mu_others or {}
-        self.big_M_multiplier = float(big_M_multiplier)
+        self.y_bar         = float(y_bar)
+        self.y_bar_oth        = y_bar_others or {}
+        self.y_bar_multiplier = float(y_bar_multiplier)
         self.master_time_limit  = float(master_time_limit) if master_time_limit is not None else None
         self.master_output_flag = int(master_output_flag)
         self.master_mip_gap     = float(master_mip_gap)
@@ -532,14 +532,14 @@ class UCDecomp4b:
         # spatial branch-and-bound has a finite box, and it is the μ box of the
         # McCormick envelope that _obbt_root maximises over.
         VOLL  = float(data.voll)
-        _mf   = self.big_M_multiplier          # 1.0 in production, e.g. 10.0 for debug
+        _mf   = self.y_bar_multiplier          # 1.0 in production, e.g. 10.0 for debug
         _max_c_curt = (max(float(np.max(r.curt_cost)) for r in data.rens)
                        if data.rens else 0.0)
         # M_mu floor: μ_p = π_fr − π_to − ν + μ_m; in the radial / simplified case
         # ν ≈ π_to−π_fr and μ_p ≤ π_fr − π_to ≤ π_max − π_min = 2·VOLL + 2·c_curt.
-        # Bug 9: was max(big_M_mu, VOLL) — used only π_min (= −VOLL) instead of the
+        # Bug 9: was max(y_bar, VOLL) — used only π_min (= −VOLL) instead of the
         # full π range.
-        M_mu    = max(self.big_M_mu, 2.0 * VOLL + 2.0 * _max_c_curt) * _mf
+        M_mu    = max(self.y_bar, 2.0 * VOLL + 2.0 * _max_c_curt) * _mf
         self._ybar = M_mu   # the ybar of Assumption 2, reported in the audit
 
         s = f"_{j}"   # variable name suffix
@@ -581,7 +581,7 @@ class UCDecomp4b:
         # ramp_up/dn only for t >= 1
         rho_up    = m.addVars(nG, range(1, T), lb=0.0, name=f"rup{s}")
         rho_dn    = m.addVars(nG, range(1, T), lb=0.0, name=f"rdn{s}")
-        mu_p      = m.addVars(nL, T, lb=0.0, name=f"mup{s}")  # fmax (no ub: big-M in complementarity)
+        mu_p      = m.addVars(nL, T, lb=0.0, name=f"mup{s}")  # fmax dual, bounded by y_bar (Assumption 2)
         mu_m      = m.addVars(nL, T, lb=0.0, name=f"mum{s}")  # fmin
         gsh_ub    = m.addVars(nB, T, lb=0.0, name=f"gsh_ub{s}")
         gsh_lb    = m.addVars(nB, T, lb=0.0, name=f"gsh_lb{s}")
@@ -1004,14 +1004,8 @@ class UCDecomp4b:
 
         if lp.Status == GRB.OPTIMAL:
             # Build var-name → LP-value map and inject LP values.
-            # Binary variables (u_foil, bigM z) are intentionally skipped:
-            #   - u_foil was fixed above → LP value is exactly 0/1 but _inject_mip_start
-            #     already handled those; double-injection is harmless but unnecessary.
-            #   - bigM z variables: z_LP = 1 - dual/M_d can be close to 1 even when
-            #     dual >> 0 (because M_d is large). Injecting z=1 then causes a
-            #     warm-start violation on the dual ≤ M*(1-z) constraint. Skipping all
-            #     binary injection here avoids the false rounding entirely — Gurobi
-            #     completes the MIP start for z variables on its own.
+            # Binary variables (u_foil) are skipped: u_foil was fixed above, so its
+            # LP value is exactly 0/1 and _inject_mip_start already set it.
             lp_vals: Dict[str, float] = {v.VarName: v.X for v in lp.getVars()}
             n_injected = 0
             for v in m.getVars():
@@ -1473,7 +1467,7 @@ class UCDecomp4b:
             max μ_p[j,ell,t]   s.t.   R       and   max μ_m[j,ell,t]   s.t.   R
         to derive provably valid UBs.  When the OBBT UB improves on the current
         μ.UB in m, the bound is tightened (cannot exclude any exact-feasible
-        point of m — see DECOMP_OBBT_offload.md §4).
+        point of m).
 
         Tighter μ UBs shrink Gurobi's spatial branch-and-bound box on the
         non-convex `b·μ` constraint (`bilinear_exact=True`), which is the
@@ -1571,7 +1565,7 @@ class UCDecomp4b:
         n_tightened = 0
         n_solved    = 0
         total_shrink = 0.0
-        eps_min_improvement = 1e-6 * max(1.0, abs(self.big_M_mu))
+        eps_min_improvement = 1e-6 * max(1.0, abs(self.y_bar))
 
         # --- Validity self-guard: never let OBBT exclude the known hint CE ----
         # OBBT is valid in exact arithmetic, but sequential/iterated tightening
@@ -1723,7 +1717,7 @@ class UCDecomp4b:
             # the F≤F_hint cap + every optimality cut, so [min,max] of b[ell] over
             # R bounds its exact-feasible range (any F≤F_hint feasible point — a
             # superset of the F≤best_F optimum — lies inside).  Valid by the same
-            # relaxation argument as the μ bounds (§4 of DECOMP_OBBT_offload.md).
+            # relaxation argument as the μ bounds.
             b_pass_tightened = 0
             for ell in self.free:
                 if _obbt_tl_hit or self._remaining() <= 0:   # GLOBAL deadline
@@ -1830,13 +1824,9 @@ class UCDecomp4b:
           1. Solve the dispatch LP at fixed (b_hint, u_j) to get primal x_j +
              dual values (UNIQUE up to LP degeneracy; LP duals satisfy KKT
              exactly).
-          2. For each big-M complementarity pair (dual, slack), choose z based
-             on the LP solution:
-                z = 0  if slack ≤ tol (constraint binding)
-                z = 1  if dual ≤ tol  (constraint slack)
-                (degenerate both ≤ tol: pick z = 1, safer.)
-          3. Set m.getVarByName(...).Start = computed value for every variable
-             in the KKT block of iteration j.
+          2. Set m.getVarByName(...).Start = computed value for every primal
+             and dual variable in the strong-duality block of iteration j.
+             The master has no complementarity binaries.
 
         For the foil block: use values from foil_sol (the cached B&S
         oracle.solve_foil(b_hat) result) — pin u_foil/p_foil/f_foil/... etc.
@@ -2393,7 +2383,7 @@ class UCDecomp4b:
         # last strict-feasible point (the B&S CE) as the warm start otherwise.
         # Once the pattern set is complete the master's optimistic b_k satisfies
         # all exact cuts ⇒ vd − vp → 0 (≤ FeasibilityTol) ⇒ passes this gate and
-        # best_F drops to the true strict optimum.  See DECOMP_state.md
+        # best_F drops to the true strict optimum.
         # "strict vs tolerant CE".
         EPS_ABS_CE_STRICT = float(self.eps_ce_strict)
         def _ce_strict(vd, vp):
@@ -2590,7 +2580,7 @@ class UCDecomp4b:
             # Tighten μ_p / μ_m UBs for free lines via auxiliary LPs over a
             # McCormick LP relaxation of m.  Provably valid (cannot exclude any
             # exact-feasible point); shrinks the spatial-B&B box on b·μ when
-            # bilinear_exact=True.  See DECOMP_OBBT_offload.md.
+            # bilinear_exact=True.
             if self.obbt:
                 self._obbt_root(
                     m, master_vars, patterns,
@@ -2619,7 +2609,7 @@ class UCDecomp4b:
                 # MIPFocus: 1 = find incumbents (default), 3 = focus on the bound
                 # (ObjBound) — better for raising the LB when a good incumbent is
                 # already supplied by the warm start (exact MIQCP on IEEE 14/57,
-                # where the LB is the bottleneck).  See DECOMP_state.md
+                # where the LB is the bottleneck).
                 # "Master-MIP scaling is the lever".
                 m.Params.MIPFocus     = self.master_mip_focus
                 m.Params.NumericFocus = 2   # extra care with near-degenerate numerics
@@ -2723,13 +2713,13 @@ class UCDecomp4b:
                         termination_reason = f"master_status_{m.Status}"
                         break
 
-                    # --- LB stagnation diagnostic (DECOMP_lb_stagnation.md §4) -----
+                    # --- LB stagnation diagnostic ---------------------------------
                     # ObjBound is the formal CCG lower bound; ObjVal is the
                     # incumbent upper bound on the master MIP.  Solving the LP
                     # relaxation explicitly isolates the root-LP contribution to
                     # ObjBound — if ObjBound ≈ Root LP across iterations while
-                    # new KKT blocks are being added, the LP is being absorbed by
-                    # fractional z's (bigM looseness) instead of tightening.
+                    # new pattern blocks are being added, the bound is not
+                    # tightening and the spatial branching does the work.
                     if self.verbose:
                         try:
                             ob = float(m.ObjBound)
@@ -2817,7 +2807,7 @@ class UCDecomp4b:
                 # pattern's cut excludes b_k) and can push the cap below the true
                 # strict optimum.  We still add that pattern below and keep
                 # iterating; once the pattern set is complete, b_k's gap → 0 and
-                # passes this gate.  See DECOMP_state.md "strict vs tolerant CE".
+                # passes this gate. 
                 if _ce_strict(vd, vp):
                     is_new_best = Fk < self.best_F - 1e-9
                     self._update_incumbent(b_k, Fk, vp, vd)
@@ -2888,7 +2878,7 @@ class UCDecomp4b:
                 # master-MIP-SCALING limit, not a pattern-source limit; relabel it
                 # so the two are not conflated (the lever is more master time /
                 # tighter OBBT / better params, not a new pattern source).  See
-                # DECOMP_state.md "Master-MIP scaling is the lever".
+                # Master-MIP scaling is the lever.
                 if sol_p is None:
                     termination_reason = "sp1_infeasible"
                     break
@@ -2938,7 +2928,7 @@ class UCDecomp4b:
                 # by name into the main master m as MIP start.  Section 4a showed
                 # the cut is nearly binding at b_hat (cut_slack ≈ 1e-11), so
                 # without this complete start B&B cannot navigate to the
-                # feasible region (see DECOMP_state.md).
+                # feasible region.
                 if _b_hint_sol is not None:
                     self._inject_mip_start(m, master_vars, self.b_hat_hint,
                                            _b_hint_sol, u_init)

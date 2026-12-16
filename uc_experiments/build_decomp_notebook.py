@@ -345,12 +345,12 @@ cells.append(code(
 cells.append(factual_cell("39"))
 cells.append(factual_cell("57"))
 
-# big-M header
-cells.append(md("---\n## Section 3 · Big-M calibration\n\nEstimate `big_M_mu` as 10× the maximum LP dual on fmax/fmin constraints at b₀."))
+# dual-bound header
+cells.append(md("---\n## Section 3 · Big-M calibration\n\nEstimate `y_bar` as 10× the maximum LP dual on fmax/fmin constraints at b₀."))
 
-# big-M cell
+# dual-bound cell
 cells.append(code(
-    "def estimate_big_M_mu(DATA, idx, cvec, b0, u_init, p_init, on_t, off_t, multiplier=10.0):\n"
+    "def estimate_y_bar(DATA, idx, cvec, b0, u_init, p_init, on_t, off_t, multiplier=10.0):\n"
     "    from uc_master_relax_4b import build_uc_relax_master_varfmax_4b\n"
     "    bL = b0 * 0.5; bU = b0 * 2.0\n"
     "    b_all = list(range(len(DATA.lines)))\n"
@@ -370,22 +370,22 @@ cells.append(code(
     "                try: max_pi = max(max_pi, abs(c.Pi))\n"
     "                except Exception: pass\n"
     "    m.dispose()\n"
-    "    big_M = multiplier * max(max_pi, 1.0)\n"
-    '    print(f"  max|dual_fmax|={max_pi:.4f}  big_M_mu={big_M:.2f}")\n'
-    "    return big_M\n"
+    "    y_bar = multiplier * max(max_pi, 1.0)\n"
+    '    print(f"  max|dual_fmax|={max_pi:.4f}  y_bar={y_bar:.2f}")\n'
+    "    return y_bar\n"
     "\n"
     "\n"
-    'print("Calibrating big-M ...")\n'
-    "big_M_mu_14 = estimate_big_M_mu(DATA_14, idx_14, cvec_14, b0_14, u_init_14, p_init_14, on_t_14, off_t_14)\n"
-    "big_M_mu_39 = estimate_big_M_mu(DATA_39, idx_39, cvec_39, b0_39, u_init_39, p_init_39, on_t_39, off_t_39)\n"
-    "big_M_mu_57 = estimate_big_M_mu(DATA_57, idx_57, cvec_57, b0_57, u_init_57, p_init_57, on_t_57, off_t_57)\n"
-    'print(f"big_M_mu: 14={big_M_mu_14:.1f}  39={big_M_mu_39:.1f}  57={big_M_mu_57:.1f}")\n'
+    'print("Calibrating the dual bound y_bar ...")\n'
+    "y_bar_14 = estimate_y_bar(DATA_14, idx_14, cvec_14, b0_14, u_init_14, p_init_14, on_t_14, off_t_14)\n"
+    "y_bar_39 = estimate_y_bar(DATA_39, idx_39, cvec_39, b0_39, u_init_39, p_init_39, on_t_39, off_t_39)\n"
+    "y_bar_57 = estimate_y_bar(DATA_57, idx_57, cvec_57, b0_57, u_init_57, p_init_57, on_t_57, off_t_57)\n"
+    'print(f"y_bar: 14={y_bar_14:.1f}  39={y_bar_39:.1f}  57={y_bar_57:.1f}")\n'
 ))
 
 # DECOMP header
 # ── helper generators ────────────────────────────────────────────────────────
 
-def decomp_cell(g, big_M_mult=1.0, time_limit=300,
+def decomp_cell(g, y_barlt=1.0, time_limit=300,
                 master_out=0, max_iter=15, suffix="",
                 use_bs_hint=True, seed_patterns=False,
                 bilinear_exact=True, obbt=False,
@@ -425,11 +425,11 @@ def decomp_cell(g, big_M_mult=1.0, time_limit=300,
         f"    oracle=oracle_{g}, data=DATA_{g}, idx=idx_{g}, cvec=cvec_{g},\n"
         f"    foil_extra_constr_fn=foil_fn_{g},\n"
         f"    b0=b0_{g}, b_bounds=(bL_{g}, bU_{g}), b_free_idx=b_free_idx_{g},\n"
-        f"    big_M_mu=big_M_mu_{g},\n"
+        f"    y_bar=y_bar_{g},\n"
         f"    eps_weak=1e-3, eps_obj=1e-3, max_iter={max_iter},\n"
         f"    output_flag=0, verbose=True, w=w_{g},\n"
         f'    checkpoint_path="{ckpt}",\n'
-        f"    big_M_multiplier={big_M_mult},\n"
+        f"    y_bar_multiplier={y_barlt},\n"
         f"    master_time_limit={time_limit},\n"
         f"    master_output_flag={master_out},\n"
         f"    master_mip_gap=1e-4,\n"
@@ -449,7 +449,7 @@ def decomp_cell(g, big_M_mult=1.0, time_limit=300,
         f'F_opt={{{res}[\'F_opt\']:.4f}} iters={{{res}[\'iterations\']}} '
         f'cert={{{res}[\'certified\']}} gap={{{res}[\'gap\']:.4f}} '
         f'LB={{{res}[\'master_LB\']:.4f}}  patterns={{{res}[\'seen_patterns\']}}  '
-        f'big_M_mult={big_M_mult}")\n'
+        f'y_barlt={y_barlt}")\n'
     )
 
 def bs_preprocess_cell(g, voll, max_nodes=200):
@@ -608,19 +608,19 @@ cells.append(md(
 
 # IEEE 14 strongdual
 cells.append(md("### 4d.1 · IEEE 14-bus — McCormick"))
-cells.append(decomp_cell("14", big_M_mult=1.0, time_limit=900,
+cells.append(decomp_cell("14", y_barlt=1.0, time_limit=900,
                           master_out=1, max_iter=15, suffix="_sd",
                           bilinear_exact=False))
 
 # IEEE 39 strongdual
 cells.append(md("### 4d.2 · IEEE 39-bus — McCormick"))
-cells.append(decomp_cell("39", big_M_mult=1.0, time_limit=900,
+cells.append(decomp_cell("39", y_barlt=1.0, time_limit=900,
                           master_out=1, max_iter=15, suffix="_sd",
                           bilinear_exact=False))
 
 # IEEE 57 strongdual
 cells.append(md("### 4d.3 · IEEE 57-bus — McCormick"))
-cells.append(decomp_cell("57", big_M_mult=1.0, time_limit=900,
+cells.append(decomp_cell("57", y_barlt=1.0, time_limit=900,
                           master_out=1, max_iter=15, suffix="_sd",
                           bilinear_exact=False))
 
@@ -699,23 +699,22 @@ cells.append(md(
     "for 120s→900s→1800s) — diminishing returns, so the genuine next lever is "
     "**per-node OBBT** (tighten μ inside the B&B tree, not just at the root), not more "
     "wall-clock.  All LBs are VALID and strict.  Results in `res_14_obbt`, "
-    "`res_39_obbt`, `res_57_obbt`.  See `DECOMP_state.md` (\"Root OBBT\", \"Master-MIP "
-    "scaling is the lever\", \"Enriched seeding CERTIFIES IEEE 39\")."
+    "`res_39_obbt`, `res_57_obbt`. "
 ))
 cells.append(md("### 4g.1 · IEEE 14-bus — exact + OBBT (lean master, MIPFocus=3) — master-scaling-bound"))
-cells.append(decomp_cell("14", big_M_mult=1.0, time_limit=900,
+cells.append(decomp_cell("14", y_barlt=1.0, time_limit=900,
                           master_out=1, max_iter=4, suffix="_obbt",
                           seed_patterns=True,
                           bilinear_exact=True, obbt=True, master_mip_focus=3,
                           seed_interp=0))
 cells.append(md("### 4g.2 · IEEE 39-bus — exact + OBBT + interior seeds — **CERTIFIES 0.00%**"))
-cells.append(decomp_cell("39", big_M_mult=1.0, time_limit=900,
+cells.append(decomp_cell("39", y_barlt=1.0, time_limit=900,
                           master_out=1, max_iter=6, suffix="_obbt",
                           seed_patterns=True,
                           bilinear_exact=True, obbt=True, master_mip_focus=3,
                           seed_interp=3))
 cells.append(md("### 4g.3 · IEEE 57-bus — exact + OBBT (lean master, MIPFocus=3) — master-scaling-bound"))
-cells.append(decomp_cell("57", big_M_mult=1.0, time_limit=900,
+cells.append(decomp_cell("57", y_barlt=1.0, time_limit=900,
                           master_out=1, max_iter=4, suffix="_obbt",
                           seed_patterns=True,
                           bilinear_exact=True, obbt=True, master_mip_focus=3,

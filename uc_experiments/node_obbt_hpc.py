@@ -5,7 +5,7 @@ The node-OBBT solver (`UCDecomp4b._solve_master_spatial_obbt`) certifies by
 partitioning the shared b-box and taking `global_LB = min over boxes of each
 box's Gurobi ObjBound`. That reduction is over INDEPENDENT subproblems, so it
 maps directly onto a Slurm job array: each box is one job; an aggregator takes
-the min. See `DECOMP_formulation_and_optimality.md` §7.5.
+the min. See the paper, Appendix A.
 
 VALIDITY (unchanged from the in-process driver):
   * The boxes are an EXHAUSTIVE partition of the root b-box ⇒
@@ -205,7 +205,7 @@ def _make_decomp(g, bL_box, bU_box, budget, seed_interp, max_iter,
         oracle=g["oracle"], data=g["DATA"], idx=g["idx"], cvec=g["cvec"],
         foil_extra_constr_fn=g["foil_fn"],
         b0=g["b0"], b_bounds=(bL_box, bU_box), b_free_idx=g["free_idx"],
-        big_M_mu=1e4, eps_obj=1e-3, max_iter=max_iter,
+        y_bar=1e4, eps_obj=1e-3, max_iter=max_iter,
         verbose=True, w=g["w"],
         master_time_limit=budget, master_output_flag=int(os.environ.get("CE_MASTER_LOG", "0")), master_mip_gap=1e-4,
         b_hat_hint=b_hint, seed_patterns=True, seed_interp=seed_interp,

@@ -75,9 +75,9 @@ print(f"      OK ({time.time()-t0:.1f}s)  "
 # --------- Section 2b: rebuild foil_fn_14 (IEEE 14 has the no-shed wrapper) ---
 foil_fn_14 = make_foil_fn_14(DATA_14, E_factual_14, ALPHA)
 
-# --------- Section 3: big_M_mu calibration ---------
+# --------- Section 3: y_bar calibration ---------
 t0 = time.time()
-print("[3/6] big_M_mu calibration ...")
+print("[3/6] y_bar calibration ...")
 from uc_master_relax_4b import build_uc_relax_master_varfmax_4b
 from uc_pipeline import set_objective_from_cvec
 _bL_relax = b0_14 * 0.5
@@ -102,8 +102,8 @@ if _m_relax.Status == 2:
             except Exception:
                 pass
 _m_relax.dispose()
-big_M_mu_14 = 10.0 * max(_max_pi, 1.0)
-print(f"      OK ({time.time()-t0:.1f}s)  max|dual_fmax|={_max_pi:.2f}  big_M_mu={big_M_mu_14:.2f}")
+y_bar_14 = 10.0 * max(_max_pi, 1.0)
+print(f"      OK ({time.time()-t0:.1f}s)  max|dual_fmax|={_max_pi:.2f}  y_bar={y_bar_14:.2f}")
 
 # --------- Section 4: oracle construction (no solve here) ---------
 oracle_14 = UCWeakWCEOracle(
@@ -145,7 +145,7 @@ cache = {
     "bL_14":          bL_14,
     "bU_14":          bU_14,
     "w_14":           w_14,
-    "big_M_mu_14":    big_M_mu_14,
+    "y_bar_14":    y_bar_14,
     "b_hat_14":       b_hat_14,
     "F_bs_14":        F_bs_14,
     "solFoil_bhat_14": solFoil_bhat_14,
