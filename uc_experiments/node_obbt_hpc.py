@@ -47,34 +47,80 @@ from _decomp_repro_helpers import (
 
 ALPHA = float(os.environ.get("CE_ALPHA", "0.10"))
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Data")
-_FNAME = {"14": "ieee14_enhanced.json", "39": "ieee39_newengland.json",
-          "57": "ieee57_uc_matpower.json"}
+# Network files. Revision 1 uses the corrected networks built from PGLib
+# (build_pglib_networks.py). CE_NET=submitted selects the first-submission files.
+_NET = os.environ.get("CE_NET", "pglib")
+_FNAME = ({"14": "ieee14_pglib.json", "39": "ieee39_pglib.json",
+           "57": "ieee57_pglib.json", "118": "ieee118_pglib.json"} if _NET == "pglib" else
+          {"14": "ieee14_enhanced.json", "39": "ieee39_newengland.json",
+           "57": "ieee57_uc_matpower.json", "118": "ieee118_pglib.json"})
 # Per-grid quick_setup — MUST MATCH build_decomp_notebook.py / _smoke_strongdual.py.
 # carbon_price=0.0 on all grids (carbon-free campaign).
+# IEEE 118 (revision 1): network rebuilt from PGLib by build_ieee118_pglib.py. Its
+# renewable availability is scaled by CE_REN_SCALE (default below) so the renewable
+# share is comparable with IEEE 57, and its initial state is periodic (see build_grid).
 _SETUP = {
     "14": dict(carbon_price=0.0, voll=20_000.0, slack_bus=None),
     "39": dict(carbon_price=0.0, voll=20_000.0, slack_bus=None),
     "57": dict(carbon_price=0.0, voll=500.0,    slack_bus=0),
+    "118": dict(carbon_price=0.0, voll=20_000.0, slack_bus=None),
 }
+_REN_SCALE_DEFAULT = {"118": 3.0}
+
+
+def _revision_env():
+    """Revision-1 knobs, recorded in every result file. Defaults = published setup.
+      CE_WEIGHTS   formula | uniform | no_react | no_cap | no_util  (line weights)
+      CE_CARBON    carbon price ($/tCO2) in the dispatch objective. The emissions cap
+                   stays ABSOLUTE, (1-alpha) x emissions of the ZERO-price factual.
+      CE_REN_SCALE renewable availability multiplier (IEEE 118 only by default)."""
+    return dict(CE_WEIGHTS=os.environ.get("CE_WEIGHTS", "formula"),
+                CE_CARBON=float(os.environ.get("CE_CARBON", "0")),
+                CE_REN_SCALE=os.environ.get("CE_REN_SCALE"))
 
 
 def build_grid(grid):
     """Replicate the standard per-grid setup; return everything needed to build
     a UCDecomp4b plus the b-box and the run() kwargs."""
     fn = os.path.join(DATA_DIR, _FNAME[grid])
-    DATA, idx, cvec, b0, u_init, p_init, on_t, off_t = quick_setup(fn, **_SETUP[grid])
+    rev = _revision_env()
+    setup = dict(_SETUP[grid])
+    rs = rev["CE_REN_SCALE"] or _REN_SCALE_DEFAULT.get(grid)
+    if rs is not None:
+        setup["ren_scaling"] = float(rs)
+
+    def _setup(carbon):
+        return quick_setup(fn, **dict(setup, carbon_price=carbon))
+
+    DATA, idx, cvec, b0, u_init, p_init, on_t, off_t = _setup(0.0)
     if grid == "57":
         nG = len(DATA.gens)
         u_init = [0] * nG; p_init = [0.0] * nG; on_t = [0] * nG; off_t = [0] * nG
         u_init[0] = 1; p_init[0] = DATA.gens[0].Pmax; on_t[0] = DATA.gens[0].UT
     T = int(DATA.T)
-    _, solF, _ = solve_uc_with_cost_4b(
-        data=DATA, idx=idx, cvec=cvec, window_size=T, per_bus_neutrality=True,
-        u_init=u_init, p_init=p_init, on_time_init=on_t, off_time_init=off_t,
-        output_flag=0,
-    )
+    _uc = lambda D, I, C, ui, pi, on, off: solve_uc_with_cost_4b(
+        data=D, idx=I, cvec=C, window_size=T, per_bus_neutrality=True,
+        u_init=ui, p_init=pi, on_time_init=on, off_time_init=off, output_flag=0)
+    if grid == "118":
+        # Periodic initial state: the commitment and dispatch of the last hour of a
+        # first solve. All units starting off made hour 0 shed load (cold start).
+        _, s0, _ = _uc(DATA, idx, cvec, u_init, p_init, on_t, off_t)
+        uu = np.round(np.asarray(s0["u"])[:, -1]).astype(int)
+        pp = np.asarray(s0["p"])[:, -1]
+        u_init = [int(v) for v in uu]
+        p_init = [float(pp[i]) if uu[i] else 0.0 for i in range(len(uu))]
+        on_t = [int(g.UT) if uu[i] else 0 for i, g in enumerate(DATA.gens)]
+        off_t = [0 if uu[i] else int(g.DT) for i, g in enumerate(DATA.gens)]
+    _, solF, _ = _uc(DATA, idx, cvec, u_init, p_init, on_t, off_t)
     e = np.array([float(g.emission_rate) for g in DATA.gens])
-    E_fac = float(np.sum(e[:, None] * solF["p"]))
+    E_fac = float(np.sum(e[:, None] * solF["p"]))   # zero-price factual -> absolute cap
+    if rev["CE_CARBON"] > 0.0:
+        # Same instance with a carbon price in the dispatch objective. The cap built
+        # below from E_fac stays the zero-price one (absolute cap, see Comment 3.7).
+        DATA, idx, cvec, b0, _, _, _, _ = _setup(rev["CE_CARBON"])
+        _, solF, _ = _uc(DATA, idx, cvec, u_init, p_init, on_t, off_t)
+        print(f"[build_grid] CE_CARBON={rev['CE_CARBON']:g}: factual emissions "
+              f"{float(np.sum(e[:, None] * solF['p'])):.1f} vs zero-price {E_fac:.1f}", flush=True)
     foil_fn = make_emissions_foil_4b(DATA, alpha=ALPHA, E_factual=E_fac)
     print(f"[build_grid] IEEE{grid} emissions-reduction foil ALPHA={ALPHA:g}", flush=True)
     # Campaign knobs (env-driven; defaults reproduce the certified baseline exactly):
@@ -86,7 +132,16 @@ def build_grid(grid):
     _su = float(os.environ.get("CE_SCALE_UP", "1.2"))
     free_idx, util = get_congested_free_lines(solF, b0, thr=_thr)
     bL, bU = build_b_bounds(b0, free_idx, scale_up=_su, scale_down=_sd)
-    w = make_line_weights(DATA, b0, util=util)
+    wmode = rev["CE_WEIGHTS"]
+    if wmode == "uniform":
+        w = np.ones(len(b0))
+    else:
+        w = make_line_weights(DATA, b0, util=util,
+                              alpha=0.0 if wmode == "no_react" else 1.0,
+                              beta=0.0 if wmode == "no_cap" else 1.0,
+                              gamma=0.0 if wmode == "no_util" else 0.5)
+        if wmode not in ("formula", "no_react", "no_cap", "no_util"):
+            raise ValueError(f"unknown CE_WEIGHTS={wmode}")
     print(f"[build_grid] IEEE{grid}  CE_THR={_thr:g}  box=[{_sd:g},{_su:g}]*b0  "
           f"carbon={float(DATA.carbon_price):g}  free_lines={len(free_idx)}", flush=True)
     oracle = UCWeakWCEOracle(
@@ -263,9 +318,11 @@ def cmd_solve(args):
         best_b=(list(map(float, res["b_hat"])) if res.get("b_hat") is not None else None),
         termination=term,
         box_lo=bx["lo"], box_hi=bx["hi"],
+        audit=res.get("audit"), trace_t_UB_LB=res.get("trace"),
+        revision_env=_revision_env(),
     )
     json.dump(out, open(os.path.join(args.outdir, f"result_{args.box_id:04d}.json"), "w"),
-              indent=2)
+              indent=2, default=float)
     _lb = out["master_LB"]
     print(f"[solve] box {args.box_id}: LB={_lb if _lb is None else format(_lb, '.4f')}  "
           f"best_F={out['best_F']}  term={out['termination']}")

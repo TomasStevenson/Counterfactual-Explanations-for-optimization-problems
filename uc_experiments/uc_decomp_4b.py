@@ -540,6 +540,7 @@ class UCDecomp4b:
         # Bug 9: was max(big_M_mu, VOLL) — used only π_min (= −VOLL) instead of the
         # full π range.
         M_mu    = max(self.big_M_mu, 2.0 * VOLL + 2.0 * _max_c_curt) * _mf
+        self._ybar = M_mu   # the ybar of Assumption 2, reported in the audit
 
         s = f"_{j}"   # variable name suffix
 
@@ -2427,6 +2428,8 @@ class UCDecomp4b:
         # Per-iteration wall clock of the generation loop, for reporting the cost
         # of CCG alone (no bounding phase).  One entry per completed iteration.
         iter_times: List[float] = []
+        # Anytime trace for Revision 1: (wall s since run start, best UB, master LB).
+        trace: List[tuple] = []
 
         try:
             # Warm-start: check b0
@@ -2664,6 +2667,23 @@ class UCDecomp4b:
                     tl_hit = (_spatial.get("status") != "certified")
                 else:
                     _ms_bound = self._solve_master_multistart(m)
+                    # Revision 1 dual audit: largest flow dual at this master solution
+                    # vs its box (Assumption 2). The last master solved is the one kept.
+                    try:
+                        if m.SolCount > 0:
+                            _mx, _ubx, _nat = None, None, 0
+                            for _v in m.getVars():
+                                _n = _v.VarName
+                                # only the boxed duals (free lines, bilinear terms)
+                                if (_n.startswith("mup_") or _n.startswith("mum_")) and _v.UB < 1e20:
+                                    _x, _ub = abs(_v.X), _v.UB
+                                    _mx = _x if _mx is None else max(_mx, _x)
+                                    _ubx = _ub if _ubx is None else max(_ubx, _ub)
+                                    if _ub < 1e20 and _x >= _ub * (1 - 1e-6):
+                                        _nat += 1
+                            self._mu_audit = (_mx, _ubx, _nat)
+                    except Exception as _e:  # audit must never break a run
+                        print(f"[DECOMP] dual audit skipped: {_e!r}", flush=True)
 
                     if m.Status == GRB.INFEASIBLE:
                         if self.verbose:
@@ -2843,6 +2863,7 @@ class UCDecomp4b:
                 # Convergence
                 iter_times.append(time.time() - _t_iter)
                 gap = self.best_F - master_LB
+                trace.append((time.time() - self._t_start, float(self.best_F), float(master_LB)))
                 if self.verbose:
                     print(f"  best_F={self.best_F:.4f}  gap={gap:.4f}  "
                           f"iter_time={iter_times[-1]:.1f}s  "
@@ -2885,10 +2906,13 @@ class UCDecomp4b:
                         if self.verbose:
                             print("  [DECOMP] Cycle detected (master solved to "
                                   "optimality) — missing pattern source.")
-                            self._diagnose_stall(
-                                m, master_vars, b_k, patterns, u_k, vp, vd,
-                                window_size, per_bus_neutrality, p_init, u_init,
-                            )
+                            try:  # diagnostic only, it must never end the run
+                                self._diagnose_stall(
+                                    m, master_vars, b_k, patterns, u_k, vp, vd,
+                                    window_size, per_bus_neutrality, p_init, u_init,
+                                )
+                            except Exception as _e:
+                                print(f"  [STALL] diagnostic skipped: {_e!r}", flush=True)
                         termination_reason = "cycle"
                     break
                 seen.add(pk)
@@ -2973,7 +2997,17 @@ class UCDecomp4b:
             self.time_limit is not None and not _certified
             and _wall is not None and _wall >= self.time_limit - 5.0
         )
+        # Revision 1 audit data. (a) every commitment pattern in the final master,
+        # for the per-pattern complete-recourse check (Assumption 1). (b) the
+        # largest flow dual mu at the last master solution against its box M_box,
+        # the bound ybar of Assumption 2: a ratio well below 1 shows the bound
+        # did not bind at the reported solution.
+        _mu_max, _mu_ub, _mu_at_ub = getattr(self, "_mu_audit", (None, None, 0))
+        _audit = {"patterns_u": [np.asarray(p, int).tolist() for p in patterns],
+                  "mu_max": _mu_max, "mu_box": _mu_ub, "mu_at_box": _mu_at_ub,
+                  "ybar": getattr(self, "_ybar", None)}
         return {
+            "audit": _audit,
             # Best certified CE.  Guaranteed populated iff b_hat_hint was given
             # AND its foil oracle returned a solution (we trust the input was a
             # CE; see "GUARANTEE" block in run() setup).
@@ -3021,4 +3055,5 @@ class UCDecomp4b:
                 and self.best_F < float("inf")
             ),
             "iter_times_s": list(iter_times),
+            "trace": [list(x) for x in trace],
         }
