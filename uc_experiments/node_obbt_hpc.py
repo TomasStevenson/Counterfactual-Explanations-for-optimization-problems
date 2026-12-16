@@ -93,7 +93,7 @@ def build_grid(grid):
         return quick_setup(fn, **dict(setup, carbon_price=carbon))
 
     DATA, idx, cvec, b0, u_init, p_init, on_t, off_t = _setup(0.0)
-    if grid == "57":
+    if grid == "57" and _NET != "pglib":
         nG = len(DATA.gens)
         u_init = [0] * nG; p_init = [0.0] * nG; on_t = [0] * nG; off_t = [0] * nG
         u_init[0] = 1; p_init[0] = DATA.gens[0].Pmax; on_t[0] = DATA.gens[0].UT
@@ -101,8 +101,9 @@ def build_grid(grid):
     _uc = lambda D, I, C, ui, pi, on, off: solve_uc_with_cost_4b(
         data=D, idx=I, cvec=C, window_size=T, per_bus_neutrality=True,
         u_init=ui, p_init=pi, on_time_init=on, off_time_init=off, output_flag=0)
-    if grid == "118":
-        # Periodic initial state: the commitment and dispatch of the last hour of a
+    if grid == "118" or (grid == "57" and _NET == "pglib"):
+        # Periodic initial state (IEEE 118, and the corrected IEEE 57, whose first
+        # unit alone cannot carry hour 0): the commitment and dispatch of the last hour of a
         # first solve. All units starting off made hour 0 shed load (cold start).
         _, s0, _ = _uc(DATA, idx, cvec, u_init, p_init, on_t, off_t)
         uu = np.round(np.asarray(s0["u"])[:, -1]).astype(int)
