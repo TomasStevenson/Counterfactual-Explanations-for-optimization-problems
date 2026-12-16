@@ -74,7 +74,7 @@ with `b3_ncxplain.py`. Cost range +/-25 % (`NCX_BETA=0.25`).
 | Weight sensitivity | add `CE_WEIGHTS=uniform`, `no_react`, `no_cap` or `no_util` |
 
 **Query III (decarbonization planning).** `notebooks/wcep_leftraru/run_i<grid>_<A|b>_dual*.py`
-with the CSV data in the same folder. The mutable range is `WCEP_RHO` (default 0.15).
+with the CSV data in the same folder. These scripts produced Table 3 and the rho sensitivity. The folder `security_constrained_decarbonization_planning/` holds the same case study as one notebook. The mutable range is `WCEP_RHO` (default 0.15).
 Family A lowers synchronous capacity from (1-rho) to 100 % of its value. Family b moves the
 inertia requirements and IBR bounds within +/-rho.
 
