@@ -21,10 +21,8 @@ models.
 │   ├── uc_data_loader.py      #   Test-system loaders (quick_setup)
 │   ├── uc_decomp_4b.py        #   DECOMP solver
 │   ├── uc_branch_sandwich_4b.py, uc_master_relax_4b.py
-│   ├── Data/                  #   IEEE test systems (14 / 30 / 39 / 57 / 118 / 300 bus)
-│   ├── dev/                   #   Diagnostic and reproduction scripts
+│   ├── Data/                  #   Test systems as JSON (all model parameters)
 │   ├── pipeline_results/, bs_results/, benchmark_results/   # committed results
-│   ├── DECOMP_*.md            #   Solver design / state notes (also used as run-time offload state)
 │   └── *.slurm                #   Leftraru batch scripts
 │
 ├── requirements.txt
@@ -33,6 +31,54 @@ models.
 
 Large experiment output dumps (SLURM logs, per-box JSON, `*_a05_*` campaigns) are
 regenerated on the cluster and are intentionally **git-ignored** — see `.gitignore`.
+
+## What the paper uses
+
+This section lists the code and data behind each result of the paper. Files that are
+not listed here are earlier experiments and are not used for any reported result.
+
+**Formulation.** DECOMP solves the master problem with the strong-duality formulation of
+the paper (Proposition 2). The products of line ratings and dual variables are kept exact,
+and Gurobi solves the master as a nonconvex MIQCP (`NonConvex=2`). No big-M or KKT
+complementarity formulation is used. The only bound of this kind is `y_bar`, the bound on
+the flow duals of Assumption 2 (`uc_decomp_4b.py`). Gurobi runs with its default
+feasibility and optimality tolerances and a relative MIP gap of 1e-4, so the guarantee is
+epsilon-global optimality.
+
+**Test systems.** All model parameters (units, costs, ramp rates, minimum up and down
+times, lines, demand, renewable profiles) are in the JSON files under
+`uc_experiments/Data/`.
+
+| System | File | Built by |
+|---|---|---|
+| IEEE 14 | `ieee14_pglib.json` | `build_pglib_networks.py` |
+| IEEE 39 | `ieee39_pglib.json` | `build_pglib_networks.py` |
+| IEEE 57 | `ieee57_pglib.json` | `build_pglib_networks.py` |
+| IEEE 118 | `ieee118_pglib.json` | `build_ieee118_pglib.py` |
+
+The networks (topology, reactances, generator buses) follow the PGLib-OPF cases. The files
+of the first submission (`ieee14_enhanced.json`, `ieee39_newengland.json`,
+`ieee57_uc_matpower.json`) are kept and selected with `CE_NET=submitted`.
+
+**Query I (unit commitment override, NCXplain).** `uc_experiments/run_ncxplain_timing.py`
+with `b3_ncxplain.py`. Cost range +/-25 % (`NCX_BETA=0.25`).
+
+**Query II (line re-rating, DECOMP).** Run from `uc_experiments/`, emissions target
+`CE_ALPHA=0.05`:
+
+| Result | Command |
+|---|---|
+| DECOMP | `python run_ccg.py <14/39/57/118> --time-limit <s>` |
+| Pure Branch-and-Sandwich | `python run_bs.py <grid> --fresh --time-limit <s>` |
+| Single-level Gurobi baseline | `python run_lp_single_level.py <grid> --time-limit <s>` |
+| Weight sensitivity | add `CE_WEIGHTS=uniform`, `no_react`, `no_cap` or `no_util` |
+
+**Query III (decarbonization planning).** `notebooks/wcep_leftraru/run_i<grid>_<A|b>_dual*.py`
+with the CSV data in the same folder. The mutable range is `WCEP_RHO` (default 0.15).
+Family A lowers synchronous capacity from (1-rho) to 100 % of its value. Family b moves the
+inertia requirements and IBR bounds within +/-rho.
+
+All reported runs used the NLHPC Leftraru cluster, 8 cores per job, Gurobi 12.0.2.
 
 ## Dependencies
 
