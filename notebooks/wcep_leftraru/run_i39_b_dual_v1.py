@@ -1,3 +1,5 @@
+import os as _os
+RHO = float(_os.environ.get("WCEP_RHO", "0.15"))  # mutable range rho, paper value 15% (sensitivity: 0.10, 0.20)
 # -*- coding: utf-8 -*-
 # ============================================================
 # PRELUDE batch Leftraru (NLHPC) - agregado automaticamente.
@@ -428,8 +430,8 @@ WCEP_MIPGAP = 5e-3
 WCEP_OUTPUT = 1
 
 # Rangos de mutabilidad para Hreq y xbar
-MUT_LB_FACTOR = 0.85
-MUT_UB_FACTOR = 1.15
+MUT_LB_FACTOR = 1 - RHO
+MUT_UB_FACTOR = 1 + RHO
 
 # Cotas duales heurísticas en las filas donde aparecen parámetros mutables
 USE_DUAL_BOUNDS_FOR_MUTABLE_ROWS = True
