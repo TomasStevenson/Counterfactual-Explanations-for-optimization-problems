@@ -831,8 +831,9 @@ class UCBranchAndSandwichWCE_4b:
                 node_lb = max(self.lb_box_L1(node.bL, node.bU), node.olb)
                 open_node_lbs[node.id] = node_lb  # update with tighter value
 
-                # Prune by incumbent
+                # Prune by incumbent (a pruned node is closed, so it leaves the open set)
                 if self.best_b is not None and node_lb >= self.best_F - self.eps_obj:
+                    open_node_lbs.pop(node.id, None)
                     continue
 
                 # Clip stale Lagrangian LB computed before incumbent improved
@@ -863,10 +864,13 @@ class UCBranchAndSandwichWCE_4b:
                 # Branch and initialise children
                 n1, n2 = self._branch(node)
                 if n1 is None:
-                    continue
+                    continue  # box too small to split: stays open with its bound
 
+                # The children replace the parent in the open set. Each child box
+                # lies inside the parent box, so the parent's bound is valid for it.
+                open_node_lbs.pop(node.id, None)
                 for child in (n1, n2):
-                    child_lb = max(self.lb_box_L1(child.bL, child.bU), 0.0)
+                    child_lb = max(self.lb_box_L1(child.bL, child.bU), node_lb)
                     if self.best_b is not None and child_lb >= self.best_F - self.eps_obj:
                         continue
                     heapq.heappush(heap, (child_lb, tie, child.id, child))
