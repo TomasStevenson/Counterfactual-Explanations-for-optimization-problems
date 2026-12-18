@@ -164,7 +164,11 @@ class UCBranchAndSandwichWCE_4b:
         checkpoint_interval: int = 1,        # save every N nodes
         keepalive_interval: float = 1200.0,  # seconds between pings
         inner_ub_cache_size: int = 1000,
+        int_node_bound: bool = False,
+        int_node_time_limit: float = 120.0,
     ):
+        self.int_node_bound = bool(int_node_bound)
+        self.int_node_time_limit = float(int_node_time_limit)
         self.oracle = oracle
         self.data = data
         self.idx = idx
@@ -467,7 +471,89 @@ class UCBranchAndSandwichWCE_4b:
                     print(f"  [LAG_OLB] +{lag_olb - lp_olb:.4f}  "
                           f"(lp={lp_olb:.4f} -> lag={lag_olb:.4f})")
 
-        return max(lp_olb, lag_olb), b_star
+        olb = max(lp_olb, lag_olb)
+
+        # Integer node bound (opt-in). The LP relaxation above relaxes the
+        # commitment binaries of the desired-set dispatch, and near the factual
+        # ratings it cannot exclude the desired set, so those boxes keep bound 0
+        # however small they get. Here the same node problem is solved with the
+        # binaries kept binary, so Gurobi branches on the commitment variables.
+        if self.int_node_bound and (self.best_b is None
+                                    or olb < self.best_F - self.eps_obj):
+            st, ib, b_int = self._solve_int_bound(
+                window_size, per_bus_neutrality, u_init, p_init, on_t, off_t,
+                node.bL, node.bU, self._node_cost_ub(node),
+                time_limit=self.int_node_time_limit, mip_gap=1e-4)
+            if st == GRB.INFEASIBLE:
+                if self.verbose:
+                    print(f"  [INT_OLB] node={node.id} infeasible -> fathomed")
+                return float("inf"), None
+            if np.isfinite(ib) and ib > olb:
+                if self.verbose:
+                    print(f"  [INT_OLB] node={node.id} {olb:.4f} -> {ib:.4f}")
+                olb = ib
+            if b_int is not None:
+                b_star = b_int
+
+        return olb, b_star
+
+    # ------------------------------------------------------------------
+    # Integer bound over a box [bL, bU]: UC binaries kept binary, hard foil,
+    # sandwich cut cost <= cap + eps_weak. Returns (status, ObjBound, b or None).
+    # Valid: a CE b in the box has a binary foil dispatch with cost
+    # v_D(b) <= v(b) + eps_weak <= v(bL) + eps_weak, since v is nonincreasing in b.
+    # ObjBound is a valid lower bound even when the time limit stops Gurobi.
+    # ------------------------------------------------------------------
+
+    def _solve_int_bound(self, window_size, per_bus_neutrality, u_init, p_init,
+                         on_t, off_t, bL, bU, cap, time_limit, mip_gap):
+        from uc_pipeline import build_network_uc_model, _optimize_with_retry
+        from uc_master_relax_4b import (
+            remove_fixed_fmax_constraints_4b,
+            add_variable_fmax_constraints_4b,
+            build_uc_operating_cost_expr_4b,
+        )
+        m, var = build_network_uc_model(
+            data=self.data, window_size=window_size,
+            per_bus_neutrality=per_bus_neutrality,
+            u_init=u_init, p_init=p_init, on_time_init=on_t, off_time_init=off_t,
+            output_flag=self.output_flag,
+        )
+        nL = len(self.data.lines); T = int(self.data.T)
+        remove_fixed_fmax_constraints_4b(m)
+        bcap = {ell: float(self.b0[ell]) for ell in range(nL)}
+        for ell in self.free:
+            bcap[ell] = m.addVar(lb=float(bL[ell]), ub=float(bU[ell]),
+                                 vtype=GRB.CONTINUOUS, name=f"bcap[{ell}]")
+        add_variable_fmax_constraints_4b(m, var, bcap, nL=nL, T=T)
+        if self.foil_extra is not None:
+            self.foil_extra(m, var)
+        if cap is not None and np.isfinite(cap):
+            cost_expr = build_uc_operating_cost_expr_4b(var, self.idx, self.cvec)
+            m.addConstr(cost_expr <= float(cap) + self.eps_weak, name="sandwich_cut")
+        bp = {ell: m.addVar(lb=0.0, name=f"bp[{ell}]") for ell in self.free}
+        bm = {ell: m.addVar(lb=0.0, name=f"bm[{ell}]") for ell in self.free}
+        for ell in self.free:
+            m.addConstr(bcap[ell] - float(self.b0[ell]) == bp[ell] - bm[ell],
+                        name=f"l1_link[{ell}]")
+        m.setObjective(gp.quicksum(float(self.w[ell]) * (bp[ell] + bm[ell])
+                                   for ell in self.free), GRB.MINIMIZE)
+        m.Params.TimeLimit = float(time_limit)
+        m.Params.OutputFlag = self.output_flag
+        m.Params.MIPGap = float(mip_gap)
+        _optimize_with_retry(m)
+        st = m.Status
+        if st == GRB.INFEASIBLE:
+            m.dispose()
+            return st, float("inf"), None
+        bound = float(m.ObjBound) if np.isfinite(m.ObjBound) else float("-inf")
+        b_sol = None
+        if m.SolCount > 0:
+            b_sol = self.b0.copy()
+            for ell in self.free:
+                b_sol[ell] = float(bcap[ell].X)
+        m.dispose()
+        return st, bound, b_sol
 
     # ------------------------------------------------------------------
     # MIP lower bound (opt-in, called after max_nodes exhausted)
