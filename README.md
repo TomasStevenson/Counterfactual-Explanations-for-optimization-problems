@@ -70,7 +70,6 @@ with `b3_ncxplain.py`. Cost range +/-25 % (`NCX_BETA=0.25`).
 |---|---|
 | DECOMP | `python run_ccg.py <14/39/57/118> --time-limit <s>` |
 | Pure Branch-and-Sandwich | `python run_bs.py <grid> --fresh --time-limit <s>` |
-| Single-level Gurobi baseline | `python run_lp_single_level.py <grid> --time-limit <s>` |
 | Weight sensitivity | add `CE_WEIGHTS=uniform`, `no_react`, `no_cap` or `no_util` |
 
 **Query III (decarbonization planning).** `notebooks/wcep_leftraru/run_i<grid>_<A|b>_dual*.py`
