@@ -1,3 +1,5 @@
+import os as _os
+RHO = float(_os.environ.get("WCEP_RHO", "0.15"))  # mutable range rho, paper value 15% (sensitivity: 0.10, 0.20)
 # -*- coding: utf-8 -*-
 # ============================================================
 # PRELUDE batch Leftraru (NLHPC) - agregado automaticamente.
@@ -338,7 +340,7 @@ WCEP_OUTPUT = 1
 WCEP_TIME_LIMIT = 5 * 60 * 60  # 5 horas
 
 # Pmax_sync_ce solo puede reducirse hasta -15%; no se inventa capacidad.
-P_SYNC_LB_FACTOR = 0.85
+P_SYNC_LB_FACTOR = 1 - RHO
 P_SYNC_UB_FACTOR = 1.00
 
 # ============================================================

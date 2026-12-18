@@ -1,3 +1,5 @@
+import os as _os
+RHO = float(_os.environ.get("WCEP_RHO", "0.15"))  # mutable range rho, paper value 15% (sensitivity: 0.10, 0.20)
 # -*- coding: utf-8 -*-
 # ============================================================
 # PRELUDE batch Leftraru (NLHPC) - agregado automaticamente.
@@ -325,7 +327,7 @@ alpha_H = 2.0
 alpha_Xbar = 1.0
 
 # Si quieres objetivo porcentual, cambia esto a True
-USE_PERCENT_OBJECTIVE = True
+USE_PERCENT_OBJECTIVE = False
 
 Y_OBJECTIVE_MODE = "penalty"
 TIEBREAKER_CTX_WEIGHT = 1e-9
@@ -551,13 +553,13 @@ xbar_ce = w.addVars(M, lb=0.0, name="xbar_ce")
 
 for y in Y:
     base = Hreq_base[y]
-    w.addConstr(Hreq_ce[y] >= 0.85 * base, name=f"adm_lb_Hreq[{y}]")
-    w.addConstr(Hreq_ce[y] <= 1.15 * base, name=f"adm_ub_Hreq[{y}]")
+    w.addConstr(Hreq_ce[y] >= (1 - RHO) * base, name=f"adm_lb_Hreq[{y}]")
+    w.addConstr(Hreq_ce[y] <= (1 + RHO) * base, name=f"adm_ub_Hreq[{y}]")
 
 for m in M:
     base = xbar_base[m]
-    w.addConstr(xbar_ce[m] >= 0.85 * base, name=f"adm_lb_xbar[{m}]")
-    w.addConstr(xbar_ce[m] <= 1.15 * base, name=f"adm_ub_xbar[{m}]")
+    w.addConstr(xbar_ce[m] >= (1 - RHO) * base, name=f"adm_lb_xbar[{m}]")
+    w.addConstr(xbar_ce[m] <= (1 + RHO) * base, name=f"adm_ub_xbar[{m}]")
 
 # ------------------------------------------------------------
 # Factibilidad primal Ax >= b

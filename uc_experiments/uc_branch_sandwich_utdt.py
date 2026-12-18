@@ -391,11 +391,11 @@ class UCBranchAndSandwichUTDT:
             if self.verbose:
                 print(f"  [INNER_UB] init node={node.id}: {self.best_inner_ub:.2f}")
 
-        # Inner fathom: LP cost already exceeds sandwich cut
-        if node.inner_lb > self.best_inner_ub + self.eps_obj:
-            if self.verbose:
-                print(f"  [FATHOM-INNER] node={node.id}")
-            node.olb = float("inf")
+        # No inner fathoming: the only valid inner UB for this box is
+        # node.inner_ub, and node.inner_lb <= node.inner_ub by construction,
+        # so a per-box test can never fire. The old test compared against the
+        # global self.best_inner_ub, a minimum over OTHER boxes, which is not
+        # an upper bound here and made the prune unsound.
 
     # ── Main loop ─────────────────────────────────────────────────────────
 

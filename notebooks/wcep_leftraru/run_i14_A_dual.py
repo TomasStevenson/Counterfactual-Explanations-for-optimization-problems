@@ -1,3 +1,5 @@
+import os as _os
+RHO = float(_os.environ.get("WCEP_RHO", "0.15"))  # mutable range rho, paper value 15% (sensitivity: 0.10, 0.20)
 # -*- coding: utf-8 -*-
 # ============================================================
 # PRELUDE batch Leftraru (NLHPC) - agregado automaticamente.
@@ -323,7 +325,7 @@ EPSILON_CO2_FRACTION = 0.90
 alpha_Psync = 1.0
 
 # Si quieres objetivo porcentual, cambia esto a True
-USE_PERCENT_OBJECTIVE = True
+USE_PERCENT_OBJECTIVE = False
 
 Y_OBJECTIVE_MODE = "penalty"
 TIEBREAKER_CTX_WEIGHT = 1e-9
@@ -539,7 +541,7 @@ Pmax_sync_ce = w.addVars(GS, lb=0.0, name="Pmax_sync_ce")
 
 for g in GS:
     base = Pmax_sync_base[g]
-    w.addConstr(Pmax_sync_ce[g] >= 0.85 * base, name=f"adm_lb_Psync[{g}]")
+    w.addConstr(Pmax_sync_ce[g] >= (1 - RHO) * base, name=f"adm_lb_Psync[{g}]")
     w.addConstr(Pmax_sync_ce[g] <= 1.00 * base, name=f"adm_ub_Psync[{g}]")
 
 # ------------------------------------------------------------

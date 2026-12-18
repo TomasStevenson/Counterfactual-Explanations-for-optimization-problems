@@ -83,11 +83,23 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.environ.get("NCX_DATA_DIR", os.path.join(_HERE, "Data"))
 OUT_DIR = os.environ.get("NCX_OUT_DIR", "ncx_results")
 
+# Mutable cost box, +/- BETA of each factual coefficient. The paper reported
+# beta=0.9 (+/-90%); the supervisor asked for a tighter, more interpretable box
+# and it was set to 0.25 (+/-25%). Overridable so both can be reproduced:
+#   NCX_BETA=0.9 python run_ncxplain_timing.py
+BETA = float(os.environ.get("NCX_BETA", "0.25"))
+
+# Network files: corrected PGLib networks (revision 1) unless CE_NET=submitted.
+_PG = os.environ.get("CE_NET", "pglib") == "pglib"
+_NETF = {"14": "ieee14_pglib.json" if _PG else "ieee14_enhanced.json",
+         "39": "ieee39_pglib.json" if _PG else "ieee39_newengland.json",
+         "57": "ieee57_pglib.json" if _PG else "ieee57_uc_matpower.json"}
+
 EXPERIMENTS = [
-    dict(grid="14", json="ieee14_enhanced.json",
-         gen=1, status="ON",  times=[17, 18],     beta=0.9),
-    dict(grid="39", json="ieee39_newengland.json",
-         gen=5, status="ON",  times=[17, 18, 19], beta=0.9),
+    dict(grid="14", json=_NETF["14"],
+         gen=1, status="ON",  times=[17, 18],     beta=BETA),
+    dict(grid="39", json=_NETF["39"],
+         gen=5, status="ON",  times=[17, 18, 19], beta=BETA),
     # 57: de-commit G0 at the evening peak. The old "commit G5" foil only admits
     # the degenerate -100% no-load waiver (G5 commits at zero output, so only a
     # free commitment is optimal); with beta=0.9 it is MP_INFEASIBLE. The
@@ -96,9 +108,17 @@ EXPERIMENTS = [
     # cut path is tie-sensitive across solver environments; the Leftraru run of
     # this same case converged after 1 cut to a coarser CE (dist 15.92). Both are
     # valid weak CEs; the paper reports the better (smaller-distance) one.
-    dict(grid="57", json="ieee57_uc_matpower.json",
-         gen=0, status="OFF", times=[17, 18],     beta=0.9),
+    dict(grid="57", json=_NETF["57"],
+         gen=0, status="OFF", times=[17, 18],     beta=BETA),
 ]
+
+# Corrected networks (revision 1): the factual commitment changed, so the IEEE 14 and
+# IEEE 57 overrides of the first submission are already met by the factual (distance 0).
+# Closest equivalents: IEEE 14 commits the same unit G1 in the two hours after it now
+# shuts down. IEEE 57 de-commits G6 (519 MW, bus 12) at the evening peak. IEEE 39 is kept.
+if _PG:
+    EXPERIMENTS[0].update(gen=1, status="ON", times=[19, 20])
+    EXPERIMENTS[2].update(gen=6, status="OFF", times=[17, 18])
 
 # Same configuration as NCXplain_3grids.ipynb (carbon-free; +-/percentage box).
 QUICK_SETUP_KW = dict(carbon_price=0.0, curt_penalty=1000.0,

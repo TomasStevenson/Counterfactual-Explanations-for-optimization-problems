@@ -22,7 +22,7 @@ import os, json, argparse, shutil, time, csv, socket, datetime
 import numpy as np
 import gurobipy as gp
 
-from node_obbt_hpc import build_grid, ALPHA
+from node_obbt_hpc import build_grid, ALPHA, _revision_env
 from uc_branch_sandwich_4b import UCBranchAndSandwichWCE_4b
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -51,7 +51,7 @@ def _make_viol_fn(DATA, E_factual):
 
 def main():
     ap = argparse.ArgumentParser(description="Run the live Branch-&-Sandwich phase")
-    ap.add_argument("grid", choices=["14", "39", "57"])
+    ap.add_argument("grid", choices=["14", "39", "57", "118"])
     ap.add_argument("--max-nodes", type=int, default=300,
                     help="B&S node budget per invocation (checkpoints every node; resumable)")
     ap.add_argument("--fresh", action="store_true",
@@ -138,6 +138,8 @@ def main():
             "gap_pct":         gap_pct,
             "certified":       bool(res.get("certified")),
             "stop_reason":     res.get("stop_reason"),
+            "trace_t_UB_LB":   res.get("trace"),
+            "revision_env":    _revision_env(),
             "nodes":           res.get("nodes"),
             "max_nodes":       args.max_nodes,
             "time_limit_s":    args.time_limit,
