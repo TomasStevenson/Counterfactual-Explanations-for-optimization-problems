@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # 14/57 dedupe so lean is better. Overridable via CE_SEED_INTERP (env) to sweep
 # IEEE 14, whose bU-fallback DECOMP stalls at the trivial corner without interior
 # patterns b0+a(bU-b0) — the "missing pattern" stall the seeds were built for.
-SEED_INTERP = {"14": 0, "39": 3, "57": 0}
+SEED_INTERP = {"14": 0, "39": 3, "57": 0, "118": 0}
 
 
 def _seed_interp(grid):
@@ -36,8 +36,14 @@ def _seed_interp(grid):
     return int(ov) if ov else SEED_INTERP.get(grid, 0)
 
 
-def run_bs_phase(grid, max_nodes, fresh=True):
-    """Phase 1 — run B&S live, writing bs_<grid>_checkpoint.json (the hint)."""
+def run_bs_phase(grid, max_nodes, fresh=True, time_limit=None):
+    """Phase 1 — run B&S live, writing bs_<grid>_checkpoint.json (the hint).
+
+    time_limit (s) caps the warm start by WALL CLOCK instead of node count. Equal
+    node budgets are not equal effort: 250 nodes is 2820s on IEEE 39 and 2613s on
+    IEEE 57 but only 1013s on IEEE 14, so the hardest instance gets the weakest hint
+    and its master then carries a poor cutoff. None keeps the original node-only
+    behaviour exactly."""
     g = build_grid(grid)
     ckpt = os.path.join(HERE, f"bs_{grid}_checkpoint.json")
     if fresh and os.path.exists(ckpt):
@@ -56,7 +62,7 @@ def run_bs_phase(grid, max_nodes, fresh=True):
     return bs.run(window_size=rk["window_size"], per_bus_neutrality=rk["per_bus_neutrality"],
                   u_init=rk["u_init"], p_init=rk["p_init"],
                   on_t=rk["on_time_init"], off_t=rk["off_time_init"],
-                  compute_final_mip_lb=False)
+                  compute_final_mip_lb=False, time_limit=time_limit)
 
 
 def load_cached_bs(grid):

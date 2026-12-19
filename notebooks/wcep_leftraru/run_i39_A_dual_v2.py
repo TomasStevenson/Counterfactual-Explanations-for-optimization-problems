@@ -416,7 +416,7 @@ EPSILON_CO2_FRACTION = 0.90
 alpha_Psync = 1.0
 
 # Si quieres objetivo porcentual, cambia esto a True
-USE_PERCENT_OBJECTIVE = True
+USE_PERCENT_OBJECTIVE = False
 
 Y_OBJECTIVE_MODE = "penalty"
 TIEBREAKER_CTX_WEIGHT = 1e-9

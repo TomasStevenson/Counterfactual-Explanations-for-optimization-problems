@@ -1,3 +1,5 @@
+import os as _os
+RHO = float(_os.environ.get("WCEP_RHO", "0.15"))  # mutable range rho, paper value 15% (sensitivity: 0.10, 0.20)
 # -*- coding: utf-8 -*-
 # ============================================================
 # PRELUDE batch Leftraru (NLHPC) - agregado automaticamente.
@@ -339,10 +341,10 @@ WCEP_OUTPUT = 1
 WCEP_TIME_LIMIT = 5 * 60 * 60  # 5 horas
 
 # Hreq_ce y xbar_ce varían ±15%
-HREQ_LB_FACTOR = 0.85
-HREQ_UB_FACTOR = 1.15
-XBAR_LB_FACTOR = 0.85
-XBAR_UB_FACTOR = 1.15
+HREQ_LB_FACTOR = 1 - RHO
+HREQ_UB_FACTOR = 1 + RHO
+XBAR_LB_FACTOR = 1 - RHO
+XBAR_UB_FACTOR = 1 + RHO
 
 # ============================================================
 # 1) PREPARACIÓN GENERAL IEEE57

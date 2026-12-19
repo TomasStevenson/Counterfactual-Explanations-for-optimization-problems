@@ -601,15 +601,16 @@ class UCBranchAndSandwichMatrix:
             if self.verbose:
                 print(f"    [INNER_UB] global best_inner_ub={self.best_inner_ub:.4f}")
 
-        # Inner fathoming
-        if node.inner_lb > self.best_inner_ub + self.eps_obj:
-            if self.verbose:
-                print(f"    [FATHOM-INNER] node={node.id}")
-            node.olb = float("inf")
-            return
+        # No inner fathoming: the only valid inner UB for this box is
+        # node.inner_ub, and node.inner_lb <= node.inner_ub by construction,
+        # so a per-box test can never fire. The old test compared against the
+        # global self.best_inner_ub, a minimum over OTHER boxes, which is not
+        # an upper bound here and made the prune unsound.
 
+        # Sandwich cut cap: must upper-bound the inner value over THIS box, so
+        # it is node.inner_ub (= the cost at the tightest corner), never the
+        # global self.best_inner_ub.
         cost_ub = min(
-            self.best_inner_ub,
             node.inner_ub        if np.isfinite(node.inner_ub)        else float("inf"),
             node.parent_inner_ub if np.isfinite(node.parent_inner_ub) else float("inf"),
         )
@@ -702,12 +703,6 @@ class UCBranchAndSandwichMatrix:
                     f"inner=[{node.inner_lb:.2f},{node.inner_ub:.2f}]  "
                     f"bestF={self.best_F:.4f}  gLB={gLB:.4f}  gap={gap_pct:.1f}%"
                 )
-
-            # Inner fathoming
-            if node.inner_lb > self.best_inner_ub + self.eps_obj:
-                if self.verbose:
-                    print(f"  [FATHOM-INNER] node={node.id}")
-                continue
 
             # OUB: try all candidates
             any_ok = False

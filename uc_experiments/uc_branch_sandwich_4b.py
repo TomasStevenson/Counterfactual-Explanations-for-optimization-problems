@@ -299,6 +299,25 @@ class UCBranchAndSandwichWCE_4b:
         return result
 
     # ------------------------------------------------------------------
+    # Sandwich cut cap for one node.
+    #
+    # Must upper-bound the inner value over THIS node's box: a leader-feasible
+    # b certifies itself with a foil dispatch costing v_foil(b) <= v_plain(b),
+    # so a smaller cap cuts feasible points out of the master and inflates the
+    # OLB. v_plain is nonincreasing in b (bcap enters only as -b <= f <= b), so
+    # node.inner_ub = v_plain(node.bL) is the max over the box; the parent's is
+    # valid but weaker. self.best_inner_ub is a global minimum over boxes, is
+    # NOT an upper bound on this box, and must never be used here.
+    # ------------------------------------------------------------------
+
+    def _node_cost_ub(self, node) -> Optional[float]:
+        cost_ub = min(
+            node.inner_ub        if np.isfinite(node.inner_ub)        else float("inf"),
+            node.parent_inner_ub if np.isfinite(node.parent_inner_ub) else float("inf"),
+        )
+        return cost_ub if np.isfinite(cost_ub) else None
+
+    # ------------------------------------------------------------------
     # LP OLB: relaxed master with hard foil + sandwich cut
     # ------------------------------------------------------------------
 
@@ -306,12 +325,7 @@ class UCBranchAndSandwichWCE_4b:
                       u_init, p_init, on_t, off_t,
                       warm_start_b=None) -> Tuple[float, Optional[np.ndarray]]:
 
-        cost_ub = min(
-            self.best_inner_ub,
-            node.inner_ub        if np.isfinite(node.inner_ub)        else float("inf"),
-            node.parent_inner_ub if np.isfinite(node.parent_inner_ub) else float("inf"),
-        )
-        cost_ub = cost_ub if np.isfinite(cost_ub) else None
+        cost_ub = self._node_cost_ub(node)
 
         m, var, bcap = build_uc_relax_master_varfmax_4b(
             data=self.data, idx=self.idx, cvec=self.cvec,
@@ -369,12 +383,7 @@ class UCBranchAndSandwichWCE_4b:
         if self.foil_violation_expr_fn is None:
             return float("-inf")
 
-        cost_ub = min(
-            self.best_inner_ub,
-            node.inner_ub        if np.isfinite(node.inner_ub)        else float("inf"),
-            node.parent_inner_ub if np.isfinite(node.parent_inner_ub) else float("inf"),
-        )
-        cost_ub = cost_ub if np.isfinite(cost_ub) else None
+        cost_ub = self._node_cost_ub(node)
 
         m, var, bcap = build_uc_relax_master_varfmax_4b(
             data=self.data, idx=self.idx, cvec=self.cvec,
@@ -527,11 +536,14 @@ class UCBranchAndSandwichWCE_4b:
         if self.foil_extra is not None:
             self.foil_extra(m, var)
 
-        # Sandwich cut: prevents trivially cheap infeasible dispatch
-        if np.isfinite(self.best_inner_ub):
+        # Sandwich cut over the FULL domain [bL0, bU0]: the valid cap is the
+        # inner value at the tightest corner, v_plain(bL0), since v_plain is
+        # nonincreasing in b. (Cached by the oracle, the root already paid for it.)
+        v_root, _, _ = self.oracle.solve_plain(self.bL0)
+        if v_root is not None and np.isfinite(v_root):
             cost_expr = build_uc_operating_cost_expr_4b(var, self.idx, self.cvec)
             m.addConstr(
-                cost_expr <= float(self.best_inner_ub),
+                cost_expr <= float(v_root),
                 name="sandwich_cut",
             )
 
@@ -677,11 +689,10 @@ class UCBranchAndSandwichWCE_4b:
             if self.verbose:
                 print(f"  [INNER_UB] best_inner_ub={self.best_inner_ub:.4f}")
 
-        if node.inner_lb > self.best_inner_ub + self.eps_obj:
-            if self.verbose:
-                print(f"  [FATHOM-INNER] node={node.id} at init")
-            node.olb = float("inf")
-            return
+        # No inner fathoming. The only valid inner UB for this box is
+        # node.inner_ub, and node.inner_lb <= node.inner_ub by construction, so
+        # a per-box test can never fire. The old test fired only because it used
+        # the global self.best_inner_ub, which is not valid here.
 
         olb, b_star    = self._solve_olb_relax(
             node, window_size, per_bus_neutrality, u_init, p_init, on_t, off_t,
@@ -776,6 +787,8 @@ class UCBranchAndSandwichWCE_4b:
 
         nodes_processed = 0
         certified = False
+        # Anytime trace for Revision 1: (wall s, best UB, global LB) at each node.
+        trace = []
 
         try:
             while heap and nodes_processed < self.max_nodes:
@@ -784,6 +797,7 @@ class UCBranchAndSandwichWCE_4b:
                 global_LB = min(open_node_lbs.values()) if open_node_lbs else float("inf")
                 if self.best_b is not None:
                     global_LB = min(global_LB, self.best_F)
+                trace.append((_time.perf_counter() - t_start, float(self.best_F), float(global_LB)))
 
                 if self.best_b is not None and global_LB >= self.best_F - self.eps_obj:
                     if self.verbose:
@@ -837,12 +851,6 @@ class UCBranchAndSandwichWCE_4b:
                     print(f"[BS] node={node.id:04d} olb={node.olb:.4f} "
                           f"inner=[{node.inner_lb:.2f},{node.inner_ub:.2f}] "
                           f"bestF={self.best_F:.4f} gLB={gLB:.4f} gap={gap_pct:.1f}%")
-
-                # Inner fathoming (re-checked with latest best_inner_ub)
-                if node.inner_lb > self.best_inner_ub + self.eps_obj:
-                    if self.verbose:
-                        print(f"  [FATHOM-INNER] node={node.id}")
-                    continue
 
                 # OUB: test candidate b vectors
                 any_oub_ok = False
@@ -935,6 +943,8 @@ class UCBranchAndSandwichWCE_4b:
             "mip_lb_used":    mip_lb_used,
             "stop_reason":    stop_reason,
             "wall_time_s":    _time.perf_counter() - t_start,
+            "trace":          [list(x) for x in trace]
+                              + [[_time.perf_counter() - t_start, float(self.best_F), float(global_LB)]],
         }
 
     # ------------------------------------------------------------------
@@ -946,9 +956,9 @@ class UCBranchAndSandwichWCE_4b:
             self.best_v_foil  = vD
             if self.verbose:
                 print(f"  [INC] {label}: F={Fb:.4f} v={vp:.3f} v_D={vD:.3f}")
-        # #3 — v_plain at ANY accepted foil-feasible point is a valid inner UB:
-        # it's the UC cost at a concrete b vector, so c^T z <= v_plain always
-        # holds at that b. Using it as sandwich cut tightens all future OLBs.
+        # v_plain at an accepted foil-feasible point is a valid inner UB AT THAT
+        # b, and nowhere else. Tracked for reporting and checkpoint continuity
+        # only: never use it as a cost cap in another node (see _node_cost_ub).
         if vp is not None and vp < self.best_inner_ub:
             self.best_inner_ub = float(vp)
             if self.verbose:
