@@ -1,0 +1,18 @@
+Loaded: ieee57_pglib.json
+  Buses: 57  |  Lines: 80  |  T: 24h
+  Generators: 7  |  Renewables: 5
+  System peak demand: 1250.8 MW
+  Total renewable capacity: 976.0 MW
+  Carbon price: 0.0 $/tCO2
+Set parameter LicenseID to value 178361
+Set parameter GURO_PAR_SPECIAL
+Set parameter TokenServer to value "licencias"
+Set parameter Threads to value 8
+Set parameter NodefileStart to value 9
+Set parameter NodefileDir to value "/tmp/gurobi_nodefiles"
+Read parameters from file gurobi.env
+[build_grid] IEEE57 emissions-reduction foil ALPHA=0.02
+[build_grid] IEEE57  CE_THR=0.75  box=[1,1.2]*b0  carbon=0  free_lines=6
+E_factual run=12434.756173 now=12434.756173
+Set parameter MIPGap to value 0
+RESULT {"grid": "57", "v_plain": 1211954.7378206516, "v_foil": 1211954.7378206516, "diff": 0.0, "secs": 0.8264601230621338}
