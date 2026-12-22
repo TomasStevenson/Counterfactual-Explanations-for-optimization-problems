@@ -293,7 +293,7 @@ class UCBranchAndSandwichWCE_4b:
     def _compute_inner_ub(self, node, window_size, per_bus_neutrality,
                           u_init, p_init, on_t, off_t) -> float:
         b_worst = node.bL.copy() if self.b_worst_is_bL else node.bU.copy()
-        key = tuple(np.round(b_worst[self.free], 4))
+        key = tuple(np.round(b_worst[self.free], 9))
         cached = self._inner_ub_cache.get(key)
         if cached is not None:
             return cached

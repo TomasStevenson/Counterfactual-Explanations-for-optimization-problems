@@ -55,7 +55,7 @@ class UCWeakWCEOracle:
     def __init__(self, data, cvec, idx, window_size, per_bus_neutrality,
                  u_init, p_init, on_t, off_t,
                  foil_extra_constr_fn=None, output_flag=0,
-                 time_limit=None, cache_decimals=3):
+                 time_limit=None, cache_decimals=9):
         self.data = data
         self.cvec = np.asarray(cvec, float)
         self.idx = idx
