@@ -71,6 +71,8 @@ def main():
                     help="time limit (s) of each integer node bound; its ObjBound stays valid")
     ap.add_argument("--eps-b", type=float, default=1.0,
                     help="smallest box width (MW) that B&S still splits (published runs: 1.0)")
+    ap.add_argument("--eps-obj", type=float, default=1e-3,
+                    help="pruning and stopping tolerance on the distance F")
     ap.add_argument("--results", default=None,
                     help="directory to write the D2 record: bs_result_<grid>.json + append bs_results.csv")
     args = ap.parse_args()
@@ -91,7 +93,7 @@ def main():
         foil_extra_constr_fn=g["foil_fn"],
         b0=g["b0"], b_bounds=(np.array(g["bL"], float), np.array(g["bU"], float)),
         b_free_idx=g["free_idx"],
-        eps_b=args.eps_b, eps_obj=1e-3, eps_weak=1e-3,
+        eps_b=args.eps_b, eps_obj=args.eps_obj, eps_weak=1e-3,
         max_nodes=args.max_nodes,
         relax_cost_ub=None, master_time_limit=None,
         output_flag=0, verbose=True, w=g["w"],
