@@ -1,0 +1,802 @@
+script=run_i118_A_padm.py host=mn016 start=2026-12-23T14:42:16-03:00
+[TIMING] gp.Model.optimize instrumentado (wall + Runtime por solve)
+Sets definidos: |B|=118, |T|=4, |G|=14 (|GS|=5, |M|=9, |GE|=5)
+Red: |L|=186
+cap_total = 103.8252  MaxR = 543.1035
+D_peak = {1: 1272.6, 2: 1336.23, 3: 1399.86}
+Hreq = {1: 36.3388, 2: 38.1558, 3: 39.9727}
+Rreq = {1: 217.2414, 2: 217.2414, 3: 217.2414}
+⚠️ No existe d_fw desde el FW corregido. Lo reconstruyo automáticamente.
+Factor demanda reconstruido = 1.00000000
+
+======================================================================
+REFERENCIAS USADAS POR PADM-W + WCEP IEEE118
+======================================================================
+Referencia demanda: d_fw
+Referencia Hreq   : Hreq_fw reconstruido automáticamente: 0.28/0.35 = 0.800000
+Cotas Pmax_sync_ce: [0.85, 1.00] alrededor de Pmax_base
+Hreq queda fijo en Hreq_base/well-posed
+Año 1: Hreq original = 36.338828 | Hreq_base/well-posed = 29.071062
+Año 2: Hreq original = 38.155769 | Hreq_base/well-posed = 30.524615
+Año 3: Hreq original = 39.972711 | Hreq_base/well-posed = 31.978168
+
+======================================================================
+COTAS DUALES IEEE118
+======================================================================
+UB_H    = 324200000.000000
+UB_sync = 10000.000000
+Bus slack usado: 1
+Bus slack usado: 1
+
+======================================================================
+CLASIFICACIÓN PADM-W IEEE118 - FORMULACIÓN ORIGINAL
+======================================================================
+N° filas primales acopladas   : 60
+N° filas primales separables  : 13755
+N° columnas duales acopladas  : 60
+N° columnas duales separables : 9123
+
+✅ Filas acopladas esperadas: solo sync_ub_.
+
+======================================================================
+INICIO PADM-W ETAPA 1: FACTIBILIDAD
+======================================================================
+use_true_objective = False
+
+Inicializando Y=(z,lambda)...
+Set parameter LicenseID to value 178361
+Set parameter GURO_PAR_SPECIAL
+Set parameter TokenServer to value "licencias"
+Set parameter Threads to value 8
+Read parameters from file gurobi.env
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.55s gurobi_runtime=0.55s
+
+Chequeo inicial:
+J(theta)       = 0.00000000
+Max primal     = 1.336e-10
+Max dual       = 2.597e+02
+Strong duality = 0.000e+00
+
+######################################################################
+PADM-W ETAPA 1: FACTIBILIDAD | OUTER k = 0
+######################################################################
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.51s gurobi_runtime=0.51s
+k=00, l=00 | Phi=2.448807e+05, J=2.797929e+01, p_all=2.30e-11, d_all=2.60e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.60e+02, dtheta=2.80e+01, dz=2.97e+02, dyd=5.31e+01, dphi=7.15e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.54s gurobi_runtime=0.54s
+k=00, l=01 | Phi=2.448807e+05, J=5.595859e+01, p_all=2.61e-12, d_all=2.60e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.60e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.31e+01, dphi=4.25e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.58s gurobi_runtime=0.58s
+k=00, l=02 | Phi=2.448807e+05, J=2.797929e+01, p_all=4.49e-11, d_all=2.60e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.60e+02, dtheta=2.80e+01, dz=1.56e+02, dyd=5.51e+00, dphi=5.55e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.55s gurobi_runtime=0.55s
+k=00, l=03 | Phi=2.448807e+05, J=5.595859e+01, p_all=2.61e-12, d_all=2.60e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.60e+02, dtheta=2.80e+01, dz=1.56e+02, dyd=5.51e+00, dphi=5.55e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.58s gurobi_runtime=0.58s
+k=00, l=04 | Phi=2.448807e+05, J=2.797929e+01, p_all=4.49e-11, d_all=2.60e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.60e+02, dtheta=2.80e+01, dz=1.56e+02, dyd=5.51e+00, dphi=5.55e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.54s gurobi_runtime=0.54s
+k=00, l=05 | Phi=2.448807e+05, J=5.595859e+01, p_all=2.61e-12, d_all=2.60e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.60e+02, dtheta=2.80e+01, dz=1.56e+02, dyd=5.51e+00, dphi=5.55e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.58s gurobi_runtime=0.58s
+k=00, l=06 | Phi=2.448807e+05, J=2.797929e+01, p_all=4.49e-11, d_all=2.60e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.60e+02, dtheta=2.80e+01, dz=1.56e+02, dyd=5.51e+00, dphi=5.55e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.54s gurobi_runtime=0.54s
+k=00, l=07 | Phi=2.448807e+05, J=5.595859e+01, p_all=2.61e-12, d_all=2.60e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.60e+02, dtheta=2.80e+01, dz=1.56e+02, dyd=5.51e+00, dphi=5.55e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.58s gurobi_runtime=0.57s
+k=00, l=08 | Phi=2.448807e+05, J=2.797929e+01, p_all=4.49e-11, d_all=2.60e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.60e+02, dtheta=2.80e+01, dz=1.56e+02, dyd=5.51e+00, dphi=5.55e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.81s gurobi_runtime=0.80s
+k=00, l=09 | Phi=2.448807e+05, J=5.595859e+01, p_all=2.61e-12, d_all=2.60e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.60e+02, dtheta=2.80e+01, dz=1.56e+02, dyd=5.51e+00, dphi=5.55e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.58s gurobi_runtime=0.58s
+k=00, l=10 | Phi=2.448807e+05, J=2.797929e+01, p_all=4.49e-11, d_all=2.60e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.60e+02, dtheta=2.80e+01, dz=1.56e+02, dyd=5.51e+00, dphi=5.55e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.54s gurobi_runtime=0.54s
+k=00, l=11 | Phi=2.448807e+05, J=5.595859e+01, p_all=2.61e-12, d_all=2.60e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.60e+02, dtheta=2.80e+01, dz=1.56e+02, dyd=5.51e+00, dphi=5.55e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.59s gurobi_runtime=0.58s
+k=00, l=12 | Phi=2.448807e+05, J=2.797929e+01, p_all=4.49e-11, d_all=2.60e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.60e+02, dtheta=2.80e+01, dz=1.56e+02, dyd=5.51e+00, dphi=5.55e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.54s gurobi_runtime=0.54s
+k=00, l=13 | Phi=2.448807e+05, J=5.595859e+01, p_all=2.61e-12, d_all=2.60e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.60e+02, dtheta=2.80e+01, dz=1.56e+02, dyd=5.51e+00, dphi=5.55e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.58s gurobi_runtime=0.58s
+k=00, l=14 | Phi=2.448807e+05, J=2.797929e+01, p_all=4.49e-11, d_all=2.60e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.60e+02, dtheta=2.80e+01, dz=1.56e+02, dyd=5.51e+00, dphi=5.55e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.54s gurobi_runtime=0.54s
+k=00, l=15 | Phi=2.448807e+05, J=5.595859e+01, p_all=2.61e-12, d_all=2.60e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.60e+02, dtheta=2.80e+01, dz=1.56e+02, dyd=5.51e+00, dphi=5.55e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.58s gurobi_runtime=0.58s
+k=00, l=16 | Phi=2.448807e+05, J=2.797929e+01, p_all=4.49e-11, d_all=2.60e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.60e+02, dtheta=2.80e+01, dz=1.56e+02, dyd=5.51e+00, dphi=5.55e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.54s gurobi_runtime=0.54s
+k=00, l=17 | Phi=2.448807e+05, J=5.595859e+01, p_all=2.61e-12, d_all=2.60e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.60e+02, dtheta=2.80e+01, dz=1.56e+02, dyd=5.51e+00, dphi=5.55e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.58s gurobi_runtime=0.58s
+k=00, l=18 | Phi=2.448807e+05, J=2.797929e+01, p_all=4.49e-11, d_all=2.60e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.60e+02, dtheta=2.80e+01, dz=1.56e+02, dyd=5.51e+00, dphi=5.55e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.54s gurobi_runtime=0.54s
+k=00, l=19 | Phi=2.448807e+05, J=5.595859e+01, p_all=2.61e-12, d_all=2.60e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.60e+02, dtheta=2.80e+01, dz=1.56e+02, dyd=5.51e+00, dphi=5.55e-09
+
+----------------------------------------------------------------------
+PADM-W ETAPA 1: FACTIBILIDAD | Chequeo fin outer k=0
+----------------------------------------------------------------------
+J(theta)             = 55.95858650
+Max primal all       = 2.615e-12
+Max dual all         = 2.597e+02
+Strong duality       = 1.907e-06
+Max primal coupled   = 1.137e-13
+Max dual coupled     = 2.597e+02
+rho_max              = 5.000e+02
+mu_max               = 5.000e+02
+
+Actualización penalizaciones:
+rho actualizadas: 0
+mu actualizadas : 3
+
+######################################################################
+PADM-W ETAPA 1: FACTIBILIDAD | OUTER k = 1
+######################################################################
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.52s gurobi_runtime=0.52s
+k=01, l=00 | Phi=2.565417e+05, J=2.797929e+01, p_all=3.28e-10, d_all=2.72e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.72e+02, dtheta=2.80e+01, dz=2.09e+02, dyd=4.00e+01, dphi=4.76e-01
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.52s gurobi_runtime=0.51s
+k=01, l=01 | Phi=2.565417e+05, J=2.797929e+01, p_all=2.05e-12, d_all=2.72e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=2.72e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=4.00e+01, dphi=1.86e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.49s gurobi_runtime=0.48s
+k=01, l=02 | Phi=2.565417e+05, J=5.595859e+01, p_all=3.17e-12, d_all=2.72e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.72e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=1.68e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.49s gurobi_runtime=0.49s
+k=01, l=03 | Phi=2.565417e+05, J=5.595859e+01, p_all=3.17e-12, d_all=2.72e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.72e+02, dtheta=0.00e+00, dz=0.00e+00, dyd=0.00e+00, dphi=0.00e+00
+Inner loop converge en l=3.
+
+----------------------------------------------------------------------
+PADM-W ETAPA 1: FACTIBILIDAD | Chequeo fin outer k=1
+----------------------------------------------------------------------
+J(theta)             = 55.95858650
+Max primal all       = 3.171e-12
+Max dual all         = 2.721e+02
+Strong duality       = 0.000e+00
+Max primal coupled   = 0.000e+00
+Max dual coupled     = 2.721e+02
+rho_max              = 5.000e+02
+mu_max               = 1.000e+03
+
+Actualización penalizaciones:
+rho actualizadas: 0
+mu actualizadas : 3
+
+######################################################################
+PADM-W ETAPA 1: FACTIBILIDAD | OUTER k = 2
+######################################################################
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.45s
+k=02, l=00 | Phi=2.693688e+05, J=5.595859e+01, p_all=4.54e-11, d_all=2.86e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.86e+02, dtheta=0.00e+00, dz=2.32e+02, dyd=5.33e+01, dphi=4.75e-01
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.45s
+k=02, l=01 | Phi=2.693688e+05, J=2.797929e+01, p_all=7.58e-11, d_all=2.86e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=5.17e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=02, l=02 | Phi=2.693688e+05, J=5.595859e+01, p_all=4.54e-11, d_all=2.86e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=5.17e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=02, l=03 | Phi=2.693688e+05, J=2.797929e+01, p_all=7.58e-11, d_all=2.86e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=5.17e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=02, l=04 | Phi=2.693688e+05, J=5.595859e+01, p_all=4.54e-11, d_all=2.86e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=5.17e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=02, l=05 | Phi=2.693688e+05, J=2.797929e+01, p_all=7.58e-11, d_all=2.86e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=5.17e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=02, l=06 | Phi=2.693688e+05, J=5.595859e+01, p_all=4.54e-11, d_all=2.86e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=5.17e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=02, l=07 | Phi=2.693688e+05, J=2.797929e+01, p_all=7.58e-11, d_all=2.86e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=5.17e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.47s gurobi_runtime=0.46s
+k=02, l=08 | Phi=2.693688e+05, J=5.595859e+01, p_all=4.54e-11, d_all=2.86e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=5.17e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=02, l=09 | Phi=2.693688e+05, J=2.797929e+01, p_all=7.58e-11, d_all=2.86e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=5.17e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=02, l=10 | Phi=2.693688e+05, J=5.595859e+01, p_all=4.54e-11, d_all=2.86e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=5.17e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=02, l=11 | Phi=2.693688e+05, J=2.797929e+01, p_all=7.58e-11, d_all=2.86e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=5.17e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=02, l=12 | Phi=2.693688e+05, J=5.595859e+01, p_all=4.54e-11, d_all=2.86e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=5.17e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.47s gurobi_runtime=0.47s
+k=02, l=13 | Phi=2.693688e+05, J=2.797929e+01, p_all=7.58e-11, d_all=2.86e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=5.17e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=02, l=14 | Phi=2.693688e+05, J=5.595859e+01, p_all=4.54e-11, d_all=2.86e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=5.17e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=02, l=15 | Phi=2.693688e+05, J=2.797929e+01, p_all=7.58e-11, d_all=2.86e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=5.17e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=02, l=16 | Phi=2.693688e+05, J=5.595859e+01, p_all=4.54e-11, d_all=2.86e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=5.17e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.47s gurobi_runtime=0.46s
+k=02, l=17 | Phi=2.693688e+05, J=2.797929e+01, p_all=7.58e-11, d_all=2.86e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=5.17e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=02, l=18 | Phi=2.693688e+05, J=5.595859e+01, p_all=4.54e-11, d_all=2.86e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=5.17e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.47s gurobi_runtime=0.46s
+k=02, l=19 | Phi=2.693688e+05, J=2.797929e+01, p_all=7.58e-11, d_all=2.86e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=5.17e-10
+
+----------------------------------------------------------------------
+PADM-W ETAPA 1: FACTIBILIDAD | Chequeo fin outer k=2
+----------------------------------------------------------------------
+J(theta)             = 27.97929325
+Max primal all       = 7.577e-11
+Max dual all         = 2.857e+02
+Strong duality       = 1.907e-06
+Max primal coupled   = 0.000e+00
+Max dual coupled     = 2.857e+02
+rho_max              = 5.000e+02
+mu_max               = 1.000e+03
+
+Actualización penalizaciones:
+rho actualizadas: 0
+mu actualizadas : 3
+
+######################################################################
+PADM-W ETAPA 1: FACTIBILIDAD | OUTER k = 3
+######################################################################
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.52s gurobi_runtime=0.51s
+k=03, l=00 | Phi=2.937844e+05, J=5.595859e+01, p_all=3.18e-12, d_all=2.94e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=2.94e+02, dtheta=2.80e+01, dz=2.32e+02, dyd=5.33e+01, dphi=4.55e-01
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.52s gurobi_runtime=0.52s
+k=03, l=01 | Phi=2.937844e+05, J=5.595859e+01, p_all=3.18e-12, d_all=2.94e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=2.94e+02, dtheta=0.00e+00, dz=0.00e+00, dyd=0.00e+00, dphi=0.00e+00
+Inner loop converge en l=1.
+
+----------------------------------------------------------------------
+PADM-W ETAPA 1: FACTIBILIDAD | Chequeo fin outer k=3
+----------------------------------------------------------------------
+J(theta)             = 55.95858650
+Max primal all       = 3.183e-12
+Max dual all         = 2.938e+02
+Strong duality       = 1.907e-06
+Max primal coupled   = 0.000e+00
+Max dual coupled     = 2.938e+02
+rho_max              = 5.000e+02
+mu_max               = 1.000e+03
+
+Actualización penalizaciones:
+rho actualizadas: 0
+mu actualizadas : 2
+
+######################################################################
+PADM-W ETAPA 1: FACTIBILIDAD | OUTER k = 4
+######################################################################
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.45s gurobi_runtime=0.45s
+k=04, l=00 | Phi=3.423081e+05, J=5.595859e+01, p_all=3.18e-12, d_all=3.42e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=3.42e+02, dtheta=0.00e+00, dz=3.71e+02, dyd=5.33e+01, dphi=4.17e-01
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.44s gurobi_runtime=0.44s
+k=04, l=01 | Phi=3.423081e+05, J=2.797929e+01, p_all=1.47e-10, d_all=3.42e+02, sd=0.00e+00, p_coup=1.14e-13, d_coup=3.42e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=5.42e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.39s gurobi_runtime=0.39s
+k=04, l=02 | Phi=3.423081e+05, J=2.797929e+01, p_all=8.98e-12, d_all=3.42e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=3.42e+02, dtheta=2.80e+01, dz=3.17e+02, dyd=4.00e+01, dphi=6.88e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.45s gurobi_runtime=0.45s
+k=04, l=03 | Phi=3.423081e+05, J=5.595859e+01, p_all=3.18e-12, d_all=3.42e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=3.42e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=6.34e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.43s gurobi_runtime=0.43s
+k=04, l=04 | Phi=3.423081e+05, J=2.797929e+01, p_all=1.47e-10, d_all=3.42e+02, sd=0.00e+00, p_coup=1.14e-13, d_coup=3.42e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=5.42e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.39s gurobi_runtime=0.39s
+k=04, l=05 | Phi=3.423081e+05, J=2.797929e+01, p_all=8.98e-12, d_all=3.42e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=3.42e+02, dtheta=2.80e+01, dz=3.17e+02, dyd=4.00e+01, dphi=6.88e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.45s
+k=04, l=06 | Phi=3.423081e+05, J=5.595859e+01, p_all=3.18e-12, d_all=3.42e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=3.42e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=6.34e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.43s gurobi_runtime=0.42s
+k=04, l=07 | Phi=3.423081e+05, J=2.797929e+01, p_all=1.47e-10, d_all=3.42e+02, sd=0.00e+00, p_coup=1.14e-13, d_coup=3.42e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=5.42e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.39s gurobi_runtime=0.38s
+k=04, l=08 | Phi=3.423081e+05, J=2.797929e+01, p_all=8.98e-12, d_all=3.42e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=3.42e+02, dtheta=2.80e+01, dz=3.17e+02, dyd=4.00e+01, dphi=6.88e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.45s gurobi_runtime=0.45s
+k=04, l=09 | Phi=3.423081e+05, J=5.595859e+01, p_all=3.18e-12, d_all=3.42e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=3.42e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=6.34e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.43s gurobi_runtime=0.42s
+k=04, l=10 | Phi=3.423081e+05, J=2.797929e+01, p_all=1.47e-10, d_all=3.42e+02, sd=0.00e+00, p_coup=1.14e-13, d_coup=3.42e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=5.42e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.40s gurobi_runtime=0.40s
+k=04, l=11 | Phi=3.423081e+05, J=2.797929e+01, p_all=8.98e-12, d_all=3.42e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=3.42e+02, dtheta=2.80e+01, dz=3.17e+02, dyd=4.00e+01, dphi=6.88e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.45s gurobi_runtime=0.45s
+k=04, l=12 | Phi=3.423081e+05, J=5.595859e+01, p_all=3.18e-12, d_all=3.42e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=3.42e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=6.34e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.43s gurobi_runtime=0.42s
+k=04, l=13 | Phi=3.423081e+05, J=2.797929e+01, p_all=1.47e-10, d_all=3.42e+02, sd=0.00e+00, p_coup=1.14e-13, d_coup=3.42e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=5.42e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.39s gurobi_runtime=0.38s
+k=04, l=14 | Phi=3.423081e+05, J=2.797929e+01, p_all=8.98e-12, d_all=3.42e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=3.42e+02, dtheta=2.80e+01, dz=3.17e+02, dyd=4.00e+01, dphi=6.88e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.45s gurobi_runtime=0.44s
+k=04, l=15 | Phi=3.423081e+05, J=5.595859e+01, p_all=3.18e-12, d_all=3.42e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=3.42e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=6.34e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.43s gurobi_runtime=0.42s
+k=04, l=16 | Phi=3.423081e+05, J=2.797929e+01, p_all=1.47e-10, d_all=3.42e+02, sd=0.00e+00, p_coup=1.14e-13, d_coup=3.42e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=5.42e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.38s gurobi_runtime=0.38s
+k=04, l=17 | Phi=3.423081e+05, J=2.797929e+01, p_all=8.98e-12, d_all=3.42e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=3.42e+02, dtheta=2.80e+01, dz=3.17e+02, dyd=4.00e+01, dphi=6.88e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.45s gurobi_runtime=0.45s
+k=04, l=18 | Phi=3.423081e+05, J=5.595859e+01, p_all=3.18e-12, d_all=3.42e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=3.42e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=6.34e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.43s gurobi_runtime=0.42s
+k=04, l=19 | Phi=3.423081e+05, J=2.797929e+01, p_all=1.47e-10, d_all=3.42e+02, sd=0.00e+00, p_coup=1.14e-13, d_coup=3.42e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=5.42e-10
+
+----------------------------------------------------------------------
+PADM-W ETAPA 1: FACTIBILIDAD | Chequeo fin outer k=4
+----------------------------------------------------------------------
+J(theta)             = 27.97929325
+Max primal all       = 1.469e-10
+Max dual all         = 3.423e+02
+Strong duality       = 0.000e+00
+Max primal coupled   = 1.137e-13
+Max dual coupled     = 3.423e+02
+rho_max              = 5.000e+02
+mu_max               = 1.000e+03
+
+Actualización penalizaciones:
+rho actualizadas: 0
+mu actualizadas : 2
+
+######################################################################
+PADM-W ETAPA 1: FACTIBILIDAD | OUTER k = 5
+######################################################################
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.42s gurobi_runtime=0.41s
+k=05, l=00 | Phi=3.550771e+05, J=2.797929e+01, p_all=1.82e-12, d_all=3.77e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=3.77e+02, dtheta=2.80e+01, dz=3.17e+02, dyd=5.33e+01, dphi=4.81e-01
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.42s gurobi_runtime=0.41s
+k=05, l=01 | Phi=3.550771e+05, J=2.797929e+01, p_all=1.82e-12, d_all=3.77e+02, sd=1.91e-06, p_coup=0.00e+00, d_coup=3.77e+02, dtheta=0.00e+00, dz=0.00e+00, dyd=0.00e+00, dphi=0.00e+00
+Inner loop converge en l=1.
+
+----------------------------------------------------------------------
+PADM-W ETAPA 1: FACTIBILIDAD | Chequeo fin outer k=5
+----------------------------------------------------------------------
+J(theta)             = 27.97929325
+Max primal all       = 1.819e-12
+Max dual all         = 3.766e+02
+Strong duality       = 1.907e-06
+Max primal coupled   = 0.000e+00
+Max dual coupled     = 3.766e+02
+rho_max              = 5.000e+02
+mu_max               = 1.000e+03
+
+Actualización penalizaciones:
+rho actualizadas: 0
+mu actualizadas : 3
+
+######################################################################
+PADM-W ETAPA 1: FACTIBILIDAD | OUTER k = 6
+######################################################################
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.58s gurobi_runtime=0.58s
+k=06, l=00 | Phi=3.719855e+05, J=2.797929e+01, p_all=3.30e-12, d_all=3.95e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=3.95e+02, dtheta=0.00e+00, dz=4.90e+02, dyd=5.33e+01, dphi=4.76e-01
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.57s gurobi_runtime=0.57s
+k=06, l=01 | Phi=3.719855e+05, J=2.797929e+01, p_all=3.30e-12, d_all=3.95e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=3.95e+02, dtheta=0.00e+00, dz=0.00e+00, dyd=0.00e+00, dphi=0.00e+00
+Inner loop converge en l=1.
+
+----------------------------------------------------------------------
+PADM-W ETAPA 1: FACTIBILIDAD | Chequeo fin outer k=6
+----------------------------------------------------------------------
+J(theta)             = 27.97929325
+Max primal all       = 3.297e-12
+Max dual all         = 3.945e+02
+Strong duality       = 0.000e+00
+Max primal coupled   = 0.000e+00
+Max dual coupled     = 3.945e+02
+rho_max              = 5.000e+02
+mu_max               = 1.000e+03
+
+Actualización penalizaciones:
+rho actualizadas: 0
+mu actualizadas : 3
+
+######################################################################
+PADM-W ETAPA 1: FACTIBILIDAD | OUTER k = 7
+######################################################################
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.49s gurobi_runtime=0.48s
+k=07, l=00 | Phi=3.905848e+05, J=2.797929e+01, p_all=5.23e-12, d_all=4.14e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.14e+02, dtheta=0.00e+00, dz=2.40e+02, dyd=4.00e+01, dphi=4.75e-01
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=07, l=01 | Phi=3.905848e+05, J=5.595859e+01, p_all=2.05e-12, d_all=4.14e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.14e+02, dtheta=2.80e+01, dz=5.10e+02, dyd=4.00e+01, dphi=2.37e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.47s gurobi_runtime=0.46s
+k=07, l=02 | Phi=3.905848e+05, J=2.797929e+01, p_all=2.27e-12, d_all=4.14e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.14e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=1.23e+01, dphi=2.62e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.48s gurobi_runtime=0.47s
+k=07, l=03 | Phi=3.905848e+05, J=2.797929e+01, p_all=5.23e-12, d_all=4.14e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.14e+02, dtheta=2.80e+01, dz=5.10e+02, dyd=4.00e+01, dphi=2.42e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.47s gurobi_runtime=0.46s
+k=07, l=04 | Phi=3.905848e+05, J=5.595859e+01, p_all=2.05e-12, d_all=4.14e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.14e+02, dtheta=2.80e+01, dz=5.10e+02, dyd=4.00e+01, dphi=2.37e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=07, l=05 | Phi=3.905848e+05, J=2.797929e+01, p_all=2.27e-12, d_all=4.14e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.14e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=1.23e+01, dphi=2.62e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.49s gurobi_runtime=0.48s
+k=07, l=06 | Phi=3.905848e+05, J=2.797929e+01, p_all=5.23e-12, d_all=4.14e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.14e+02, dtheta=2.80e+01, dz=5.10e+02, dyd=4.00e+01, dphi=2.42e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.47s gurobi_runtime=0.47s
+k=07, l=07 | Phi=3.905848e+05, J=5.595859e+01, p_all=2.05e-12, d_all=4.14e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.14e+02, dtheta=2.80e+01, dz=5.10e+02, dyd=4.00e+01, dphi=2.37e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=07, l=08 | Phi=3.905848e+05, J=2.797929e+01, p_all=2.27e-12, d_all=4.14e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.14e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=1.23e+01, dphi=2.62e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.48s gurobi_runtime=0.48s
+k=07, l=09 | Phi=3.905848e+05, J=2.797929e+01, p_all=5.23e-12, d_all=4.14e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.14e+02, dtheta=2.80e+01, dz=5.10e+02, dyd=4.00e+01, dphi=2.42e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=07, l=10 | Phi=3.905848e+05, J=5.595859e+01, p_all=2.05e-12, d_all=4.14e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.14e+02, dtheta=2.80e+01, dz=5.10e+02, dyd=4.00e+01, dphi=2.37e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=07, l=11 | Phi=3.905848e+05, J=2.797929e+01, p_all=2.27e-12, d_all=4.14e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.14e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=1.23e+01, dphi=2.62e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.47s gurobi_runtime=0.47s
+k=07, l=12 | Phi=3.905848e+05, J=2.797929e+01, p_all=5.23e-12, d_all=4.14e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.14e+02, dtheta=2.80e+01, dz=5.10e+02, dyd=4.00e+01, dphi=2.42e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.47s gurobi_runtime=0.46s
+k=07, l=13 | Phi=3.905848e+05, J=5.595859e+01, p_all=2.05e-12, d_all=4.14e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.14e+02, dtheta=2.80e+01, dz=5.10e+02, dyd=4.00e+01, dphi=2.37e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=07, l=14 | Phi=3.905848e+05, J=2.797929e+01, p_all=2.27e-12, d_all=4.14e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.14e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=1.23e+01, dphi=2.62e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.47s gurobi_runtime=0.47s
+k=07, l=15 | Phi=3.905848e+05, J=2.797929e+01, p_all=5.23e-12, d_all=4.14e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.14e+02, dtheta=2.80e+01, dz=5.10e+02, dyd=4.00e+01, dphi=2.42e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=07, l=16 | Phi=3.905848e+05, J=5.595859e+01, p_all=2.05e-12, d_all=4.14e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.14e+02, dtheta=2.80e+01, dz=5.10e+02, dyd=4.00e+01, dphi=2.37e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.47s gurobi_runtime=0.46s
+k=07, l=17 | Phi=3.905848e+05, J=2.797929e+01, p_all=2.27e-12, d_all=4.14e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.14e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=1.23e+01, dphi=2.62e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.47s gurobi_runtime=0.47s
+k=07, l=18 | Phi=3.905848e+05, J=2.797929e+01, p_all=5.23e-12, d_all=4.14e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.14e+02, dtheta=2.80e+01, dz=5.10e+02, dyd=4.00e+01, dphi=2.42e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.47s gurobi_runtime=0.47s
+k=07, l=19 | Phi=3.905848e+05, J=5.595859e+01, p_all=2.05e-12, d_all=4.14e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.14e+02, dtheta=2.80e+01, dz=5.10e+02, dyd=4.00e+01, dphi=2.37e-09
+
+----------------------------------------------------------------------
+PADM-W ETAPA 1: FACTIBILIDAD | Chequeo fin outer k=7
+----------------------------------------------------------------------
+J(theta)             = 55.95858650
+Max primal all       = 2.046e-12
+Max dual all         = 4.143e+02
+Strong duality       = 0.000e+00
+Max primal coupled   = 0.000e+00
+Max dual coupled     = 4.143e+02
+rho_max              = 5.000e+02
+mu_max               = 1.000e+03
+
+Actualización penalizaciones:
+rho actualizadas: 0
+mu actualizadas : 3
+
+######################################################################
+PADM-W ETAPA 1: FACTIBILIDAD | OUTER k = 8
+######################################################################
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.57s gurobi_runtime=0.56s
+k=08, l=00 | Phi=4.100321e+05, J=2.797929e+01, p_all=5.34e-12, d_all=4.10e+02, sd=3.81e-06, p_coup=0.00e+00, d_coup=4.10e+02, dtheta=2.80e+01, dz=3.82e+02, dyd=4.03e+01, dphi=4.75e-01
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.49s gurobi_runtime=0.49s
+k=08, l=01 | Phi=4.100321e+05, J=2.797929e+01, p_all=3.02e-11, d_all=4.10e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.10e+02, dtheta=2.80e+01, dz=2.99e+02, dyd=4.00e+01, dphi=1.52e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.57s gurobi_runtime=0.56s
+k=08, l=02 | Phi=4.100321e+05, J=2.797929e+01, p_all=5.34e-12, d_all=4.10e+02, sd=3.81e-06, p_coup=0.00e+00, d_coup=4.10e+02, dtheta=2.80e+01, dz=2.99e+02, dyd=4.00e+01, dphi=1.52e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.48s gurobi_runtime=0.48s
+k=08, l=03 | Phi=4.100321e+05, J=2.797929e+01, p_all=3.02e-11, d_all=4.10e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.10e+02, dtheta=2.80e+01, dz=2.99e+02, dyd=4.00e+01, dphi=1.52e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.56s gurobi_runtime=0.56s
+k=08, l=04 | Phi=4.100321e+05, J=2.797929e+01, p_all=5.34e-12, d_all=4.10e+02, sd=3.81e-06, p_coup=0.00e+00, d_coup=4.10e+02, dtheta=2.80e+01, dz=2.99e+02, dyd=4.00e+01, dphi=1.52e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.48s gurobi_runtime=0.47s
+k=08, l=05 | Phi=4.100321e+05, J=2.797929e+01, p_all=3.02e-11, d_all=4.10e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.10e+02, dtheta=2.80e+01, dz=2.99e+02, dyd=4.00e+01, dphi=1.52e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.56s gurobi_runtime=0.55s
+k=08, l=06 | Phi=4.100321e+05, J=2.797929e+01, p_all=5.34e-12, d_all=4.10e+02, sd=3.81e-06, p_coup=0.00e+00, d_coup=4.10e+02, dtheta=2.80e+01, dz=2.99e+02, dyd=4.00e+01, dphi=1.52e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.48s gurobi_runtime=0.48s
+k=08, l=07 | Phi=4.100321e+05, J=2.797929e+01, p_all=3.02e-11, d_all=4.10e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.10e+02, dtheta=2.80e+01, dz=2.99e+02, dyd=4.00e+01, dphi=1.52e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.57s gurobi_runtime=0.56s
+k=08, l=08 | Phi=4.100321e+05, J=2.797929e+01, p_all=5.34e-12, d_all=4.10e+02, sd=3.81e-06, p_coup=0.00e+00, d_coup=4.10e+02, dtheta=2.80e+01, dz=2.99e+02, dyd=4.00e+01, dphi=1.52e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.49s gurobi_runtime=0.48s
+k=08, l=09 | Phi=4.100321e+05, J=2.797929e+01, p_all=3.02e-11, d_all=4.10e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.10e+02, dtheta=2.80e+01, dz=2.99e+02, dyd=4.00e+01, dphi=1.52e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.56s gurobi_runtime=0.55s
+k=08, l=10 | Phi=4.100321e+05, J=2.797929e+01, p_all=5.34e-12, d_all=4.10e+02, sd=3.81e-06, p_coup=0.00e+00, d_coup=4.10e+02, dtheta=2.80e+01, dz=2.99e+02, dyd=4.00e+01, dphi=1.52e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.48s gurobi_runtime=0.48s
+k=08, l=11 | Phi=4.100321e+05, J=2.797929e+01, p_all=3.02e-11, d_all=4.10e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.10e+02, dtheta=2.80e+01, dz=2.99e+02, dyd=4.00e+01, dphi=1.52e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.57s gurobi_runtime=0.56s
+k=08, l=12 | Phi=4.100321e+05, J=2.797929e+01, p_all=5.34e-12, d_all=4.10e+02, sd=3.81e-06, p_coup=0.00e+00, d_coup=4.10e+02, dtheta=2.80e+01, dz=2.99e+02, dyd=4.00e+01, dphi=1.52e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.48s gurobi_runtime=0.47s
+k=08, l=13 | Phi=4.100321e+05, J=2.797929e+01, p_all=3.02e-11, d_all=4.10e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.10e+02, dtheta=2.80e+01, dz=2.99e+02, dyd=4.00e+01, dphi=1.52e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.57s gurobi_runtime=0.56s
+k=08, l=14 | Phi=4.100321e+05, J=2.797929e+01, p_all=5.34e-12, d_all=4.10e+02, sd=3.81e-06, p_coup=0.00e+00, d_coup=4.10e+02, dtheta=2.80e+01, dz=2.99e+02, dyd=4.00e+01, dphi=1.52e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.49s gurobi_runtime=0.48s
+k=08, l=15 | Phi=4.100321e+05, J=2.797929e+01, p_all=3.02e-11, d_all=4.10e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.10e+02, dtheta=2.80e+01, dz=2.99e+02, dyd=4.00e+01, dphi=1.52e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.55s gurobi_runtime=0.55s
+k=08, l=16 | Phi=4.100321e+05, J=2.797929e+01, p_all=5.34e-12, d_all=4.10e+02, sd=3.81e-06, p_coup=0.00e+00, d_coup=4.10e+02, dtheta=2.80e+01, dz=2.99e+02, dyd=4.00e+01, dphi=1.52e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.48s gurobi_runtime=0.48s
+k=08, l=17 | Phi=4.100321e+05, J=2.797929e+01, p_all=3.02e-11, d_all=4.10e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.10e+02, dtheta=2.80e+01, dz=2.99e+02, dyd=4.00e+01, dphi=1.52e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.56s gurobi_runtime=0.56s
+k=08, l=18 | Phi=4.100321e+05, J=2.797929e+01, p_all=5.34e-12, d_all=4.10e+02, sd=3.81e-06, p_coup=0.00e+00, d_coup=4.10e+02, dtheta=2.80e+01, dz=2.99e+02, dyd=4.00e+01, dphi=1.52e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.48s gurobi_runtime=0.48s
+k=08, l=19 | Phi=4.100321e+05, J=2.797929e+01, p_all=3.02e-11, d_all=4.10e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.10e+02, dtheta=2.80e+01, dz=2.99e+02, dyd=4.00e+01, dphi=1.52e-08
+
+----------------------------------------------------------------------
+PADM-W ETAPA 1: FACTIBILIDAD | Chequeo fin outer k=8
+----------------------------------------------------------------------
+J(theta)             = 27.97929325
+Max primal all       = 3.023e-11
+Max dual all         = 4.100e+02
+Strong duality       = 0.000e+00
+Max primal coupled   = 0.000e+00
+Max dual coupled     = 4.100e+02
+rho_max              = 5.000e+02
+mu_max               = 1.000e+03
+
+Actualización penalizaciones:
+rho actualizadas: 0
+mu actualizadas : 2
+
+######################################################################
+PADM-W ETAPA 1: FACTIBILIDAD | OUTER k = 9
+######################################################################
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.59s gurobi_runtime=0.58s
+k=09, l=00 | Phi=4.402942e+05, J=2.797929e+01, p_all=4.60e-12, d_all=4.40e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=4.40e+02, dtheta=2.80e+01, dz=2.49e+02, dyd=7.77e+01, dphi=4.63e-01
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.68s gurobi_runtime=0.68s
+k=09, l=01 | Phi=4.402942e+05, J=5.595859e+01, p_all=4.32e-12, d_all=4.40e+02, sd=0.00e+00, p_coup=5.68e-14, d_coup=4.40e+02, dtheta=2.80e+01, dz=4.51e+02, dyd=5.33e+01, dphi=8.03e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.67s gurobi_runtime=0.67s
+k=09, l=02 | Phi=4.402942e+05, J=5.595859e+01, p_all=4.32e-12, d_all=4.40e+02, sd=0.00e+00, p_coup=5.68e-14, d_coup=4.40e+02, dtheta=0.00e+00, dz=0.00e+00, dyd=0.00e+00, dphi=0.00e+00
+Inner loop converge en l=2.
+
+----------------------------------------------------------------------
+PADM-W ETAPA 1: FACTIBILIDAD | Chequeo fin outer k=9
+----------------------------------------------------------------------
+J(theta)             = 55.95858650
+Max primal all       = 4.320e-12
+Max dual all         = 4.403e+02
+Strong duality       = 0.000e+00
+Max primal coupled   = 5.684e-14
+Max dual coupled     = 4.403e+02
+rho_max              = 5.000e+02
+mu_max               = 1.000e+03
+
+Actualización penalizaciones:
+rho actualizadas: 0
+mu actualizadas : 2
+
+######################################################################
+PADM-W ETAPA 1: FACTIBILIDAD | OUTER k = 10
+######################################################################
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.62s gurobi_runtime=0.61s
+k=10, l=00 | Phi=4.897615e+05, J=5.595859e+01, p_all=2.16e-12, d_all=2.60e+02, sd=1.91e-06, p_coup=5.68e-14, d_coup=2.60e+02, dtheta=0.00e+00, dz=3.71e+02, dyd=7.77e+01, dphi=4.44e-01
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.52s gurobi_runtime=0.52s
+k=10, l=01 | Phi=4.897615e+05, J=2.797929e+01, p_all=7.39e-12, d_all=2.60e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.60e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=1.00e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.59s gurobi_runtime=0.59s
+k=10, l=02 | Phi=4.897615e+05, J=5.595859e+01, p_all=2.16e-12, d_all=2.60e+02, sd=1.91e-06, p_coup=5.68e-14, d_coup=2.60e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=1.00e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.53s gurobi_runtime=0.53s
+k=10, l=03 | Phi=4.897615e+05, J=2.797929e+01, p_all=7.39e-12, d_all=2.60e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.60e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=1.00e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.59s gurobi_runtime=0.59s
+k=10, l=04 | Phi=4.897615e+05, J=5.595859e+01, p_all=2.16e-12, d_all=2.60e+02, sd=1.91e-06, p_coup=5.68e-14, d_coup=2.60e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=1.00e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.52s gurobi_runtime=0.52s
+k=10, l=05 | Phi=4.897615e+05, J=2.797929e+01, p_all=7.39e-12, d_all=2.60e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.60e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=1.00e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.59s gurobi_runtime=0.58s
+k=10, l=06 | Phi=4.897615e+05, J=5.595859e+01, p_all=2.16e-12, d_all=2.60e+02, sd=1.91e-06, p_coup=5.68e-14, d_coup=2.60e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=1.00e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.51s gurobi_runtime=0.51s
+k=10, l=07 | Phi=4.897615e+05, J=2.797929e+01, p_all=7.39e-12, d_all=2.60e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.60e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=1.00e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.60s gurobi_runtime=0.60s
+k=10, l=08 | Phi=4.897615e+05, J=5.595859e+01, p_all=2.16e-12, d_all=2.60e+02, sd=1.91e-06, p_coup=5.68e-14, d_coup=2.60e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=1.00e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.52s gurobi_runtime=0.52s
+k=10, l=09 | Phi=4.897615e+05, J=2.797929e+01, p_all=7.39e-12, d_all=2.60e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.60e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=1.00e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.59s gurobi_runtime=0.59s
+k=10, l=10 | Phi=4.897615e+05, J=5.595859e+01, p_all=2.16e-12, d_all=2.60e+02, sd=1.91e-06, p_coup=5.68e-14, d_coup=2.60e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=1.00e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.52s gurobi_runtime=0.52s
+k=10, l=11 | Phi=4.897615e+05, J=2.797929e+01, p_all=7.39e-12, d_all=2.60e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.60e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=1.00e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.60s gurobi_runtime=0.60s
+k=10, l=12 | Phi=4.897615e+05, J=5.595859e+01, p_all=2.16e-12, d_all=2.60e+02, sd=1.91e-06, p_coup=5.68e-14, d_coup=2.60e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=1.00e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.53s gurobi_runtime=0.52s
+k=10, l=13 | Phi=4.897615e+05, J=2.797929e+01, p_all=7.39e-12, d_all=2.60e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.60e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=1.00e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.61s gurobi_runtime=0.61s
+k=10, l=14 | Phi=4.897615e+05, J=5.595859e+01, p_all=2.16e-12, d_all=2.60e+02, sd=1.91e-06, p_coup=5.68e-14, d_coup=2.60e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=1.00e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.53s gurobi_runtime=0.53s
+k=10, l=15 | Phi=4.897615e+05, J=2.797929e+01, p_all=7.39e-12, d_all=2.60e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.60e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=1.00e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.61s gurobi_runtime=0.61s
+k=10, l=16 | Phi=4.897615e+05, J=5.595859e+01, p_all=2.16e-12, d_all=2.60e+02, sd=1.91e-06, p_coup=5.68e-14, d_coup=2.60e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=1.00e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.51s gurobi_runtime=0.51s
+k=10, l=17 | Phi=4.897615e+05, J=2.797929e+01, p_all=7.39e-12, d_all=2.60e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.60e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=1.00e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.60s gurobi_runtime=0.60s
+k=10, l=18 | Phi=4.897615e+05, J=5.595859e+01, p_all=2.16e-12, d_all=2.60e+02, sd=1.91e-06, p_coup=5.68e-14, d_coup=2.60e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=1.00e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.52s gurobi_runtime=0.51s
+k=10, l=19 | Phi=4.897615e+05, J=2.797929e+01, p_all=7.39e-12, d_all=2.60e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.60e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=5.33e+01, dphi=1.00e-08
+
+----------------------------------------------------------------------
+PADM-W ETAPA 1: FACTIBILIDAD | Chequeo fin outer k=10
+----------------------------------------------------------------------
+J(theta)             = 27.97929325
+Max primal all       = 7.390e-12
+Max dual all         = 2.597e+02
+Strong duality       = 0.000e+00
+Max primal coupled   = 0.000e+00
+Max dual coupled     = 2.597e+02
+rho_max              = 5.000e+02
+mu_max               = 1.000e+03
+
+Actualización penalizaciones:
+rho actualizadas: 0
+mu actualizadas : 3
+
+######################################################################
+PADM-W ETAPA 1: FACTIBILIDAD | OUTER k = 11
+######################################################################
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.57s gurobi_runtime=0.57s
+k=11, l=00 | Phi=5.066275e+05, J=5.595859e+01, p_all=3.87e-12, d_all=5.07e+02, sd=0.00e+00, p_coup=1.14e-13, d_coup=5.07e+02, dtheta=2.80e+01, dz=4.51e+02, dyd=8.94e+01, dphi=4.83e-01
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.57s gurobi_runtime=0.57s
+k=11, l=01 | Phi=5.066275e+05, J=5.595859e+01, p_all=3.87e-12, d_all=5.07e+02, sd=0.00e+00, p_coup=1.14e-13, d_coup=5.07e+02, dtheta=0.00e+00, dz=0.00e+00, dyd=0.00e+00, dphi=0.00e+00
+Inner loop converge en l=1.
+
+----------------------------------------------------------------------
+PADM-W ETAPA 1: FACTIBILIDAD | Chequeo fin outer k=11
+----------------------------------------------------------------------
+J(theta)             = 55.95858650
+Max primal all       = 3.865e-12
+Max dual all         = 5.066e+02
+Strong duality       = 0.000e+00
+Max primal coupled   = 1.137e-13
+Max dual coupled     = 5.066e+02
+rho_max              = 5.000e+02
+mu_max               = 2.000e+03
+
+Actualización penalizaciones:
+rho actualizadas: 0
+mu actualizadas : 2
+
+######################################################################
+PADM-W ETAPA 1: FACTIBILIDAD | OUTER k = 12
+######################################################################
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.51s gurobi_runtime=0.51s
+k=12, l=00 | Phi=5.130835e+05, J=5.595859e+01, p_all=4.01e-12, d_all=2.72e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.72e+02, dtheta=0.00e+00, dz=4.51e+02, dyd=8.94e+01, dphi=4.94e-01
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.44s gurobi_runtime=0.44s
+k=12, l=01 | Phi=5.130835e+05, J=2.797929e+01, p_all=2.16e-12, d_all=2.72e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.72e+02, dtheta=2.80e+01, dz=3.71e+02, dyd=1.23e+01, dphi=1.57e-08
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.44s gurobi_runtime=0.43s
+k=12, l=02 | Phi=5.130835e+05, J=2.797929e+01, p_all=2.16e-12, d_all=2.72e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.72e+02, dtheta=0.00e+00, dz=0.00e+00, dyd=0.00e+00, dphi=0.00e+00
+Inner loop converge en l=2.
+
+----------------------------------------------------------------------
+PADM-W ETAPA 1: FACTIBILIDAD | Chequeo fin outer k=12
+----------------------------------------------------------------------
+J(theta)             = 27.97929325
+Max primal all       = 2.160e-12
+Max dual all         = 2.721e+02
+Strong duality       = 0.000e+00
+Max primal coupled   = 0.000e+00
+Max dual coupled     = 2.721e+02
+rho_max              = 5.000e+02
+mu_max               = 2.000e+03
+
+Actualización penalizaciones:
+rho actualizadas: 0
+mu actualizadas : 3
+
+######################################################################
+PADM-W ETAPA 1: FACTIBILIDAD | OUTER k = 13
+######################################################################
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.54s gurobi_runtime=0.54s
+k=13, l=00 | Phi=5.387376e+05, J=2.797929e+01, p_all=5.12e-12, d_all=2.86e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.86e+02, dtheta=0.00e+00, dz=3.71e+02, dyd=1.23e+01, dphi=4.75e-01
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.54s gurobi_runtime=0.54s
+k=13, l=01 | Phi=5.387376e+05, J=2.797929e+01, p_all=1.02e-11, d_all=2.86e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=2.05e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.47s gurobi_runtime=0.47s
+k=13, l=02 | Phi=5.387376e+05, J=5.595859e+01, p_all=2.73e-12, d_all=2.86e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=7.81e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.53s gurobi_runtime=0.53s
+k=13, l=03 | Phi=5.387376e+05, J=2.797929e+01, p_all=5.12e-12, d_all=2.86e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.32e+02, dyd=5.33e+01, dphi=1.27e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.54s gurobi_runtime=0.53s
+k=13, l=04 | Phi=5.387376e+05, J=2.797929e+01, p_all=1.02e-11, d_all=2.86e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=2.05e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.45s
+k=13, l=05 | Phi=5.387376e+05, J=5.595859e+01, p_all=2.73e-12, d_all=2.86e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=7.81e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.52s gurobi_runtime=0.52s
+k=13, l=06 | Phi=5.387376e+05, J=2.797929e+01, p_all=5.12e-12, d_all=2.86e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.32e+02, dyd=5.33e+01, dphi=1.27e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.55s gurobi_runtime=0.54s
+k=13, l=07 | Phi=5.387376e+05, J=2.797929e+01, p_all=1.02e-11, d_all=2.86e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=2.05e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.45s
+k=13, l=08 | Phi=5.387376e+05, J=5.595859e+01, p_all=2.73e-12, d_all=2.86e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=7.81e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.54s gurobi_runtime=0.54s
+k=13, l=09 | Phi=5.387376e+05, J=2.797929e+01, p_all=5.12e-12, d_all=2.86e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.32e+02, dyd=5.33e+01, dphi=1.27e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.53s gurobi_runtime=0.53s
+k=13, l=10 | Phi=5.387376e+05, J=2.797929e+01, p_all=1.02e-11, d_all=2.86e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=2.05e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=13, l=11 | Phi=5.387376e+05, J=5.595859e+01, p_all=2.73e-12, d_all=2.86e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=7.81e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.53s gurobi_runtime=0.52s
+k=13, l=12 | Phi=5.387376e+05, J=2.797929e+01, p_all=5.12e-12, d_all=2.86e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.32e+02, dyd=5.33e+01, dphi=1.27e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.54s gurobi_runtime=0.53s
+k=13, l=13 | Phi=5.387376e+05, J=2.797929e+01, p_all=1.02e-11, d_all=2.86e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=2.05e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.46s
+k=13, l=14 | Phi=5.387376e+05, J=5.595859e+01, p_all=2.73e-12, d_all=2.86e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=7.81e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.53s gurobi_runtime=0.53s
+k=13, l=15 | Phi=5.387376e+05, J=2.797929e+01, p_all=5.12e-12, d_all=2.86e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.32e+02, dyd=5.33e+01, dphi=1.27e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.54s gurobi_runtime=0.53s
+k=13, l=16 | Phi=5.387376e+05, J=2.797929e+01, p_all=1.02e-11, d_all=2.86e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=2.05e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.46s gurobi_runtime=0.45s
+k=13, l=17 | Phi=5.387376e+05, J=5.595859e+01, p_all=2.73e-12, d_all=2.86e+02, sd=0.00e+00, p_coup=0.00e+00, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.33e+02, dyd=5.33e+01, dphi=7.81e-10
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.53s gurobi_runtime=0.52s
+k=13, l=18 | Phi=5.387376e+05, J=2.797929e+01, p_all=5.12e-12, d_all=2.86e+02, sd=1.91e-06, p_coup=1.14e-13, d_coup=2.86e+02, dtheta=2.80e+01, dz=2.32e+02, dyd=5.33e+01, dphi=1.27e-09
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.53s gurobi_runtime=0.53s
