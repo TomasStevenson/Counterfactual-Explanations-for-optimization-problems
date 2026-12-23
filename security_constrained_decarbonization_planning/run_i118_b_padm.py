@@ -348,7 +348,7 @@ MAX_PENALTY = 1e9
 TIME_LIMIT_SUBPROBLEM = 5 * 60 * 60  # 5 horas por subproblema PADM
 
 # Restricción D del IEEE118
-epsilon_CO2_wcep = float(os.environ.get("EPS_CO2", "2211.94"))  # 90% de E_FW del año 3
+epsilon_CO2_wcep = float(os.environ.get("EPS_CO2", "2565.9695"))  # 96.5% de E_FW del año 3 (recorte de 3.5%)
 
 # Objetivo J
 alpha_H = 2.0
