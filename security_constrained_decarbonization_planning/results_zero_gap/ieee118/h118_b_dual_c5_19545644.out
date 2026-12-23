@@ -1,0 +1,196 @@
+script=run_i118_b_dual.py host=mn008 start=2026-12-23T14:20:05-03:00
+[TIMING] gp.Model.optimize instrumentado (wall + Runtime por solve)
+Sets definidos: |B|=118, |T|=4, |G|=14 (|GS|=5, |M|=9, |GE|=5)
+Red: |L|=186
+cap_total = 103.8252  MaxR = 543.1035
+D_peak = {1: 1272.6, 2: 1336.23, 3: 1399.86}
+Hreq = {1: 36.3388, 2: 38.1558, 3: 39.9727}
+Rreq = {1: 217.2414, 2: 217.2414, 3: 217.2414}
+⚠️ No existe d_fw desde el FW corregido. Lo reconstruyo automáticamente.
+Factor demanda reconstruido = 1.00000000
+
+======================================================================
+REFERENCIAS USADAS POR WCEP IEEE118
+======================================================================
+Referencia demanda: d_fw
+Referencia Hreq   : Hreq_fw reconstruido automáticamente: 0.28/0.35 = 0.800000
+Pmax queda fijo; NO se muta Pmax
+Cotas Hreq_ce: ±15% alrededor de Hreq_base/well-posed
+Cotas xbar_ce: ±15% alrededor de xbar_base
+Año 1: Hreq original = 36.338828 | Hreq_base/well-posed = 29.071062
+Año 2: Hreq original = 38.155769 | Hreq_base/well-posed = 30.524615
+Año 3: Hreq original = 39.972711 | Hreq_base/well-posed = 31.978168
+
+======================================================================
+COTAS DUALES IEEE118
+======================================================================
+UB_H    = 324200000.000000
+UB_xbar = 3242000.000000
+Bus slack usado: 1
+
+======================================================================
+CONSTRUYENDO WCEP FINAL IEEE118 CON DUALIDAD FUERTE
+======================================================================
+Set parameter LicenseID to value 178361
+Set parameter GURO_PAR_SPECIAL
+Set parameter TokenServer to value "licencias"
+Set parameter Threads to value 8
+Read parameters from file gurobi.env
+Set parameter NonConvex to value 2
+Set parameter MIPGap to value 0
+Set parameter OutputFlag to value 1
+Set parameter TimeLimit to value 7.1988576796657871e+03
+
+======================================================================
+RESOLVIENDO WCEP FINAL IEEE118
+======================================================================
+Gurobi Optimizer version 12.0.2 build v12.0.2rc0 (linux64 - "Rocky Linux 10.2 (Red Quartz)")
+
+CPU model: AMD EPYC 9754 128-Core Processor, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 256 physical cores, 256 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  7.1988576796657871e+03
+MIPGap  0
+NonConvex  2
+Threads  8
+
+Optimize a model with 13864 rows, 23022 columns and 59534 nonzeros
+Model fingerprint: 0x47a1e363
+Model has 9184 quadratic constraints
+Coefficient statistics:
+  Matrix range     [1e-02, 1e+03]
+  QMatrix range    [1e+00, 1e+00]
+  QLMatrix range   [1e-02, 2e+06]
+  Objective range  [1e+00, 2e+00]
+  Bounds range     [1e+00, 3e+08]
+  RHS range        [4e-01, 7e+03]
+  QRHS range       [2e+00, 2e+06]
+Presolve removed 11355 rows and 6396 columns
+
+Continuous model is non-convex -- solving as a MIP
+
+Presolve removed 7458 rows and 9651 columns
+Presolve time: 0.04s
+Presolved: 6485 rows, 13411 columns, 41450 nonzeros
+Presolved model has 39 bilinear constraint(s)
+Variable types: 13411 continuous, 0 integer (0 binary)
+Performing another presolve...
+Presolve removed 571 rows and 1988 columns
+Presolve time: 0.05s
+
+Root relaxation: objective 0.000000e+00, 6877 iterations, 0.71 seconds (1.06 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    0.00000    0    2          -    0.00000      -     -    2s
+     0     0    0.00000    0    2          -    0.00000      -     -    2s
+     0     2    0.00000    0    2          -    0.00000      -     -    4s
+     1     5    0.00000    1    3          -    0.00000      -  35.0    5s
+  1817   665    4.10031   15    3          -    0.70357      -  16.3   10s
+  3655   950    1.27192   10    3          -    1.20641      -  20.1   15s
+  5304  1130    2.41787    7    2          -    1.56671      -  21.0   20s
+  5655  1132    5.07451   10    0          -    1.58080      -  21.5   30s
+  5658  1134    1.82632   12    0          -    1.58080      -  21.5   37s
+  5659  1137    1.58080   11    2          -    1.58080      -  22.6   43s
+  6037  1240    7.83230   28    3          -    1.58080      -  22.7   45s
+  8283  1184 infeasible   26               -    1.58080      -  19.0   50s
+  9284   988    3.20036   24    3          -    1.58080      -  24.6   55s
+ 10352   982    5.44388   20    2          -    1.58080      -  30.5   60s
+ 11767   947 infeasible   24               -    1.58080      -  33.1   65s
+ 13139  1189    2.64764   25    2          -    1.68697      -  36.3   70s
+ 14214  1290 infeasible   25               -    1.79108      -  37.4   80s
+ 14774  1353 infeasible   22               -    1.90103      -  40.4   85s
+ 16549  1312    5.57782   25    3          -    2.33282      -  42.8   92s
+ 17834  1316    3.65887   20    2          -    2.49631      -  43.4   96s
+ 19272  1405    8.41449   24    3          -    2.95076      -  45.4  101s
+ 20440  1547 infeasible   25               -    3.15619      -  46.3  105s
+ 21722  1569 infeasible   24               -    3.46707      -  47.3  110s
+ 23042  1685 infeasible   24               -    3.67180      -  48.3  115s
+ 24780  1880 infeasible   32               -    4.03944      -  48.6  120s
+ 26483  2075    4.49821   25    2          -    4.31000      -  49.0  125s
+ 28215  2301    7.71331   28    2          -    4.60661      -  49.6  131s
+ 30198  2416    5.28517   28    3          -    4.98595      -  49.6  136s
+ 31759  2539 infeasible   26               -    5.23850      -  50.4  142s
+ 32722  2615 infeasible   31               -    5.41625      -  50.5  145s
+ 34380  2817    7.04558   26    3          -    5.74599      -  51.3  150s
+ 35926  2984    6.47443   30    3          -    5.95464      -  52.1  156s
+ 37517  3145    6.67639   27    3          -    6.25650      -  52.8  161s
+ 38536  3193 infeasible   25               -    6.34771      -  52.8  165s
+ 40050  3285    8.31872   22    2          -    6.72038      -  53.5  172s
+ 40208  3406    8.31872   29    3          -    6.72818      -  53.4  176s
+ 42013  3655    8.06707   23    3          -    6.92229      -  53.7  182s
+ 43048  3662    7.33746   25    3          -    7.06423      -  53.7  185s
+ 44623  3915 infeasible   25               -    7.32490      -  54.3  191s
+ 45366  3909 infeasible   24               -    7.36264      -  54.7  195s
+ 47723  4053    8.28921   27    3          -    7.64376      -  54.5  202s
+ 49246  4064    7.89018   26    3          -    7.89018      -  54.8  207s
+ 50123  4170   10.73078   28    4          -    7.92180      -  54.8  210s
+ 52114  4413   12.68592   34    3          -    8.28248      -  54.4  215s
+ 54049  4567    8.87094   27    3          -    8.42402      -  54.1  220s
+ 55812  4711 infeasible   28               -    8.69313      -  54.1  227s
+ 57349  4783    9.89400   28    3          -    8.93403      -  54.2  233s
+ 57376  4769    8.94778   25    3          -    8.93403      -  54.4  236s
+ 58775  4812    9.24551   28    3          -    9.18325      -  54.8  241s
+ 60314  5079 infeasible   34               -    9.27743      -  55.1  248s
+ 62108  5148 infeasible   33               -    9.47081      -  54.6  250s
+ 64039  5258   12.47667   26    2          -    9.66999      -  54.1  255s
+ 65668  5275    9.89138   24    3          -    9.88783      -  53.9  260s
+ 67412  5329 infeasible   34               -   10.14697      -  53.6  265s
+ 70024  5422 infeasible   29               -   10.53798      -  53.2  272s
+ 71592  5388   12.15326   26    2          -   10.77865      -  53.0  276s
+ 73359  5439   11.18109   30    2          -   11.07105      -  52.8  281s
+ 74302  5436 infeasible   26               -   11.18142      -  52.6  286s
+ 74329  5122 infeasible   30               -   11.18910      -  52.6  303s
+ 81007  5142 infeasible   26               -   11.79732      -  50.2  305s
+ 82838  5056 infeasible   30               -   12.13190      -  49.9  310s
+ 84765  4973 infeasible   32               -   12.47324      -  49.7  316s
+ 86438  4900 infeasible   29               -   12.75781      -  49.3  320s
+ 88105  4861   15.89556   33    4          -   13.20695      -  49.0  325s
+ 90955  4664   18.46566   26    2          -   13.67627      -  48.1  331s
+ 92444  4602   14.63114   31    4          -   14.10390      -  47.7  335s
+ 95506  4483   15.50531   30    3          -   14.67430      -  46.7  341s
+ 97589  4333 infeasible   31               -   15.09155      -  45.9  345s
+ 100052  4091 infeasible   35               -   15.48615      -  45.2  350s
+ 102777  3856 infeasible   38               -   16.04617      -  44.4  356s
+ 105008  3498 infeasible   33               -   16.44076      -  43.7  360s
+ 107712  3139 infeasible   34               -   17.07542      -  42.9  366s
+ 110369  2718 infeasible   40               -   17.74389      -  42.2  371s
+ 111972  2553   19.75924   36    3          -   18.09486      -  41.8  378s
+ 112004  2427   20.64794   37    4          -   18.09486      -  41.8  380s
+ 114220  2041 infeasible   35               -   18.57787      -  41.4  386s
+ 115836  1808 infeasible   42               -   19.27467      -  41.0  390s
+ 117683  1433 infeasible   45               -   20.16387      -  40.7  395s
+ 119715  1044 infeasible   46               -   20.86828      -  40.4  400s
+ 121897   464 infeasible   44               -   21.81531      -  40.1  405s
+ 124014     0 infeasible   52               -   25.30225      -  40.0  410s
+
+Explored 124059 nodes (4977936 simplex iterations) in 410.37 seconds (802.91 work units)
+Thread count was 8 (of 256 available processors)
+
+Solution count 0
+
+Model is infeasible
+Best objective -, best bound -, gap -
+[TIMING] optimize 'WCEP_IEEE118_DF_SOLO_Hreq_Xbar': wall=410.46s gurobi_runtime=410.46s
+
+======================================================================
+REGISTRO DE OPTIMIZACIÓN WCEP IEEE118
+======================================================================
+Status Gurobi = 3
+Tiempo optimize() = 410.46 s = 6.84 min = 0.11 h
+Soluciones encontradas = 0
+No se encontró solución factible.
+Tiempo total script = 519.14 s = 8.65 min = 0.14 h
+
+======================================================================
+RESULTADOS WCEP FINAL IEEE118
+======================================================================
+Status = 3
+❌ WCEP infactible o INF_OR_UNBD.
+
+No hay solución WCEP disponible para reportar.
+
+[TIMING] total_script_seconds=520.30
+end=2026-12-23T14:28:46-03:00 exit=0

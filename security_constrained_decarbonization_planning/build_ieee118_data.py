@@ -9,7 +9,11 @@ Steps, as in the notebook cells for IEEE 57:
   fleet    base_reduced_generadores_procesados.csv, placed at the 14 PGLib generator
            buses with the largest capacity (thermal units at the five largest). Unit
            capacities are scaled by FLEET_SCALE = 4242 / 1250.8, so that the fleet has
-           the same capacity margin over the load as in the IEEE 57 case.
+           the same capacity margin over the load as in the IEEE 57 case. The inertia
+           constants of the synchronous units are scaled by the same factor, because
+           the synthetic inertia and FFR of the IBR units scale with their capacity.
+           Without this, the FFR requirement alone covers the inertia requirement and
+           the inertia constraint never binds, unlike in the IEEE 57 case.
   lines    186 branches, x from PGLib, rating RATING (PGLib rateA, or 100 MW as for
            IEEE 57).
   solar    base_reduced_perfil_solar_final.csv, with the RTPV and CSP profiles scaled
@@ -63,7 +67,7 @@ def main():
     gen["bus_id"] = gen["id_gen"].map(BUS_MAP)
     assert gen["bus_id"].notna().all()
     gen["bus_id"] = gen["bus_id"].astype(int)
-    for c in ("Pmax", "Pmin"):
+    for c in ("Pmax", "Pmin", "Inercia_H"):
         gen[c] = gen[c] * fleet_scale
     gen.to_csv(p("generadores_procesados_ieee118_final.csv"), index=False)
 

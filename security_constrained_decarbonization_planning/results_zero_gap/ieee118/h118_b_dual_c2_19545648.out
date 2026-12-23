@@ -1,0 +1,237 @@
+script=run_i118_b_dual.py host=mn015 start=2026-12-23T14:20:04-03:00
+[TIMING] gp.Model.optimize instrumentado (wall + Runtime por solve)
+Sets definidos: |B|=118, |T|=4, |G|=14 (|GS|=5, |M|=9, |GE|=5)
+Red: |L|=186
+cap_total = 103.8252  MaxR = 543.1035
+D_peak = {1: 1272.6, 2: 1336.23, 3: 1399.86}
+Hreq = {1: 36.3388, 2: 38.1558, 3: 39.9727}
+Rreq = {1: 217.2414, 2: 217.2414, 3: 217.2414}
+⚠️ No existe d_fw desde el FW corregido. Lo reconstruyo automáticamente.
+Factor demanda reconstruido = 1.00000000
+
+======================================================================
+REFERENCIAS USADAS POR WCEP IEEE118
+======================================================================
+Referencia demanda: d_fw
+Referencia Hreq   : Hreq_fw reconstruido automáticamente: 0.28/0.35 = 0.800000
+Pmax queda fijo; NO se muta Pmax
+Cotas Hreq_ce: ±15% alrededor de Hreq_base/well-posed
+Cotas xbar_ce: ±15% alrededor de xbar_base
+Año 1: Hreq original = 36.338828 | Hreq_base/well-posed = 29.071062
+Año 2: Hreq original = 38.155769 | Hreq_base/well-posed = 30.524615
+Año 3: Hreq original = 39.972711 | Hreq_base/well-posed = 31.978168
+
+======================================================================
+COTAS DUALES IEEE118
+======================================================================
+UB_H    = 324200000.000000
+UB_xbar = 3242000.000000
+Bus slack usado: 1
+
+======================================================================
+CONSTRUYENDO WCEP FINAL IEEE118 CON DUALIDAD FUERTE
+======================================================================
+Set parameter LicenseID to value 178361
+Set parameter GURO_PAR_SPECIAL
+Set parameter TokenServer to value "licencias"
+Set parameter Threads to value 8
+Read parameters from file gurobi.env
+Set parameter NonConvex to value 2
+Set parameter MIPGap to value 0
+Set parameter OutputFlag to value 1
+Set parameter TimeLimit to value 7.1980749395189923e+03
+
+======================================================================
+RESOLVIENDO WCEP FINAL IEEE118
+======================================================================
+Gurobi Optimizer version 12.0.2 build v12.0.2rc0 (linux64 - "Rocky Linux 10.2 (Red Quartz)")
+
+CPU model: AMD EPYC 9754 128-Core Processor, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 256 physical cores, 256 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  7.1980749395189923e+03
+MIPGap  0
+NonConvex  2
+Threads  8
+
+Optimize a model with 13864 rows, 23022 columns and 59534 nonzeros
+Model fingerprint: 0xecb20198
+Model has 9184 quadratic constraints
+Coefficient statistics:
+  Matrix range     [1e-02, 1e+03]
+  QMatrix range    [1e+00, 1e+00]
+  QLMatrix range   [1e-02, 2e+06]
+  Objective range  [1e+00, 2e+00]
+  Bounds range     [1e+00, 3e+08]
+  RHS range        [4e-01, 7e+03]
+  QRHS range       [2e+00, 2e+06]
+Presolve removed 11355 rows and 6396 columns
+
+Continuous model is non-convex -- solving as a MIP
+
+Presolve removed 7458 rows and 9651 columns
+Presolve time: 0.03s
+Presolved: 6485 rows, 13411 columns, 41450 nonzeros
+Presolved model has 39 bilinear constraint(s)
+Variable types: 13411 continuous, 0 integer (0 binary)
+Performing another presolve...
+Presolve removed 571 rows and 1988 columns
+Presolve time: 0.05s
+
+Root relaxation: objective 0.000000e+00, 6806 iterations, 0.65 seconds (1.03 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    0.00000    0    2          -    0.00000      -     -    2s
+     0     0    0.00000    0    2          -    0.00000      -     -    2s
+     0     2    0.00000    0    2          -    0.00000      -     -    4s
+    23    50    0.45454    5    1          -    0.00000      -  65.7    5s
+  1098   643    3.93015   13    2          -    0.00002      -  48.2   10s
+  2334  1025    0.17631   10    3          -    0.11143      -  53.4   15s
+  2860  1169    2.11496   13    0          -    0.11357      -  51.8   25s
+  2863  1171    0.61853   15    0          -    0.11357      -  51.8   31s
+  4487  1393    1.14108   27    3          -    0.25437      -  35.5   35s
+  7702  1377 infeasible   26               -    0.50280      -  24.2   40s
+  8746  1347    0.76886   22    2          -    0.62260      -  30.2   45s
+  9190  1351    0.67550   24    3          -    0.65837      -  35.7   50s
+ 10183  1367 infeasible   25               -    0.76669      -  41.9   55s
+ 11169  1322 infeasible   24               -    0.88480      -  46.4   61s
+ 12271  1441    1.34094   24    2          -    0.97990      -  48.4   65s
+ 13157  1437 infeasible   28               -    1.04505      -  51.2   70s
+ 14094  1492 infeasible   25               -    1.12361      -  54.4   75s
+ 15557  1481    1.45662   25    2          -    1.27669      -  55.0   80s
+ 17172  1772    3.19403   17    2          -    1.57277      -  55.1   86s
+ 18201  1852    6.03867   19    1          -    1.68696      -  54.7   90s
+ 19830  2235 infeasible   23               -    1.87753      -  56.7   97s
+*19953  2219              30       8.1661274    1.87753  77.0%  56.6   97s
+*19983  2205              42       7.6572951    1.87753  75.5%  56.5   97s
+*20720  2195              47       7.4589542    1.94443  73.9%  56.0   97s
+*20722  2185              48       7.3355795    1.94443  73.5%  56.0   97s
+*20737  2185              56       7.3150338    1.94443  73.4%  55.9   97s
+*20757  2185              64       7.3112468    1.94443  73.4%  55.9   97s
+*20759  2185              65       7.3103004    1.94443  73.4%  55.9   97s
+*20761  2185              66       7.3100638    1.94443  73.4%  55.9   97s
+*20766  2185              68       7.3100311    1.94443  73.4%  55.9   97s
+*20771  2185              71       7.3100285    1.94443  73.4%  55.8   97s
+H20894  1929                       7.3100285    1.94443  73.4%  56.0   99s
+H21022  1637                       5.4173902    1.94443  64.1%  55.9   99s
+ 21171  1573    2.01220   22    3    5.41739    1.99174  63.2%  56.5  101s
+ 21924  1505    2.44794   20    2    5.41739    2.07207  61.8%  59.6  107s
+ 22567  1463    2.55537   24    3    5.41739    2.19270  59.5%  63.8  112s
+ 23154  1382    2.83086   26    2    5.41739    2.26550  58.2%  68.1  117s
+ 23511  1344    4.18503   24    3    5.41739    2.31907  57.2%  70.3  120s
+ 23967  1250 infeasible   23         5.41739    2.38787  55.9%  76.0  126s
+ 24259  1201    3.04594   26    3    5.41739    2.45484  54.7%  78.6  130s
+ 24940  1104    3.58558   20    1    5.41739    2.52507  53.4%  83.5  137s
+ 25289  1049    3.31072   26    2    5.41739    2.59414  52.1%  86.1  140s
+ 25933   935 infeasible   23         5.41739    2.74411  49.3%  91.3  147s
+ 26306   860 infeasible   28         5.41739    2.87832  46.9%  93.8  150s
+ 27268   715 infeasible   27         5.41739    3.29131  39.2%  98.0  158s
+ 27696   623     cutoff   26         5.41739    3.39359  37.4%   100  162s
+ 28302   556 infeasible   22         5.41739    3.59396  33.7%   102  166s
+ 28685   479 infeasible   20         5.41739    3.69130  31.9%   104  170s
+ 29509   340    4.17989   23    2    5.41739    4.00629  26.0%   109  178s
+ 29915   207 infeasible   24         5.41739    4.08888  24.5%   111  182s
+ 30394    70 infeasible   21         5.41739    4.44589  17.9%   113  186s
+
+Explored 30979 nodes (3632724 simplex iterations) in 188.96 seconds (492.84 work units)
+Thread count was 8 (of 256 available processors)
+
+Solution count 10: 5.41739 7.31003 7.31006 ... 8.16613
+
+Optimal solution found (tolerance 0.00e+00)
+Best objective 5.417390157302e+00, best bound 5.417390157302e+00, gap 0.0000%
+[TIMING] optimize 'WCEP_IEEE118_DF_SOLO_Hreq_Xbar': wall=188.97s gurobi_runtime=188.97s
+
+======================================================================
+REGISTRO DE OPTIMIZACIÓN WCEP IEEE118
+======================================================================
+Status Gurobi = 2
+Tiempo optimize() = 188.97 s = 3.15 min = 0.05 h
+Soluciones encontradas = 10
+Mejor objetivo encontrado = 5.41739016
+Mejor bound               = 5.41739016
+MIPGap                    = 0.000000e+00
+MIPGap (%)                = 0.0000%
+Tiempo total script = 293.58 s = 4.89 min = 0.08 h
+
+======================================================================
+RESULTADOS WCEP FINAL IEEE118
+======================================================================
+Status = 2
+✅ WCEP OPTIMAL. Obj = 5.41739016
+
+======================================================================
+CAMBIOS ÓPTIMOS EN PARÁMETROS MUTABLES
+======================================================================
+
+--- Hreq_ce ---
+Cotas usadas: 0.85*Hreq_base <= Hreq_ce <= 1.15*Hreq_base
+Año 3: 31.978168 -> 29.269473 | delta=-2.708695 (-8.47%)
+
+--- xbar_ce ---
+Cotas usadas: 0.85*xbar_base <= xbar_ce <= 1.15*xbar_base
+Sin cambios relevantes.
+
+--- Pmax fijo ---
+Pmax no fue modificado en este caso.
+
+======================================================================
+REVISIÓN DUALIDAD FUERTE
+======================================================================
+c^T x  = 10564733931.52977753
+b^T y  = 10564733931.52978516
+gap    = -7.629395e-06
+
+======================================================================
+EMISIONES ANUALES DE LA SOLUCIÓN WCEP
+======================================================================
+Año 1: emisiones = 2319.866545 | sin restricción D
+Año 2: emisiones = 2489.451137 | sin restricción D
+Año 3: emisiones = 2605.855000 | límite D = 2605.855000 | holgura = 0.000000
+
+======================================================================
+CHEQUEO H Y R
+======================================================================
+(y=1, t=1) | H_total=29.131175, Hreq_ce=29.071062, margen_H=6.011274e-02 | R_total=217.241407, Rreq=217.241407, margen_R=-1.222134e-12
+(y=1, t=7) | H_total=29.071062, Hreq_ce=29.071062, margen_H=3.552714e-15 | R_total=217.241407, Rreq=217.241407, margen_R=-1.222134e-12
+(y=1, t=13) | H_total=29.071062, Hreq_ce=29.071062, margen_H=3.552714e-15 | R_total=217.241407, Rreq=217.241407, margen_R=-1.222134e-12
+(y=1, t=19) | H_total=38.613114, Hreq_ce=29.071062, margen_H=9.542052e+00 | R_total=217.241407, Rreq=217.241407, margen_R=-1.222134e-12
+(y=2, t=1) | H_total=38.965818, Hreq_ce=30.524615, margen_H=8.441203e+00 | R_total=217.241407, Rreq=217.241407, margen_R=-1.165290e-12
+(y=2, t=7) | H_total=30.524615, Hreq_ce=30.524615, margen_H=3.552714e-15 | R_total=217.241407, Rreq=217.241407, margen_R=-1.165290e-12
+(y=2, t=13) | H_total=30.524615, Hreq_ce=30.524615, margen_H=3.552714e-15 | R_total=217.241407, Rreq=217.241407, margen_R=-1.165290e-12
+(y=2, t=19) | H_total=43.347368, Hreq_ce=30.524615, margen_H=1.282275e+01 | R_total=217.241407, Rreq=217.241407, margen_R=-1.165290e-12
+(y=3, t=1) | H_total=34.515841, Hreq_ce=29.269473, margen_H=5.246368e+00 | R_total=217.241407, Rreq=217.241407, margen_R=-1.051603e-12
+(y=3, t=7) | H_total=29.269473, Hreq_ce=29.269473, margen_H=-3.552714e-15 | R_total=217.241407, Rreq=217.241407, margen_R=-1.051603e-12
+(y=3, t=13) | H_total=29.269473, Hreq_ce=29.269473, margen_H=-3.552714e-15 | R_total=217.241407, Rreq=217.241407, margen_R=-1.051603e-12
+(y=3, t=19) | H_total=40.345791, Hreq_ce=29.269473, margen_H=1.107632e+01 | R_total=217.241407, Rreq=217.241407, margen_R=-1.051603e-12
+
+======================================================================
+INVERSIÓN IBR Y USO DE xbar_ce
+======================================================================
+           gen  y        xcap  xbar_original      xbar_ce  uso_xbar_ce
+0     314_PV_1  1  349.995523     349.995523   349.995523     1.000000
+1     313_PV_1  1  645.049888     645.049888   645.049888     1.000000
+2     313_PV_2  1  632.840742     632.840742   632.840742     1.000000
+3   313_RTPV_2  1  427.998401     427.998401   427.998401     1.000000
+4   313_RTPV_1  1  116.529517     689.816757   689.816757     0.168928
+5     314_PV_1  2  349.995523     349.995523   349.995523     1.000000
+6     313_PV_1  2  645.049888     645.049888   645.049888     1.000000
+7     313_PV_2  2  632.840742     632.840742   632.840742     1.000000
+8    212_CSP_1  2  544.527918    1356.571794  1356.571794     0.401400
+9     314_PV_2  3  349.995523     349.995523   349.995523     1.000000
+10    313_PV_1  3  645.049888     645.049888   645.049888     1.000000
+11    314_PV_3  3  628.771027     628.771027   628.771027     1.000000
+12    314_PV_4  3  349.995523     349.995523   349.995523     1.000000
+13  313_RTPV_1  3  198.602111     689.816757   689.816757     0.287906
+
+======================================================================
+REVISIÓN DE DUALES ACOTADAS
+======================================================================
+Duales sys_H pegadas a cota : 0
+Duales x_ub pegadas a cota  : 0
+
+[TIMING] total_script_seconds=295.57
+end=2026-12-23T14:25:00-03:00 exit=0
