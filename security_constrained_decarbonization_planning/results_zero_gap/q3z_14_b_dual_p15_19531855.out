@@ -1,0 +1,170 @@
+script=run_i14_b_dual.py host=mn004 start=2026-12-22T18:07:29-03:00
+[TIMING] gp.Model.optimize instrumentado (wall + Runtime por solve)
+Sets definidos: |B|=14, |T|=4, |G|=7 (|GS|=2, |M|=5, |GE|=2)
+Red: |L|=20
+cap_total = 12.852  MaxR = 68.52
+D_peak = {1: 77.7, 2: 81.59, 3: 85.47}
+Hreq = {1: 4.4982, 2: 4.7231, 3: 4.948}
+Rreq = {1: 27.408, 2: 27.408, 3: 27.408}
+⚠️ No existe d_fw desde el FW corregido. Lo reconstruyo automáticamente.
+Factor demanda reconstruido = 1.00000000
+Demanda pico usada en WCEP = 85.470000
+Pmax total sistema                 = 652.600000
+Pesos temporales omega_t usados: {1: 365.0, 7: 365.0, 13: 365.0, 19: 365.0}
+
+======================================================================
+COTAS DUALES IEEE14
+======================================================================
+UB_H    = 324200000.000000
+UB_xbar = 3242000.000000
+Bus slack usado: 1
+
+======================================================================
+CONSTRUYENDO WCEP FINAL IEEE14 CON DUALIDAD FUERTE
+======================================================================
+Set parameter LicenseID to value 178361
+Set parameter GURO_PAR_SPECIAL
+Set parameter TokenServer to value "licencias"
+Set parameter Threads to value 8
+Read parameters from file gurobi.env
+Set parameter NonConvex to value 2
+Set parameter MIPGap to value 0
+Set parameter TimeLimit to value 7199.07502019708
+Set parameter OutputFlag to value 1
+Set parameter TimeLimit to value 7.1990749800060876e+03
+
+⚠️ WCEP correrá sin PADM y sin warm start.
+
+======================================================================
+RESOLVIENDO WCEP FINAL IEEE14
+======================================================================
+Gurobi Optimizer version 12.0.2 build v12.0.2rc0 (linux64 - "Rocky Linux 10.2 (Red Quartz)")
+
+CPU model: AMD EPYC 9754 128-Core Processor, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 256 physical cores, 256 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  7.1990749800060876e+03
+MIPGap  0
+NonConvex  2
+Threads  8
+
+Optimize a model with 1836 rows, 3046 columns and 7166 nonzeros
+Model fingerprint: 0x93b7df3a
+Model has 1228 quadratic constraints
+Coefficient statistics:
+  Matrix range     [1e-02, 3e+02]
+  QMatrix range    [1e+00, 1e+00]
+  QLMatrix range   [1e-02, 2e+06]
+  Objective range  [1e+00, 2e+00]
+  Bounds range     [1e+00, 3e+08]
+  RHS range        [7e-01, 7e+04]
+  QRHS range       [7e+02, 2e+06]
+Presolve removed 1528 rows and 853 columns
+
+Continuous model is non-convex -- solving as a MIP
+
+Presolve removed 1065 rows and 1457 columns
+Presolve time: 0.01s
+Presolved: 826 rows, 1617 columns, 5034 nonzeros
+Presolved model has 27 bilinear constraint(s)
+Variable types: 1617 continuous, 0 integer (0 binary)
+
+Root relaxation: objective 1.114903e+00, 646 iterations, 0.01 seconds (0.02 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    1.11490    0    5          -    1.11490      -     -    0s
+     0     0    1.11490    0    5          -    1.11490      -     -    0s
+H    0     0                       2.4231337    1.11490  54.0%     -    0s
+     0     2    1.11569    0    5    2.42313    1.11569  54.0%     -    0s
+*   17    40               5       1.1985356    1.11569  6.91%  11.2    0s
+*   65    31               9       1.1286267    1.11569  1.15%   3.8    0s
+*  119    33              13       1.1195738    1.11569  0.35%   2.2    0s
+H  120    33                       1.1169327    1.11569  0.11%   2.2    0s
+
+Explored 248 nodes (1014 simplex iterations) in 1.07 seconds (0.39 work units)
+Thread count was 8 (of 256 available processors)
+
+Solution count 5: 1.11693 1.11957 1.12863 ... 2.42313
+
+Optimal solution found (tolerance 0.00e+00)
+Best objective 1.116932709677e+00, best bound 1.116932709677e+00, gap 0.0000%
+[TIMING] optimize 'WCEP_IEEE14_DF_solo_dataset_corregido': wall=1.07s gurobi_runtime=1.07s
+
+======================================================================
+RESULTADOS WCEP FINAL IEEE14
+======================================================================
+Status = 2
+✅ WCEP OPTIMAL. Obj = 1.11693271
+
+======================================================================
+CAMBIOS ÓPTIMOS EN PARÁMETROS MUTABLES
+======================================================================
+
+--- Hreq_ce ---
+3: 4.9480 -> 4.3896   (-11.29%)
+
+--- xbar_ce ---
+Sin cambios relevantes.
+
+======================================================================
+REVISIÓN DUALIDAD FUERTE
+======================================================================
+c^T x  = 1340944498.50287652
+b^T y  = 1340944498.50288057
+gap    = -4.053116e-06
+
+======================================================================
+EMISIONES ANUALES DE LA SOLUCIÓN WCEP
+======================================================================
+Año 1: emisiones = 69193.685100 | sin restricción D
+Año 2: emisiones = 74617.472315 | sin restricción D
+Año 3: emisiones = 72037.133577 | límite D = 72037.133577 | holgura = 0.000000
+
+======================================================================
+CHEQUEO H Y R
+======================================================================
+(y=1, t=1) | H_total=5.247252, Hreq_ce=4.498200, margen_H=7.490516e-01 | R_total=27.408000, Rreq=27.408000, margen_R=-7.815970e-14
+(y=1, t=7) | H_total=4.498200, Hreq_ce=4.498200, margen_H=0.000000e+00 | R_total=27.408000, Rreq=27.408000, margen_R=-7.815970e-14
+(y=1, t=13) | H_total=4.498200, Hreq_ce=4.498200, margen_H=0.000000e+00 | R_total=27.408000, Rreq=27.408000, margen_R=-7.815970e-14
+(y=1, t=19) | H_total=5.740800, Hreq_ce=4.498200, margen_H=1.242600e+00 | R_total=27.408000, Rreq=27.408000, margen_R=-7.815970e-14
+(y=2, t=1) | H_total=5.372574, Hreq_ce=4.723110, margen_H=6.494642e-01 | R_total=27.408000, Rreq=27.408000, margen_R=-6.750156e-14
+(y=2, t=7) | H_total=4.723110, Hreq_ce=4.723110, margen_H=0.000000e+00 | R_total=27.408000, Rreq=27.408000, margen_R=-6.750156e-14
+(y=2, t=13) | H_total=4.723110, Hreq_ce=4.723110, margen_H=0.000000e+00 | R_total=27.408000, Rreq=27.408000, margen_R=-6.750156e-14
+(y=2, t=19) | H_total=5.740800, Hreq_ce=4.723110, margen_H=1.017690e+00 | R_total=27.408000, Rreq=27.408000, margen_R=-6.750156e-14
+(y=3, t=1) | H_total=4.389554, Hreq_ce=4.389554, margen_H=0.000000e+00 | R_total=27.408000, Rreq=27.408000, margen_R=-7.460699e-14
+(y=3, t=7) | H_total=4.389554, Hreq_ce=4.389554, margen_H=0.000000e+00 | R_total=27.408000, Rreq=27.408000, margen_R=-7.460699e-14
+(y=3, t=13) | H_total=4.389554, Hreq_ce=4.389554, margen_H=0.000000e+00 | R_total=27.408000, Rreq=27.408000, margen_R=-7.460699e-14
+(y=3, t=19) | H_total=5.740800, Hreq_ce=4.389554, margen_H=1.351246e+00 | R_total=27.408000, Rreq=27.408000, margen_R=-7.460699e-14
+
+======================================================================
+REVISIÓN DE DUALES ACOTADAS
+======================================================================
+Duales sys_H pegadas a cota   : 0
+Duales x_ub pegadas a cota    : 0
+
+======================================================================
+REGISTRO DE OPTIMIZACIÓN WCEP
+======================================================================
+Status Gurobi = 2
+Tiempo total  = 1.07 s = 0.02 min = 0.00 h
+Soluciones encontradas = 5
+Mejor objetivo encontrado = 1.11693271
+Mejor bound               = 1.11693271
+MIPGap                    = 0.000000e+00
+MIPGap (%)                = 0.0000%
+
+======================================================================
+TIEMPO TOTAL DE CELDA / SCRIPT
+======================================================================
+Tiempo Gurobi optimize() = 1.07 s
+Tiempo total script      = 3.05 s = 0.05 min = 0.00 h
+   status  runtime_seconds  ...  mip_gap  mip_gap_percent
+0       2         1.070183  ...      0.0              0.0
+
+[1 rows x 9 columns]
+
+[TIMING] total_script_seconds=3.97
+end=2026-12-22T18:07:33-03:00 exit=0

@@ -1,0 +1,115 @@
+script=dbx_A_dual.py host=mn011 start=2026-12-22T21:21:47-03:00
+[TIMING] gp.Model.optimize instrumentado (wall + Runtime por solve)
+Sets definidos: |B|=118, |T|=4, |G|=14 (|GS|=5, |M|=9, |GE|=5)
+Red: |L|=186
+cap_total = 68.9104  MaxR = 543.1035
+D_peak = {1: 1272.6, 2: 1336.23, 3: 1399.86}
+Hreq = {1: 24.1186, 2: 25.3246, 3: 26.5305}
+Rreq = {1: 217.2414, 2: 217.2414, 3: 217.2414}
+⚠️ No existe d_fw desde el FW corregido. Lo reconstruyo automáticamente.
+Factor demanda reconstruido = 1.00000000
+
+======================================================================
+REFERENCIAS USADAS POR WCEP IEEE118
+======================================================================
+Referencia demanda: d_fw
+Referencia Hreq   : Hreq_fw reconstruido automáticamente: 0.28/0.35 = 0.800000
+Cotas Pmax_sync_ce: [0.85, 1.00] alrededor de Pmax_base
+Hreq queda fijo en Hreq_base/well-posed
+Año 1: Hreq original = 24.118623 | Hreq_base/well-posed = 19.294898
+Año 2: Hreq original = 25.324554 | Hreq_base/well-posed = 20.259643
+Año 3: Hreq original = 26.530485 | Hreq_base/well-posed = 21.224388
+
+======================================================================
+COTAS DUALES IEEE118
+======================================================================
+UB_H    = 32420000000.000000
+UB_sync = 1000000.000000
+Bus slack usado: 1
+
+======================================================================
+CONSTRUYENDO WCEP FINAL IEEE118 CON DUALIDAD FUERTE
+======================================================================
+Set parameter LicenseID to value 178361
+Set parameter GURO_PAR_SPECIAL
+Set parameter TokenServer to value "licencias"
+Set parameter Threads to value 8
+Read parameters from file gurobi.env
+Set parameter NonConvex to value 2
+Set parameter MIPGap to value 0
+Set parameter OutputFlag to value 1
+Set parameter TimeLimit to value 7.1930190933870617e+03
+
+======================================================================
+RESOLVIENDO WCEP FINAL IEEE118
+======================================================================
+Gurobi Optimizer version 12.0.2 build v12.0.2rc0 (linux64 - "Rocky Linux 10.2 (Red Quartz)")
+
+CPU model: AMD EPYC 9754 128-Core Processor, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 256 physical cores, 256 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  7.1930190933870617e+03
+MIPGap  0
+NonConvex  2
+Threads  8
+
+Optimize a model with 13776 rows, 23008 columns and 59333 nonzeros
+Model fingerprint: 0xe1866ca2
+Model has 9244 quadratic constraints
+Coefficient statistics:
+  Matrix range     [1e-02, 5e+02]
+  QMatrix range    [1e+00, 1e+00]
+  QLMatrix range   [1e-02, 2e+06]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+06]
+  RHS range        [4e-01, 7e+03]
+  QRHS range       [2e+00, 2e+06]
+Presolve removed 11373 rows and 6389 columns
+
+Continuous model is non-convex -- solving as a MIP
+
+Presolve removed 7568 rows and 11004 columns
+Presolve time: 0.04s
+Presolved: 6448 rows, 12005 columns, 35275 nonzeros
+Presolved model has 120 bilinear constraint(s)
+Variable types: 12005 continuous, 0 integer (0 binary)
+Performing another presolve...
+Presolve removed 558 rows and 702 columns
+Presolve time: 0.04s
+
+Root relaxation: infeasible, 6712 iterations, 0.64 seconds (1.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 infeasible    0               - infeasible      -     -    2s
+
+Explored 1 nodes (6712 simplex iterations) in 2.39 seconds (2.02 work units)
+Thread count was 8 (of 256 available processors)
+
+Solution count 0
+
+Model is infeasible
+Best objective -, best bound -, gap -
+[TIMING] optimize 'WCEP_IEEE118_DF_SOLO_Pmax_sync': wall=2.39s gurobi_runtime=2.39s
+
+======================================================================
+REGISTRO DE OPTIMIZACIÓN WCEP IEEE118
+======================================================================
+Status Gurobi = 3
+Tiempo optimize() = 2.39 s = 0.04 min = 0.00 h
+Soluciones encontradas = 0
+No se encontró solución factible.
+Tiempo total script = 115.12 s = 1.92 min = 0.03 h
+
+======================================================================
+RESULTADOS WCEP FINAL IEEE118
+======================================================================
+Status = 3
+❌ WCEP infactible o INF_OR_UNBD.
+
+No hay solución WCEP disponible para reportar.
+
+[TIMING] total_script_seconds=122.10
+end=2026-12-22T21:23:50-03:00 exit=0

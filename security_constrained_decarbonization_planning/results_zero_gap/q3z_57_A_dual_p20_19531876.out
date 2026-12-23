@@ -1,0 +1,113 @@
+script=run_i57_A_dual.py host=mn005 start=2026-12-22T18:10:29-03:00
+[TIMING] gp.Model.optimize instrumentado (wall + Runtime por solve)
+Sets definidos: |B|=57, |T|=4, |G|=14 (|GS|=5, |M|=9, |GE|=5)
+Red: |L|=80
+cap_total = 30.614  MaxR = 160.14
+D_peak = {1: 375.24, 2: 394.0, 3: 412.76}
+Hreq = {1: 10.7149, 2: 11.2506, 3: 11.7864}
+Rreq = {1: 64.056, 2: 64.056, 3: 64.056}
+⚠️ No existe d_fw desde el FW corregido. Lo reconstruyo automáticamente.
+Factor demanda reconstruido = 1.00000000
+
+======================================================================
+REFERENCIAS USADAS POR WCEP IEEE57
+======================================================================
+Referencia demanda: d_fw
+Referencia Hreq   : Hreq_fw reconstruido automáticamente: 0.28/0.35 = 0.800000
+Cotas Pmax_sync_ce: [0.85, 1.00] alrededor de Pmax_base
+Hreq queda fijo en Hreq_base/well-posed
+Año 1: Hreq original = 10.714900 | Hreq_base/well-posed = 8.571920
+Año 2: Hreq original = 11.250645 | Hreq_base/well-posed = 9.000516
+Año 3: Hreq original = 11.786390 | Hreq_base/well-posed = 9.429112
+
+======================================================================
+COTAS DUALES IEEE57
+======================================================================
+UB_H    = 324200000.000000
+UB_sync = 10000.000000
+Bus slack usado: 1
+
+======================================================================
+CONSTRUYENDO WCEP FINAL IEEE57 CON DUALIDAD FUERTE
+======================================================================
+Set parameter LicenseID to value 178361
+Set parameter GURO_PAR_SPECIAL
+Set parameter TokenServer to value "licencias"
+Set parameter Threads to value 8
+Read parameters from file gurobi.env
+Set parameter NonConvex to value 2
+Set parameter MIPGap to value 0
+Set parameter TimeLimit to value 7.1988486212159041e+03
+Set parameter OutputFlag to value 1
+Set parameter TimeLimit to value 7.1988485771890264e+03
+
+======================================================================
+RESOLVIENDO WCEP FINAL IEEE57
+======================================================================
+Gurobi Optimizer version 12.0.2 build v12.0.2rc0 (linux64 - "Rocky Linux 10.2 (Red Quartz)")
+
+CPU model: AMD EPYC 9754 128-Core Processor, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 256 physical cores, 256 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  7.1988485771890264e+03
+MIPGap  0
+NonConvex  2
+Threads  8
+
+Optimize a model with 6492 rows, 10984 columns and 26609 nonzeros
+Model fingerprint: 0x8d90e44c
+Model has 4504 quadratic constraints
+Coefficient statistics:
+  Matrix range     [1e-02, 1e+02]
+  QMatrix range    [1e+00, 1e+00]
+  QLMatrix range   [1e-02, 2e+06]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+04]
+  RHS range        [3e-01, 8e+02]
+  QRHS range       [2e+00, 2e+06]
+Presolve removed 5500 rows and 3131 columns
+
+Continuous model is non-convex -- solving as a MIP
+
+Presolve removed 3998 rows and 5955 columns
+Presolve time: 0.03s
+Presolved: 2734 rows, 5030 columns, 14995 nonzeros
+Presolved model has 120 bilinear constraint(s)
+Variable types: 5030 continuous, 0 integer (0 binary)
+
+Root relaxation: infeasible, 2359 iterations, 0.09 seconds (0.14 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 infeasible    0               - infeasible      -     -    0s
+
+Explored 1 nodes (2359 simplex iterations) in 0.79 seconds (0.58 work units)
+Thread count was 8 (of 256 available processors)
+
+Solution count 0
+
+Model is infeasible
+Best objective -, best bound -, gap -
+[TIMING] optimize 'WCEP_IEEE57_DF_SOLO_Pmax_sync': wall=0.79s gurobi_runtime=0.79s
+
+======================================================================
+REGISTRO DE OPTIMIZACIÓN WCEP IEEE57
+======================================================================
+Status Gurobi = 3
+Tiempo optimize() = 0.79 s = 0.01 min = 0.00 h
+Soluciones encontradas = 0
+No se encontró solución factible.
+Tiempo total script = 27.52 s = 0.46 min = 0.01 h
+
+======================================================================
+RESULTADOS WCEP FINAL IEEE57
+======================================================================
+Status = 3
+❌ WCEP infactible o INF_OR_UNBD.
+
+No hay solución WCEP disponible para reportar.
+
+[TIMING] total_script_seconds=28.67
+end=2026-12-22T18:10:58-03:00 exit=0
