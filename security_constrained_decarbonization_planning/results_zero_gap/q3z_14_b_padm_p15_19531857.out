@@ -1,0 +1,355 @@
+script=run_i14_b_padm.py host=mn004 start=2026-12-22T18:07:29-03:00
+[TIMING] gp.Model.optimize instrumentado (wall + Runtime por solve)
+Sets definidos: |B|=14, |T|=4, |G|=7 (|GS|=2, |M|=5, |GE|=2)
+Red: |L|=20
+cap_total = 12.852  MaxR = 68.52
+D_peak = {1: 77.7, 2: 81.59, 3: 85.47}
+Hreq = {1: 4.4982, 2: 4.7231, 3: 4.948}
+Rreq = {1: 27.408, 2: 27.408, 3: 27.408}
+⚠️ No existe d_fw desde el FW corregido. Lo reconstruyo automáticamente.
+Factor demanda reconstruido = 1.00000000
+Demanda pico usada en PADM-W/WCEP = 85.470000
+Pmax total sistema                 = 652.600000
+Pesos temporales omega_t usados: {1: 365.0, 7: 365.0, 13: 365.0, 19: 365.0}
+
+======================================================================
+COTAS DUALES IEEE14
+======================================================================
+UB_H    = 324200000.000000
+UB_xbar = 3242000.000000
+Bus slack usado: 1
+Bus slack usado: 1
+
+======================================================================
+CLASIFICACIÓN PADM-W IEEE14 - FORMULACIÓN ORIGINAL
+======================================================================
+N° filas primales acopladas   : 27
+N° filas primales separables  : 1776
+N° columnas duales acopladas  : 0
+N° columnas duales separables : 1227
+
+✅ Filas acopladas esperadas: sys_H_ y x_ub_.
+
+======================================================================
+INICIO PADM-W ETAPA 1: FACTIBILIDAD
+======================================================================
+use_true_objective = False
+
+Inicializando Y=(z,lambda)...
+Set parameter LicenseID to value 178361
+Set parameter GURO_PAR_SPECIAL
+Set parameter TokenServer to value "licencias"
+Set parameter Threads to value 8
+Read parameters from file gurobi.env
+[TIMING] optimize 'PADM_y_subproblem_IEEE14_dataset_corregido': wall=0.02s gurobi_runtime=0.02s
+
+Chequeo inicial:
+J(theta)       = 0.00000000
+Max primal     = 1.110e+00
+Max dual       = 3.074e-11
+Strong duality = 2.384e-07
+
+######################################################################
+PADM-W ETAPA 1: FACTIBILIDAD | OUTER k = 0
+######################################################################
+[TIMING] optimize 'PADM_theta_subproblem_IEEE14_dataset_corregido': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE14_dataset_corregido': wall=0.02s gurobi_runtime=0.02s
+k=00, l=00 | Phi=5.547790e+02, J=1.027800e+02, p_all=1.11e+00, d_all=3.07e-11, sd=0.00e+00, p_coup=1.11e+00, d_coup=0.00e+00, dtheta=2.85e+01, dz=2.85e+01, dyd=0.00e+00, dphi=4.30e-07
+[TIMING] optimize 'PADM_theta_subproblem_IEEE14_dataset_corregido': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE14_dataset_corregido': wall=0.02s gurobi_runtime=0.02s
+k=00, l=01 | Phi=5.547790e+02, J=1.027800e+02, p_all=1.11e+00, d_all=3.07e-11, sd=0.00e+00, p_coup=1.11e+00, d_coup=0.00e+00, dtheta=0.00e+00, dz=0.00e+00, dyd=0.00e+00, dphi=0.00e+00
+Inner loop converge en l=1.
+
+----------------------------------------------------------------------
+PADM-W ETAPA 1: FACTIBILIDAD | Chequeo fin outer k=0
+----------------------------------------------------------------------
+J(theta)             = 102.78000000
+Max primal all       = 1.110e+00
+Max dual all         = 3.074e-11
+Strong duality       = 0.000e+00
+Max primal coupled   = 1.110e+00
+Max dual coupled     = 0.000e+00
+rho_max              = 5.000e+02
+mu_max               = 0.000e+00
+
+Actualización penalizaciones:
+rho actualizadas: 1
+mu actualizadas : 0
+
+######################################################################
+PADM-W ETAPA 1: FACTIBILIDAD | OUTER k = 1
+######################################################################
+[TIMING] optimize 'PADM_theta_subproblem_IEEE14_dataset_corregido': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE14_dataset_corregido': wall=0.02s gurobi_runtime=0.02s
+k=01, l=00 | Phi=5.547790e+02, J=1.027800e+02, p_all=1.11e+00, d_all=3.07e-11, sd=0.00e+00, p_coup=1.11e+00, d_coup=0.00e+00, dtheta=0.00e+00, dz=2.29e+01, dyd=1.07e-11, dphi=5.00e-01
+[TIMING] optimize 'PADM_theta_subproblem_IEEE14_dataset_corregido': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE14_dataset_corregido': wall=0.02s gurobi_runtime=0.02s
+k=01, l=01 | Phi=5.547790e+02, J=1.027800e+02, p_all=1.11e+00, d_all=3.07e-11, sd=0.00e+00, p_coup=1.11e+00, d_coup=0.00e+00, dtheta=0.00e+00, dz=0.00e+00, dyd=0.00e+00, dphi=0.00e+00
+Inner loop converge en l=1.
+
+----------------------------------------------------------------------
+PADM-W ETAPA 1: FACTIBILIDAD | Chequeo fin outer k=1
+----------------------------------------------------------------------
+J(theta)             = 102.78000000
+Max primal all       = 1.110e+00
+Max dual all         = 3.074e-11
+Strong duality       = 0.000e+00
+Max primal coupled   = 1.110e+00
+Max dual coupled     = 0.000e+00
+rho_max              = 1.000e+03
+mu_max               = 0.000e+00
+
+Actualización penalizaciones:
+rho actualizadas: 1
+mu actualizadas : 0
+
+######################################################################
+PADM-W ETAPA 1: FACTIBILIDAD | OUTER k = 2
+######################################################################
+[TIMING] optimize 'PADM_theta_subproblem_IEEE14_dataset_corregido': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE14_dataset_corregido': wall=0.02s gurobi_runtime=0.02s
+k=02, l=00 | Phi=1.109558e+03, J=1.027800e+02, p_all=1.11e+00, d_all=3.07e-11, sd=0.00e+00, p_coup=1.11e+00, d_coup=0.00e+00, dtheta=0.00e+00, dz=2.29e+01, dyd=3.89e-11, dphi=3.28e-15
+[TIMING] optimize 'PADM_theta_subproblem_IEEE14_dataset_corregido': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE14_dataset_corregido': wall=0.02s gurobi_runtime=0.02s
+k=02, l=01 | Phi=1.109558e+03, J=1.027800e+02, p_all=1.11e+00, d_all=3.07e-11, sd=0.00e+00, p_coup=1.11e+00, d_coup=0.00e+00, dtheta=0.00e+00, dz=0.00e+00, dyd=0.00e+00, dphi=0.00e+00
+Inner loop converge en l=1.
+
+----------------------------------------------------------------------
+PADM-W ETAPA 1: FACTIBILIDAD | Chequeo fin outer k=2
+----------------------------------------------------------------------
+J(theta)             = 102.78000000
+Max primal all       = 1.110e+00
+Max dual all         = 3.074e-11
+Strong duality       = 0.000e+00
+Max primal coupled   = 1.110e+00
+Max dual coupled     = 0.000e+00
+rho_max              = 1.000e+03
+mu_max               = 0.000e+00
+
+Actualización penalizaciones:
+rho actualizadas: 1
+mu actualizadas : 0
+
+######################################################################
+PADM-W ETAPA 1: FACTIBILIDAD | OUTER k = 3
+######################################################################
+[TIMING] optimize 'PADM_theta_subproblem_IEEE14_dataset_corregido': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE14_dataset_corregido': wall=0.02s gurobi_runtime=0.02s
+k=03, l=00 | Phi=0.000000e+00, J=1.057488e+02, p_all=1.26e-09, d_all=8.64e-08, sd=0.00e+00, p_coup=0.00e+00, d_coup=0.00e+00, dtheta=7.42e-01, dz=1.77e+01, dyd=1.62e+08, dphi=1.00e+00
+[TIMING] optimize 'PADM_theta_subproblem_IEEE14_dataset_corregido': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE14_dataset_corregido': wall=0.02s gurobi_runtime=0.02s
+k=03, l=01 | Phi=0.000000e+00, J=1.057488e+02, p_all=1.18e-09, d_all=8.64e-08, sd=0.00e+00, p_coup=0.00e+00, d_coup=0.00e+00, dtheta=1.19e-12, dz=8.17e-11, dyd=0.00e+00, dphi=0.00e+00
+Inner loop converge en l=1.
+
+----------------------------------------------------------------------
+PADM-W ETAPA 1: FACTIBILIDAD | Chequeo fin outer k=3
+----------------------------------------------------------------------
+J(theta)             = 105.74881200
+Max primal all       = 1.177e-09
+Max dual all         = 8.643e-08
+Strong duality       = 0.000e+00
+Max primal coupled   = 0.000e+00
+Max dual coupled     = 0.000e+00
+rho_max              = 2.000e+03
+mu_max               = 0.000e+00
+
+✅ PADM-W ETAPA 1: FACTIBILIDAD encontró solución factible primal-dual.
+
+======================================================================
+WARMSTART FACTIBLE ENCONTRADO. INICIANDO ETAPA 2 CON J REAL.
+======================================================================
+
+======================================================================
+INICIO PADM-W ETAPA 2: OBJETIVO REAL
+======================================================================
+use_true_objective = True
+
+Chequeo inicial:
+J(theta)       = 105.74881200
+Max primal     = 1.177e-09
+Max dual       = 8.643e-08
+Strong duality = 0.000e+00
+
+######################################################################
+PADM-W ETAPA 2: OBJETIVO REAL | OUTER k = 0
+######################################################################
+[TIMING] optimize 'PADM_theta_subproblem_IEEE14_dataset_corregido': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE14_dataset_corregido': wall=0.02s gurobi_runtime=0.02s
+k=00, l=00 | Phi=3.149881e+01, J=3.149881e+01, p_all=1.18e-09, d_all=8.64e-08, sd=0.00e+00, p_coup=0.00e+00, d_coup=0.00e+00, dtheta=2.78e+01, dz=2.97e-11, dyd=0.00e+00, dphi=7.02e-01
+[TIMING] optimize 'PADM_theta_subproblem_IEEE14_dataset_corregido': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE14_dataset_corregido': wall=0.02s gurobi_runtime=0.02s
+k=00, l=01 | Phi=3.149881e+01, J=3.149881e+01, p_all=1.42e-09, d_all=8.64e-08, sd=0.00e+00, p_coup=0.00e+00, d_coup=0.00e+00, dtheta=1.92e-12, dz=2.45e-10, dyd=0.00e+00, dphi=1.22e-13
+Inner loop converge en l=1.
+
+----------------------------------------------------------------------
+PADM-W ETAPA 2: OBJETIVO REAL | Chequeo fin outer k=0
+----------------------------------------------------------------------
+J(theta)             = 31.49881200
+Max primal all       = 1.422e-09
+Max dual all         = 8.643e-08
+Strong duality       = 0.000e+00
+Max primal coupled   = 0.000e+00
+Max dual coupled     = 0.000e+00
+rho_max              = 5.000e+02
+mu_max               = 0.000e+00
+
+✅ PADM-W ETAPA 2: OBJETIVO REAL encontró solución factible primal-dual.
+
+======================================================================
+RESULTADOS FINALES PADM-W IEEE14
+======================================================================
+✅ SOLUCIÓN FACTIBLE CERTIFICADA
+Método final     : PADM-W ETAPA 2
+Outer encontrado : 0
+J                : 31.49881200
+
+======================================================================
+CHECK PADM_WARMSTART IEEE14
+======================================================================
+Origen          = PADM-W ETAPA 2
+J(theta)        = 31.49881200
+Max primal      = 1.421640e-09
+Max dual        = 8.643211e-08
+Strong duality  = 0.000000e+00
+
+======================================================================
+CONSTRUYENDO WCEP FINAL IEEE14 CON DUALIDAD FUERTE
+======================================================================
+Set parameter NonConvex to value 2
+Set parameter MIPGap to value 0
+Set parameter TimeLimit to value 7.1890628026309423e+03
+Set parameter OutputFlag to value 1
+Set parameter TimeLimit to value 7.1890627633109689e+03
+
+======================================================================
+APLICANDO PADM_WARMSTART AL WCEP FINAL IEEE14
+======================================================================
+Origen: PADM-W ETAPA 2
+✅ Warm start aplicado al WCEP IEEE14.
+
+======================================================================
+RESOLVIENDO WCEP FINAL IEEE14
+======================================================================
+Gurobi Optimizer version 12.0.2 build v12.0.2rc0 (linux64 - "Rocky Linux 10.2 (Red Quartz)")
+
+CPU model: AMD EPYC 9754 128-Core Processor, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 256 physical cores, 256 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  7.1890627633109689e+03
+MIPGap  0
+NonConvex  2
+Threads  8
+
+Optimize a model with 1836 rows, 3046 columns and 7166 nonzeros
+Model fingerprint: 0x6bbc1023
+Model has 1228 quadratic constraints
+Coefficient statistics:
+  Matrix range     [1e-02, 3e+02]
+  QMatrix range    [1e+00, 1e+00]
+  QLMatrix range   [1e-02, 2e+06]
+  Objective range  [1e+00, 2e+00]
+  Bounds range     [1e+00, 3e+08]
+  RHS range        [7e-01, 7e+04]
+  QRHS range       [7e+02, 2e+06]
+Presolve removed 1528 rows and 853 columns
+
+Continuous model is non-convex -- solving as a MIP
+
+
+Loaded user MIP start with objective 31.4988
+
+Presolve removed 1065 rows and 1457 columns
+Presolve time: 0.01s
+Presolved: 826 rows, 1617 columns, 5034 nonzeros
+Presolved model has 27 bilinear constraint(s)
+Variable types: 1617 continuous, 0 integer (0 binary)
+
+Root relaxation: objective 1.114903e+00, 646 iterations, 0.01 seconds (0.02 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    1.11490    0    5   31.49881    1.11490  96.5%     -    0s
+     0     0    1.11490    0    5   31.49881    1.11490  96.5%     -    0s
+H    0     0                       2.4231337    1.11490  54.0%     -    0s
+     0     2    1.11569    0    5    2.42313    1.11569  54.0%     -    0s
+*   17    40               5       1.1985356    1.11569  6.91%  11.2    0s
+*   65    31               9       1.1286267    1.11569  1.15%   3.8    0s
+*  119    33              13       1.1195738    1.11569  0.35%   2.2    0s
+H  120    33                       1.1169327    1.11569  0.11%   2.2    0s
+
+Explored 248 nodes (1014 simplex iterations) in 0.60 seconds (0.39 work units)
+Thread count was 8 (of 256 available processors)
+
+Solution count 6: 1.11693 1.11957 1.12863 ... 31.4988
+
+Optimal solution found (tolerance 0.00e+00)
+Best objective 1.116932709677e+00, best bound 1.116932709677e+00, gap 0.0000%
+[TIMING] optimize 'WCEP_IEEE14_DF_warmstart_PADM_dataset_corregido': wall=0.60s gurobi_runtime=0.60s
+
+======================================================================
+RESULTADOS WCEP FINAL IEEE14
+======================================================================
+Status = 2
+✅ WCEP OPTIMAL. Obj = 1.11693271
+
+======================================================================
+CAMBIOS ÓPTIMOS EN PARÁMETROS MUTABLES
+======================================================================
+
+--- Hreq_ce ---
+3: 4.9480 -> 4.3896   (-11.29%)
+
+--- xbar_ce ---
+Sin cambios relevantes.
+
+======================================================================
+REVISIÓN DUALIDAD FUERTE
+======================================================================
+c^T x  = 1340944498.50287652
+b^T y  = 1340944498.50288057
+gap    = -4.053116e-06
+
+======================================================================
+EMISIONES ANUALES DE LA SOLUCIÓN WCEP
+======================================================================
+Año 1: emisiones = 69193.685100 | sin restricción D
+Año 2: emisiones = 74617.472315 | sin restricción D
+Año 3: emisiones = 72037.133577 | límite D = 72037.133577 | holgura = 0.000000
+
+======================================================================
+CHEQUEO H Y R
+======================================================================
+(y=1, t=1) | H_total=5.247252, Hreq_ce=4.498200, margen_H=7.490516e-01 | R_total=27.408000, Rreq=27.408000, margen_R=-7.815970e-14
+(y=1, t=7) | H_total=4.498200, Hreq_ce=4.498200, margen_H=0.000000e+00 | R_total=27.408000, Rreq=27.408000, margen_R=-7.815970e-14
+(y=1, t=13) | H_total=4.498200, Hreq_ce=4.498200, margen_H=0.000000e+00 | R_total=27.408000, Rreq=27.408000, margen_R=-7.815970e-14
+(y=1, t=19) | H_total=5.740800, Hreq_ce=4.498200, margen_H=1.242600e+00 | R_total=27.408000, Rreq=27.408000, margen_R=-7.815970e-14
+(y=2, t=1) | H_total=5.372574, Hreq_ce=4.723110, margen_H=6.494642e-01 | R_total=27.408000, Rreq=27.408000, margen_R=-6.750156e-14
+(y=2, t=7) | H_total=4.723110, Hreq_ce=4.723110, margen_H=0.000000e+00 | R_total=27.408000, Rreq=27.408000, margen_R=-6.750156e-14
+(y=2, t=13) | H_total=4.723110, Hreq_ce=4.723110, margen_H=0.000000e+00 | R_total=27.408000, Rreq=27.408000, margen_R=-6.750156e-14
+(y=2, t=19) | H_total=5.740800, Hreq_ce=4.723110, margen_H=1.017690e+00 | R_total=27.408000, Rreq=27.408000, margen_R=-6.750156e-14
+(y=3, t=1) | H_total=4.389554, Hreq_ce=4.389554, margen_H=0.000000e+00 | R_total=27.408000, Rreq=27.408000, margen_R=-7.460699e-14
+(y=3, t=7) | H_total=4.389554, Hreq_ce=4.389554, margen_H=0.000000e+00 | R_total=27.408000, Rreq=27.408000, margen_R=-7.460699e-14
+(y=3, t=13) | H_total=4.389554, Hreq_ce=4.389554, margen_H=0.000000e+00 | R_total=27.408000, Rreq=27.408000, margen_R=-7.460699e-14
+(y=3, t=19) | H_total=5.740800, Hreq_ce=4.389554, margen_H=1.351246e+00 | R_total=27.408000, Rreq=27.408000, margen_R=-7.460699e-14
+
+======================================================================
+REVISIÓN DE DUALES ACOTADAS
+======================================================================
+Duales sys_H pegadas a cota   : 0
+Duales x_ub pegadas a cota    : 0
+
+======================================================================
+REGISTRO DE OPTIMIZACIÓN WCEP
+======================================================================
+Status Gurobi = 2
+Tiempo total  = 0.60 s = 0.01 min = 0.00 h
+Soluciones encontradas = 6
+Mejor objetivo encontrado = 1.11693271
+Mejor bound               = 1.11693271
+MIPGap                    = 0.000000e+00
+MIPGap (%)                = 0.0000%
+
+[TIMING] total_script_seconds=13.56
+end=2026-12-22T18:07:42-03:00 exit=0

@@ -1,0 +1,121 @@
+script=run_i39_b_dual_v1.py host=mn004 start=2026-12-22T18:09:59-03:00
+[TIMING] gp.Model.optimize instrumentado (wall + Runtime por solve)
+Sets definidos: |B|=39, |T|=4, |G|=12 (|GS|=4, |M|=8, |GE|=4)
+Buses sin demanda explícita:
+[30, 32, 33, 34, 35, 36, 37, 38]
+Red: |L|=46
+cap_total = 23.814  MaxR = 120.14
+D_peak = {1: 1844.85, 2: 1937.09, 3: 2029.34}
+Hreq = {1: 8.3349, 2: 8.7516, 3: 9.1684}
+Rreq = {1: 48.056, 2: 48.056, 3: 48.056}
+⚠️ No existe d_fw desde el FW corregido. Lo reconstruyo automáticamente.
+Factor demanda reconstruido = 0.63537366
+Demanda pico usada en WCEP = 1289.386000
+Pmax total sistema                 = 1315.700000
+
+======================================================================
+COTAS DUALES IEEE39
+======================================================================
+UB_H    = 324200000.000000
+UB_xbar = 3242000.000000
+Bus slack usado: 1
+Parámetros mutables:
+  Hreq_ce[y] en [0.90, 1.10] * Hreq[y]
+  xbar_ce[m] en [0.90, 1.10] * xbar[m]
+Pmax queda fijo en su valor original.
+
+======================================================================
+CONSTRUYENDO WCEP FINAL IEEE39 SOLO HREQ + XBAR CON DUALIDAD FUERTE
+======================================================================
+Set parameter LicenseID to value 178361
+Set parameter GURO_PAR_SPECIAL
+Set parameter TokenServer to value "licencias"
+Set parameter Threads to value 8
+Read parameters from file gurobi.env
+Set parameter NonConvex to value 2
+Set parameter MIPGap to value 0
+Set parameter TimeLimit to value 7.1992904645567760e+03
+Set parameter OutputFlag to value 1
+Set parameter TimeLimit to value 7.1992904242558870e+03
+
+⚠️ WCEP correrá sin PADM y sin warm start.
+
+======================================================================
+RESOLVIENDO WCEP FINAL IEEE39
+======================================================================
+Gurobi Optimizer version 12.0.2 build v12.0.2rc0 (linux64 - "Rocky Linux 10.2 (Red Quartz)")
+
+CPU model: AMD EPYC 9754 128-Core Processor, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 256 physical cores, 256 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  7.1992904242558870e+03
+MIPGap  0
+NonConvex  2
+Threads  8
+
+Optimize a model with 4209 rows, 7102 columns and 16138 nonzeros
+Model fingerprint: 0x59b47f8c
+Model has 2917 quadratic constraints
+Coefficient statistics:
+  Matrix range     [1e-02, 4e+02]
+  QMatrix range    [1e+00, 1e+00]
+  QLMatrix range   [1e-02, 2e+06]
+  Objective range  [1e+00, 2e+00]
+  Bounds range     [1e+00, 3e+08]
+  RHS range        [1e+00, 2e+03]
+  QRHS range       [2e+00, 2e+06]
+Presolve removed 3639 rows and 2243 columns
+
+Continuous model is non-convex -- solving as a MIP
+
+Presolve removed 2897 rows and 4270 columns
+Presolve time: 0.02s
+Presolved: 1385 rows, 2869 columns, 8677 nonzeros
+Presolved model has 36 bilinear constraint(s)
+Variable types: 2869 continuous, 0 integer (0 binary)
+
+Root relaxation: infeasible, 1351 iterations, 0.04 seconds (0.08 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 infeasible    0               - infeasible      -     -    0s
+
+Explored 1 nodes (1351 simplex iterations) in 0.40 seconds (0.30 work units)
+Thread count was 8 (of 256 available processors)
+
+Solution count 0
+
+Model is infeasible
+Best objective -, best bound -, gap -
+[TIMING] optimize 'WCEP_IEEE39_SOLO_Hreq_Xbar_DF': wall=0.40s gurobi_runtime=0.40s
+
+======================================================================
+RESULTADOS WCEP FINAL IEEE39
+======================================================================
+Status = 3
+❌ WCEP infactible o INF_OR_UNBD.
+
+No hay solución WCEP disponible para reportar.
+
+======================================================================
+REGISTRO DE OPTIMIZACIÓN WCEP
+======================================================================
+Status Gurobi = 3
+Tiempo total  = 0.40 s = 0.01 min = 0.00 h
+Soluciones encontradas = 0
+No se encontró solución factible.
+
+======================================================================
+TIEMPO TOTAL DE CELDA / SCRIPT
+======================================================================
+Tiempo Gurobi optimize() = 0.40 s
+Tiempo total script      = 11.17 s = 0.19 min = 0.00 h
+   status  runtime_seconds  runtime_minutes  ...  obj_bound  mip_gap mip_gap_percent
+0       3         0.395349         0.006589  ...       None     None            None
+
+[1 rows x 9 columns]
+
+[TIMING] total_script_seconds=11.89
+end=2026-12-22T18:10:11-03:00 exit=0

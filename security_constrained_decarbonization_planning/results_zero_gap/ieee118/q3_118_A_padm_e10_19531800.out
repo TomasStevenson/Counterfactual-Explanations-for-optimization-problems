@@ -1,0 +1,89 @@
+script=run_i118_A_padm.py host=mn005 start=2026-12-22T17:54:56-03:00
+[TIMING] gp.Model.optimize instrumentado (wall + Runtime por solve)
+Sets definidos: |B|=118, |T|=4, |G|=14 (|GS|=5, |M|=9, |GE|=5)
+Red: |L|=186
+cap_total = 68.9104  MaxR = 543.1035
+D_peak = {1: 1272.6, 2: 1336.23, 3: 1399.86}
+Hreq = {1: 24.1186, 2: 25.3246, 3: 26.5305}
+Rreq = {1: 217.2414, 2: 217.2414, 3: 217.2414}
+⚠️ No existe d_fw desde el FW corregido. Lo reconstruyo automáticamente.
+Factor demanda reconstruido = 1.00000000
+
+======================================================================
+REFERENCIAS USADAS POR PADM-W + WCEP IEEE118
+======================================================================
+Referencia demanda: d_fw
+Referencia Hreq   : Hreq_fw reconstruido automáticamente: 0.28/0.35 = 0.800000
+Cotas Pmax_sync_ce: [0.85, 1.00] alrededor de Pmax_base
+Hreq queda fijo en Hreq_base/well-posed
+Año 1: Hreq original = 24.118623 | Hreq_base/well-posed = 19.294898
+Año 2: Hreq original = 25.324554 | Hreq_base/well-posed = 20.259643
+Año 3: Hreq original = 26.530485 | Hreq_base/well-posed = 21.224388
+
+======================================================================
+COTAS DUALES IEEE118
+======================================================================
+UB_H    = 324200000.000000
+UB_sync = 10000.000000
+Bus slack usado: 1
+Bus slack usado: 1
+
+======================================================================
+CLASIFICACIÓN PADM-W IEEE118 - FORMULACIÓN ORIGINAL
+======================================================================
+N° filas primales acopladas   : 60
+N° filas primales separables  : 13755
+N° columnas duales acopladas  : 60
+N° columnas duales separables : 9123
+
+✅ Filas acopladas esperadas: solo sync_ub_.
+
+======================================================================
+INICIO PADM-W ETAPA 1: FACTIBILIDAD
+======================================================================
+use_true_objective = False
+
+Inicializando Y=(z,lambda)...
+Set parameter LicenseID to value 178361
+Set parameter GURO_PAR_SPECIAL
+Set parameter TokenServer to value "licencias"
+Set parameter Threads to value 8
+Read parameters from file gurobi.env
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.90s gurobi_runtime=0.89s
+
+Chequeo inicial:
+J(theta)       = 0.00000000
+Max primal     = 4.503e-12
+Max dual       = 3.234e+04
+Strong duality = 3.815e-06
+
+######################################################################
+PADM-W ETAPA 1: FACTIBILIDAD | OUTER k = 0
+######################################################################
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.61s gurobi_runtime=0.60s
+k=00, l=00 | Phi=2.591691e+07, J=3.357515e+02, p_all=7.60e-12, d_all=2.75e+04, sd=1.91e-06, p_coup=0.00e+00, d_coup=2.75e+04, dtheta=1.78e+02, dz=2.49e+02, dyd=4.00e+01, dphi=1.50e-01
+[TIMING] optimize 'PADM_theta_subproblem_IEEE118_wellposed_original': wall=0.00s gurobi_runtime=0.00s
+[TIMING] optimize 'PADM_y_subproblem_IEEE118_wellposed_original': wall=0.59s gurobi_runtime=0.59s
+k=00, l=01 | Phi=2.591691e+07, J=3.357515e+02, p_all=7.60e-12, d_all=2.75e+04, sd=1.91e-06, p_coup=0.00e+00, d_coup=2.75e+04, dtheta=0.00e+00, dz=0.00e+00, dyd=0.00e+00, dphi=0.00e+00
+Inner loop converge en l=1.
+
+----------------------------------------------------------------------
+PADM-W ETAPA 1: FACTIBILIDAD | Chequeo fin outer k=0
+----------------------------------------------------------------------
+J(theta)             = 335.75151903
+Max primal all       = 7.603e-12
+Max dual all         = 2.749e+04
+Strong duality       = 1.907e-06
+Max primal coupled   = 0.000e+00
+Max dual coupled     = 2.749e+04
+rho_max              = 5.000e+02
+mu_max               = 5.000e+02
+
+Actualización penalizaciones:
+rho actualizadas: 0
+mu actualizadas : 3
+
+######################################################################
+PADM-W ETAPA 1: FACTIBILIDAD | OUTER k = 1
+######################################################################

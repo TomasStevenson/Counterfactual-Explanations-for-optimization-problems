@@ -65,7 +65,15 @@ def main():
                          "Equalises warm-start EFFORT across systems: 250 nodes is "
                          "2820s on IEEE 39 but only 1013s on IEEE 14.")
     ap.add_argument("--outdir", default="ccg_results")
+    ap.add_argument("--total-limit", type=float, default=None,
+                    help="wall budget (s) for the WHOLE run, warm start included. The warm "
+                         "start is capped by it and DECOMP gets what remains.")
+    ap.add_argument("--eps-obj", type=float, default=1e-3,
+                    help="DECOMP stops when best distance - master lower bound <= eps_obj")
     args = ap.parse_args()
+    t_start = time.time()
+    if args.total_limit is not None:
+        args.bs_time_budget = min(args.bs_time_budget or float("inf"), args.total_limit)
 
     print(f"{'#'*70}\n# CCG-ONLY  IEEE{args.grid}  (no node-OBBT, no partition, no LB)\n"
           f"#   global budget {args.time_limit:.0f}s   master MIPGap {args.mip_gap:g}\n"
@@ -97,6 +105,11 @@ def main():
         print("[run_ccg] *** WARNING: no B&S checkpoint — the hint fell back to bU. "
               "The measured time is NOT the pipeline's. ***", flush=True)
 
+    if args.total_limit is not None:
+        args.time_limit = max(args.total_limit - (time.time() - t_start), 1.0)
+        print(f"[run_ccg] total budget {args.total_limit:.0f}s -> DECOMP gets "
+              f"{args.time_limit:.0f}s", flush=True)
+
     # budget == time_limit  =>  master_time_limit is the whole remaining global
     # budget, i.e. no per-master truncation.  node=False, max_nodes=1 disables the
     # spatial driver entirely: one master solve per CCG iteration, root box only.
@@ -104,6 +117,7 @@ def main():
                        max_iter=args.max_iter, node=False, max_nodes=1,
                        time_limit=args.time_limit)
     dec.master_mip_gap = float(args.mip_gap)
+    dec.eps_obj = float(args.eps_obj)
 
     t0 = time.time()
     res = dec.run(**g["run_kwargs"])
@@ -117,6 +131,7 @@ def main():
     rec = dict(
         grid=args.grid, alpha=float(os.environ.get("CE_ALPHA", "0.10")),
         mip_gap=args.mip_gap, time_budget_s=args.time_limit,
+        total_limit_s=args.total_limit, eps_obj=args.eps_obj,
         F_opt=res.get("F_opt"),
         proven_optimal=bool(res.get("ccg_proof_of_optimality")),
         master_exact_at_exit=bool(res.get("master_exact_at_exit")),

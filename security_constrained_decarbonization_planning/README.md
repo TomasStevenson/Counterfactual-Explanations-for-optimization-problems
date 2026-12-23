@@ -14,10 +14,20 @@ inverter-based resources (IBRs), and frequency-security requirements.
 
 ## Test systems
 
-The experiments are performed on the IEEE 14-, 39-, and 57-bus systems.
+The experiments are performed on the IEEE 14-, 39-, 57-, and 118-bus systems.
+The IEEE 118-bus data are built by `build_ieee118_data.py` from the PGLib case
+(the fleet is scaled by 3.39 to the PGLib load, with PGLib line ratings).
 
 The folder includes the processed generation, demand, renewable-profile,
 and network data required to reproduce the experiments.
+
+## Run scripts
+
+The reported runs use the standalone scripts `run_i<system>_<family>_<method>.py`
+(family `A` or `b`, method `dual` for Bilinear or `padm` for PADM-W + Bilinear).
+Each CE problem is solved to a relative MIP gap of 0 with a 120-minute limit for
+the whole script. The mutable range is read from the environment variable `RHO`
+(default 0.15), and for IEEE 118 the emissions limit from `EPS_CO2`.
 
 ## Counterfactual parameters
 

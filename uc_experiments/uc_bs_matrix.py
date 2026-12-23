@@ -308,7 +308,7 @@ class MatrixUCOracle:
         mat: dict,
         free_line_idx: List[int],
         foil_constr_fn: Optional[Callable] = None,
-        cache_decimals: int = 3,
+        cache_decimals: int = 9,
         output_flag: int = 0,
         time_limit: Optional[float] = None,
         eps_weak: float = 1e-3,

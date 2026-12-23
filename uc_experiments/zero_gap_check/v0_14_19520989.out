@@ -1,0 +1,18 @@
+Loaded: ieee14_pglib.json
+  Buses: 14  |  Lines: 20  |  T: 24h
+  Generators: 6  |  Renewables: 2
+  System peak demand: 648.4 MW
+  Total renewable capacity: 570.0 MW
+  Carbon price: 0.0 $/tCO2
+Set parameter LicenseID to value 178361
+Set parameter GURO_PAR_SPECIAL
+Set parameter TokenServer to value "licencias"
+Set parameter Threads to value 8
+Set parameter NodefileStart to value 28
+Set parameter NodefileDir to value "/tmp/gurobi_nodefiles"
+Read parameters from file gurobi.env
+[build_grid] IEEE14 emissions-reduction foil ALPHA=0.05
+[build_grid] IEEE14  CE_THR=0.75  box=[1,1.2]*b0  carbon=0  free_lines=7
+E_factual run=8554.690425 now=8554.690425
+Set parameter MIPGap to value 0
+RESULT {"grid": "14", "v_plain": 520044.8868699555, "v_foil": 520044.88686995546, "diff": -5.820766091346741e-11, "secs": 0.4385249614715576}

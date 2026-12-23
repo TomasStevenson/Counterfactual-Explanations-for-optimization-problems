@@ -64,6 +64,15 @@ def main():
     ap.add_argument("--mip-lb", action="store_true",
                     help="compute a final MIP lower bound to tighten global_LB when the node/time "
                          "budget is exhausted without certifying (opt-in; adds one Gurobi solve).")
+    ap.add_argument("--int-node-bound", action="store_true",
+                    help="Revision 1: when the LP bound cannot prune a node, also solve the node "
+                         "with the commitment binaries kept binary (Gurobi branches on them).")
+    ap.add_argument("--int-node-time-limit", type=float, default=120.0,
+                    help="time limit (s) of each integer node bound; its ObjBound stays valid")
+    ap.add_argument("--eps-b", type=float, default=1.0,
+                    help="smallest box width (MW) that B&S still splits (published runs: 1.0)")
+    ap.add_argument("--eps-obj", type=float, default=1e-3,
+                    help="pruning and stopping tolerance on the distance F")
     ap.add_argument("--results", default=None,
                     help="directory to write the D2 record: bs_result_<grid>.json + append bs_results.csv")
     args = ap.parse_args()
@@ -84,13 +93,15 @@ def main():
         foil_extra_constr_fn=g["foil_fn"],
         b0=g["b0"], b_bounds=(np.array(g["bL"], float), np.array(g["bU"], float)),
         b_free_idx=g["free_idx"],
-        eps_b=1.0, eps_obj=1e-3, eps_weak=1e-3,
+        eps_b=args.eps_b, eps_obj=args.eps_obj, eps_weak=1e-3,
         max_nodes=args.max_nodes,
         relax_cost_ub=None, master_time_limit=None,
         output_flag=0, verbose=True, w=g["w"],
         foil_violation_expr_fn=viol_fn,
         lagrange_penalty=500.0,
         checkpoint_path=ckpt,
+        int_node_bound=args.int_node_bound,
+        int_node_time_limit=args.int_node_time_limit,
     )
     rk = g["run_kwargs"]
     t0 = time.perf_counter()

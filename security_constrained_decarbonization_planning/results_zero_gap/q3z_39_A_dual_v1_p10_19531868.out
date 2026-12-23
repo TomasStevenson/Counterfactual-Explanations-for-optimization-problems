@@ -1,0 +1,221 @@
+script=run_i39_A_dual_v1.py host=mn004 start=2026-12-22T18:09:59-03:00
+[TIMING] gp.Model.optimize instrumentado (wall + Runtime por solve)
+Sets definidos: |B|=39, |T|=4, |G|=12 (|GS|=4, |M|=8, |GE|=4)
+Buses sin demanda explícita:
+[30, 32, 33, 34, 35, 36, 37, 38]
+Red: |L|=46
+cap_total = 23.814  MaxR = 120.14
+D_peak = {1: 1844.85, 2: 1937.09, 3: 2029.34}
+Hreq = {1: 8.3349, 2: 8.7516, 3: 9.1684}
+Rreq = {1: 48.056, 2: 48.056, 3: 48.056}
+⚠️ No existe d_fw desde el FW corregido. Lo reconstruyo automáticamente.
+Factor demanda reconstruido = 0.63537366
+Demanda pico usada en WCEP = 1289.386000
+Pmax total sistema         = 1315.700000
+
+======================================================================
+BASES DE PARÁMETROS MUTABLES
+======================================================================
+|GS| = 4
+|M|  = 8
+|Y|  = 3
+Bus slack usado: 1
+
+======================================================================
+COTA DUAL IEEE39
+======================================================================
+UB_sync = 10000.000000
+Usar cota dual en sync_ub = True
+
+======================================================================
+CONSTRUYENDO WCEP FINAL IEEE39 CON DUALIDAD FUERTE
+======================================================================
+Mutables:
+  - Pmax_sync_ce[g]  en [0.85, 1.00] Pmax[g]
+Set parameter LicenseID to value 178361
+Set parameter GURO_PAR_SPECIAL
+Set parameter TokenServer to value "licencias"
+Set parameter Threads to value 8
+Read parameters from file gurobi.env
+Set parameter NonConvex to value 2
+Set parameter MIPGap to value 0
+Set parameter TimeLimit to value 7.1992964034921024e+03
+Set parameter OutputFlag to value 1
+
+======================================================================
+RESOLVIENDO WCEP FINAL IEEE39
+======================================================================
+Gurobi Optimizer version 12.0.2 build v12.0.2rc0 (linux64 - "Rocky Linux 10.2 (Red Quartz)")
+
+CPU model: AMD EPYC 9754 128-Core Processor, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 256 physical cores, 256 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  7.1992964034921024e+03
+MIPGap  0
+NonConvex  2
+Threads  8
+
+Optimize a model with 4133 rows, 7088 columns and 15964 nonzeros
+Model fingerprint: 0xa09e449d
+Model has 2965 quadratic constraints
+Coefficient statistics:
+  Matrix range     [1e-02, 4e+02]
+  QMatrix range    [1e+00, 1e+00]
+  QLMatrix range   [1e-02, 2e+06]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+04]
+  RHS range        [1e+00, 2e+03]
+  QRHS range       [2e+00, 2e+06]
+Presolve removed 3656 rows and 2252 columns
+
+Continuous model is non-convex -- solving as a MIP
+
+Presolve removed 2981 rows and 4740 columns
+Presolve time: 0.02s
+Presolved: 1344 rows, 2349 columns, 7050 nonzeros
+Presolved model has 96 bilinear constraint(s)
+Variable types: 2349 continuous, 0 integer (0 binary)
+
+Root relaxation: objective 1.164660e+01, 1668 iterations, 0.04 seconds (0.07 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0   11.64660    0   36          -   11.64660      -     -    0s
+     0     0   11.64660    0   36          -   11.64660      -     -    0s
+     0     2   11.64660    0   36          -   11.64660      -     -    0s
+H 4653   437                      70.2461169   67.52259  3.88%   9.9    5s
+ 16156  1495 infeasible   47        70.24612   69.58892  0.94%   8.8   10s
+*19328  1824              80      70.2416114   69.74321  0.71%   8.6   11s
+*19340  1824              88      70.2416100   69.74321  0.71%   8.6   11s
+H23698  2272                      70.2416097   69.87449  0.52%   8.4   13s
+H23706  2272                      70.2416096   69.87481  0.52%   8.4   13s
+H23709  2272                      70.2416095   69.87481  0.52%   8.4   13s
+H25422  2454                      70.2324080   69.90935  0.46%   8.3   13s
+H26121  2454                      70.2324080   69.91054  0.46%   8.3   13s
+ 28730  2637 infeasible   50        70.23241   69.95473  0.40%   8.2   15s
+ 43022  3204   70.09288   47   48   70.23241   70.07560  0.22%   7.9   20s
+ 58464  3469   70.14382   43   48   70.23241   70.13584  0.14%   7.8   25s
+ 74006  3493     cutoff   63        70.23241   70.17131  0.09%   7.7   30s
+ 89488  3617 infeasible   63        70.23241   70.19406  0.05%   7.6   35s
+ 104708  3710   70.22827   65   48   70.23241   70.20759  0.04%   7.5   40s
+ 119944  3611   70.22057   54   48   70.23241   70.21647  0.02%   7.5   45s
+ 133773  3590 infeasible   75        70.23241   70.22171  0.02%   7.4   50s
+ 149455  3540 infeasible   69        70.23241   70.22565  0.01%   7.4   55s
+ 164766  3535   70.22983   65   48   70.23241   70.22811  0.01%   7.4   60s
+ 180095  3551   70.23090   80   48   70.23241   70.22965  0.00%   7.4   65s
+ 194443  3386 infeasible   85        70.23241   70.23058  0.00%   7.4   70s
+ 208983  3237 infeasible   82        70.23241   70.23119  0.00%   7.4   75s
+ 223478  2961 infeasible   90        70.23241   70.23160  0.00%   7.4   80s
+ 238833  2942   70.23209   96   46   70.23241   70.23187  0.00%   7.4   85s
+ 253982  2898     cutoff   85        70.23241   70.23205  0.00%   7.3   90s
+ 269434  3139   70.23236  102   44   70.23241   70.23217  0.00%   7.3   95s
+ 284782  3465   70.23237  110   46   70.23241   70.23225  0.00%   7.3  100s
+ 299983  4022   70.23233   94   48   70.23241   70.23230  0.00%   7.3  105s
+ 315545  5217   70.23240  122   32   70.23241   70.23234  0.00%   7.2  110s
+ 331187  7789   70.23236  106   47   70.23241   70.23236  0.00%   7.1  115s
+ 347280 10511   70.23239  106   43   70.23241   70.23237  0.00%   7.0  120s
+ 364630 11971 infeasible  120        70.23241   70.23238  0.00%   6.9  125s
+ 382564 11431   70.23240  126   43   70.23241   70.23239  0.00%   6.8  130s
+ 399547  6794 infeasible  138        70.23241   70.23240  0.00%   6.7  135s
+
+Explored 409661 nodes (2726501 simplex iterations) in 137.60 seconds (164.32 work units)
+Thread count was 8 (of 256 available processors)
+
+Solution count 5: 70.2324 70.2324 70.2416 ... 70.2461
+
+Optimal solution found (tolerance 0.00e+00)
+Best objective 7.023240796708e+01, best bound 7.023240796708e+01, gap 0.0000%
+[TIMING] optimize 'WCEP_IEEE39_DF_SOLO_Pmax_sync': wall=137.60s gurobi_runtime=137.60s
+
+======================================================================
+RESULTADOS WCEP FINAL IEEE39
+======================================================================
+Status = 2
+✅ WCEP OPTIMAL. Obj = 70.23240797
+
+======================================================================
+CAMBIOS ÓPTIMOS EN Pmax SÍNCRONO
+======================================================================
+
+--- Pmax_sync_ce síncronos ---
+           gen  Pmax_original  Pmax_sync_ce      delta        pct
+0  223_STEAM_1          155.0    139.500000 -15.500000 -10.000000
+1  223_STEAM_2          155.0    139.500000 -15.500000 -10.000000
+2  223_STEAM_3          350.0    315.000000 -35.000000 -10.000000
+3     223_CT_4           55.0     50.767592  -4.232408  -7.695287
+
+======================================================================
+REVISIÓN DUALIDAD FUERTE
+======================================================================
+c^T x  = 2352887709.08617496
+b^T y  = 2352887709.08617496
+gap    = 0.000000e+00
+
+======================================================================
+EMISIONES ANUALES DE LA SOLUCIÓN WCEP
+======================================================================
+Año 1: emisiones = 2336.158938 | sin restricción D
+Año 2: emisiones = 2356.350801 | sin restricción D
+Año 3: emisiones = 2366.000000 | límite D = 2366.000000 | holgura = -0.000000
+
+======================================================================
+CHEQUEO H Y R
+======================================================================
+(y=1, t=1) | H_total=16.409096, Hreq_fijo=8.334900, margen_H=8.074196e+00 | R_total=48.056000, Rreq=48.056000, margen_R=-1.776357e-13
+(y=1, t=7) | H_total=16.473986, Hreq_fijo=8.334900, margen_H=8.139086e+00 | R_total=48.056000, Rreq=48.056000, margen_R=-1.776357e-13
+(y=1, t=13) | H_total=16.605600, Hreq_fijo=8.334900, margen_H=8.270700e+00 | R_total=48.056000, Rreq=48.056000, margen_R=-1.776357e-13
+(y=1, t=19) | H_total=16.605600, Hreq_fijo=8.334900, margen_H=8.270700e+00 | R_total=48.056000, Rreq=48.056000, margen_R=-1.776357e-13
+(y=2, t=1) | H_total=16.493084, Hreq_fijo=8.751645, margen_H=7.741439e+00 | R_total=48.056000, Rreq=48.056000, margen_R=-1.705303e-13
+(y=2, t=7) | H_total=16.592423, Hreq_fijo=8.751645, margen_H=7.840778e+00 | R_total=48.056000, Rreq=48.056000, margen_R=-1.705303e-13
+(y=2, t=13) | H_total=16.605600, Hreq_fijo=8.751645, margen_H=7.853955e+00 | R_total=48.056000, Rreq=48.056000, margen_R=-1.705303e-13
+(y=2, t=19) | H_total=16.605600, Hreq_fijo=8.751645, margen_H=7.853955e+00 | R_total=48.056000, Rreq=48.056000, margen_R=-1.705303e-13
+(y=3, t=1) | H_total=16.576641, Hreq_fijo=9.168390, margen_H=7.408251e+00 | R_total=48.056000, Rreq=48.056000, margen_R=-1.563194e-13
+(y=3, t=7) | H_total=16.605600, Hreq_fijo=9.168390, margen_H=7.437210e+00 | R_total=48.056000, Rreq=48.056000, margen_R=-1.563194e-13
+(y=3, t=13) | H_total=16.605600, Hreq_fijo=9.168390, margen_H=7.437210e+00 | R_total=48.056000, Rreq=48.056000, margen_R=-1.563194e-13
+(y=3, t=19) | H_total=16.605600, Hreq_fijo=9.168390, margen_H=7.437210e+00 | R_total=48.056000, Rreq=48.056000, margen_R=-1.563194e-13
+
+======================================================================
+INVERSIÓN IBR Y USO DE xbar FIJO
+======================================================================
+           gen  y    xcap  xbar_original  xbar_fijo  uso_xbar_fijo
+0     314_PV_1  1  103.20          103.2      103.2       1.000000
+1     314_PV_2  1  103.20          103.2      103.2       1.000000
+2     313_PV_1  1  190.20          190.2      190.2       1.000000
+3   313_RTPV_2  1   83.96          126.2      126.2       0.665293
+4     314_PV_1  2  103.20          103.2      103.2       1.000000
+5     313_PV_1  2  190.20          190.2      190.2       1.000000
+6   313_RTPV_2  2  126.20          126.2      126.2       1.000000
+7     313_PV_2  2   60.96          186.6      186.6       0.326688
+8     314_PV_1  3  103.20          103.2      103.2       1.000000
+9     314_PV_2  3  103.20          103.2      103.2       1.000000
+10    314_PV_3  3  185.40          185.4      185.4       1.000000
+11    313_PV_1  3   88.76          190.2      190.2       0.466667
+
+======================================================================
+GENERACIÓN Y EMISIONES POR GENERADOR
+======================================================================
+            gen  bus  ...  generacion_total  emisiones_totales
+0   223_STEAM_3    8  ...       3729.309086        3542.843632
+1   223_STEAM_1   39  ...       1674.000000        1590.300000
+2   223_STEAM_2   20  ...       1674.000000        1590.300000
+3      223_CT_4   16  ...        609.211104         335.066107
+4    313_RTPV_1   26  ...        288.943285           0.000000
+5      313_PV_1    3  ...        265.120492           0.000000
+6      314_PV_3   27  ...        263.373083           0.000000
+7      313_PV_2   15  ...        260.102438           0.000000
+8      314_PV_1   24  ...        146.602493           0.000000
+9    313_RTPV_2    4  ...        103.943520           0.000000
+10     314_PV_2   29  ...         84.999772           0.000000
+11     314_PV_4   25  ...         84.999772           0.000000
+
+[12 rows x 7 columns]
+
+======================================================================
+REVISIÓN DE DUALES ACOTADAS
+======================================================================
+Duales sync_ub pegadas a cota: 0
+
+[TIMING] total_script_seconds=150.16
+end=2026-12-22T18:12:29-03:00 exit=0

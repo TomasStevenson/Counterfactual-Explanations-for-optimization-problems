@@ -93,7 +93,8 @@ BETA = float(os.environ.get("NCX_BETA", "0.25"))
 _PG = os.environ.get("CE_NET", "pglib") == "pglib"
 _NETF = {"14": "ieee14_pglib.json" if _PG else "ieee14_enhanced.json",
          "39": "ieee39_pglib.json" if _PG else "ieee39_newengland.json",
-         "57": "ieee57_pglib.json" if _PG else "ieee57_uc_matpower.json"}
+         "57": "ieee57_pglib.json" if _PG else "ieee57_uc_matpower.json",
+         "118": "ieee118_pglib.json"}
 
 EXPERIMENTS = [
     dict(grid="14", json=_NETF["14"],
@@ -119,6 +120,18 @@ EXPERIMENTS = [
 if _PG:
     EXPERIMENTS[0].update(gen=1, status="ON", times=[19, 20])
     EXPERIMENTS[2].update(gen=6, status="OFF", times=[17, 18])
+    # IEEE 118 (revision 1): commit G36, the cheapest unit with nonzero capacity that
+    # is off at the evening peak, the same rule as IEEE 14 and 39.
+    EXPERIMENTS.append(dict(grid="118", json=_NETF["118"],
+                            gen=36, status="ON", times=[17, 18], beta=BETA))
+
+# Stopping rule (revision 1). NCX_TOL_REL=0 asks for a zero gap between the foil cost and
+# the optimal cost, up to the rounding tolerance NCX_TOL_ROUND (relative). Put
+# "MIPGap 0" in gurobi.env so that every master and UC problem is solved to a zero gap.
+NCX_TOL_REL = float(os.environ.get("NCX_TOL_REL", "1e-6"))
+NCX_TOL_ABS = float(os.environ.get("NCX_TOL_ABS", "1e-3"))
+NCX_MAX_ITERS = int(os.environ.get("NCX_MAX_ITERS", "30"))
+NCX_MP_TIME = float(os.environ.get("NCX_MP_TIME", "60"))
 
 # Same configuration as NCXplain_3grids.ipynb (carbon-free; +-/percentage box).
 QUICK_SETUP_KW = dict(carbon_price=0.0, curt_penalty=1000.0,
@@ -337,6 +350,10 @@ def run_one(exp):
         bounds=NCX_BOUNDS,
         perturbation_beta=exp["beta"],
         weights=NCX_WEIGHTS,
+        tol_abs=NCX_TOL_ABS,
+        tol_rel=NCX_TOL_REL,
+        max_iters=NCX_MAX_ITERS,
+        mp_time_limit=NCX_MP_TIME,
         verbose=True,
     )
     elapsed = time.perf_counter() - t0

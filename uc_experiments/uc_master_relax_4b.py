@@ -81,6 +81,10 @@ def build_uc_operating_cost_expr_4b(var, idx, cvec: np.ndarray) -> gp.LinExpr:
     add_block(idx.v, var["v"], cvec[idx.v])
     add_block(idx.w, var["w"], cvec[idx.w])
     add_block(idx.p, var["p"], cvec[idx.p])
+    # Load shedding is part of the UC objective (uc_pipeline). Leaving it out let
+    # the bound problems shed load at no cost, which kept the B&S bound at 0.
+    if "shed" in var and idx.shed.size > 0:
+        add_block(idx.shed, var["shed"], cvec[idx.shed])
 
     if idx.curt.size > 0:
         add_block(idx.curt, var["curt"], cvec[idx.curt])
