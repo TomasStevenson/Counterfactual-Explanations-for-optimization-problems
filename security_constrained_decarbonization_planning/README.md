@@ -29,6 +29,16 @@ Each CE problem is solved to a relative MIP gap of 0 with a 120-minute limit for
 the whole script. The mutable range is read from the environment variable `RHO`
 (default 0.15), and for IEEE 118 the emissions limit from `EPS_CO2`.
 
+## Input data in JSON
+
+`uc_experiments/Data/ieee<system>_planning.json` (systems 14, 39, 57, 118) holds the Query III
+inputs exactly as the model uses them: nodal demand per bus, period and year (after growth and
+any rescaling), generator and IBR data, solar availability, lines, inertia and FFR requirements,
+the period weights, the factual emissions, and the emission limit and mutable ranges of the
+reported CEs. The files are written by `ieee_planning_json.py <system>`, which runs the forward
+script `run_i<system>_fw.py` in this folder. IEEE 14 weights the operating cost and the
+emissions of each period by 365 days. The other systems use weight 1, as in their CE scripts. The IEEE 39 forward script weights by 365, but its factual solution is the same with weight 1.
+
 ## Counterfactual parameters
 
 Two families of mutable parameters are considered:
